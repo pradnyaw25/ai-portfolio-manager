@@ -1,30 +1,30 @@
 {
   "start_date": "2026-06-11",
-  "end_date": "2026-11-27",
+  "end_date": "2026-12-03",
   "start_capital": 1000000.0,
   "variants": [
     {
       "name": "Glasshouse Fund",
       "start_value": 1000000.0,
-      "end_value": 1041738.5,
-      "return_pct": 0.041738,
-      "alpha_vs_spy": 0.054534,
+      "end_value": 1030547.58,
+      "return_pct": 0.030548,
+      "alpha_vs_spy": 0.034367,
       "detail": "the live AI fund"
     },
     {
       "name": "Buy & hold SPY",
       "start_value": 1000000.0,
-      "end_value": 987204.51,
-      "return_pct": -0.012795,
+      "end_value": 996180.34,
+      "return_pct": -0.00382,
       "alpha_vs_spy": 0.0,
       "detail": "100% SPY at inception"
     },
     {
       "name": "Buy & hold QQQ",
       "start_value": 1000000.0,
-      "end_value": 907783.91,
-      "return_pct": -0.092216,
-      "alpha_vs_spy": -0.079421,
+      "end_value": 930095.37,
+      "return_pct": -0.069905,
+      "alpha_vs_spy": -0.066085,
       "detail": "100% QQQ at inception"
     },
     {
