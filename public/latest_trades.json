@@ -1,12 +1,12 @@
 [
   {
-    "run_id": "run_20261203T144037Z_e12757f5",
+    "run_id": "run_20261203T175044Z_9604b441",
     "date": "2026-12-03",
-    "symbol": "ORCL",
+    "symbol": "AAPL",
     "action": "SELL",
-    "shares": 107,
-    "price": 105.25499725341797,
-    "total": 11262.284706115723,
-    "reasoning": "Exit the small ORCL position because it is the only holding below average cost, down 1.4% versus cost, and has the portfolio's clearest sustained momentum failure at negative 23.2% over 30 days. There is no supplied confirmed catalyst sufficient to offset the damaged trend."
+    "shares": 50,
+    "price": 345.6050109863281,
+    "total": 17280.250549316406,
+    "reasoning": "Trim the largest position to reduce single-name concentration while preserving a substantial core holding. AAPL remains above cost and has slightly positive 30-day momentum, but its five-day return is negative and supplied evidence does not identify a confirmed near-term catalyst sufficient to justify maintaining roughly one-fifth of total portfolio value in one stock."
   }
 ]
