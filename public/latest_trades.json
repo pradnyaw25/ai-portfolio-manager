@@ -1,12 +1,1 @@
-[
-  {
-    "run_id": "run_20261203T175044Z_9604b441",
-    "date": "2026-12-03",
-    "symbol": "AAPL",
-    "action": "SELL",
-    "shares": 50,
-    "price": 345.6050109863281,
-    "total": 17280.250549316406,
-    "reasoning": "Trim the largest position to reduce single-name concentration while preserving a substantial core holding. AAPL remains above cost and has slightly positive 30-day momentum, but its five-day return is negative and supplied evidence does not identify a confirmed near-term catalyst sufficient to justify maintaining roughly one-fifth of total portfolio value in one stock."
-  }
-]
+[]
