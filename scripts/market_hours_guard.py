@@ -23,7 +23,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from src.utils.market_hours import MARKET_TZ, is_regular_market_hours
+from src.utils.market_hours import (  # noqa: F401
+    MARKET_TZ,
+    is_regular_market_hours,
+    market_status,
+)
 
 
 def _write_github_output(should_run: bool, reason: str, env: dict[str, str]) -> None:
@@ -44,8 +48,13 @@ def _fmt(raw: str) -> str:
         return raw
 
 
-def skip_warning(now: datetime, env: dict[str, str]) -> str:
+def skip_warning(
+    now: datetime, env: dict[str, str], why: str = "outside regular market hours"
+) -> str:
     """The annotation for a scheduled run skipped outside market hours.
+
+    ``why`` is the calendar's reason (``after the close``, ``market holiday
+    (2026-11-26)``, ``after the 13:00 early close (2026-11-27)`` ...).
 
     ``::warning::`` when this was the cron's last fire of the day (the slot is lost)
     or when the wait step gave no scheduling context (be loud when unsure);
@@ -68,7 +77,7 @@ def skip_warning(now: datetime, env: dict[str, str]) -> str:
     local = now.astimezone(MARKET_TZ)
     where = (
         f"reached the guard at {now.astimezone(UTC):%H:%M}Z ({local:%H:%M} {local:%Z}), "
-        f"outside regular market hours."
+        f"{why}."
     )
     last_fire = env.get("RUN_LAST_FIRE", "").strip().lower()
     if last_fire == "false":
@@ -89,12 +98,14 @@ def main(*, now: datetime | None = None, env: dict[str, str] | None = None) -> N
     current = now or datetime.now(UTC)
     event_name = env.get("GITHUB_EVENT_NAME", "")
     manual_run = event_name == "workflow_dispatch"
-    should_run = manual_run or is_regular_market_hours(current)
-    reason = "manual dispatch" if manual_run else "regular market hours"
+    # One read: the verdict and the reason (holiday / early close / outside hours).
+    market_open, why = market_status(current)
+    should_run = manual_run or market_open
+    reason = "manual dispatch" if manual_run else why
 
     if not should_run:
-        reason = "outside regular market hours"
-        print(skip_warning(current, env))
+        reason = f"market closed: {why}"
+        print(skip_warning(current, env, why))
 
     _write_github_output(should_run, reason, env)
     print(f"should_run={str(should_run).lower()} ({reason})")

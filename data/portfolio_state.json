@@ -1,102 +1,120 @@
 {
-  "date": "2026-11-26",
-  "cash": 306610.15881347656,
+  "date": "2026-12-04",
+  "cash": 289506.1634979248,
   "positions": [
     {
       "symbol": "JNJ",
       "shares": 543,
       "avg_cost": 239.57778686186228,
-      "current_price": 273.94000244140625
+      "current_price": 267.75
     },
     {
       "symbol": "AAPL",
-      "shares": 599,
+      "shares": 549,
       "avg_cost": 298.6877331913369,
-      "current_price": 355.5799865722656
+      "current_price": 345.9800109863281
     },
     {
       "symbol": "MSFT",
       "shares": 137,
       "avg_cost": 412.76182054951244,
-      "current_price": 489.92999267578125
+      "current_price": 448.25
     },
     {
       "symbol": "AMZN",
       "shares": 431,
       "avg_cost": 240.96075193141618,
-      "current_price": 244.42999267578125
+      "current_price": 253.9499969482422
     },
     {
       "symbol": "JPM",
       "shares": 10,
       "avg_cost": 313.489990234375,
-      "current_price": 316.739990234375
+      "current_price": 318.53009033203125
     },
     {
       "symbol": "V",
       "shares": 58,
       "avg_cost": 344.72793473868535,
-      "current_price": 424.3900146484375
+      "current_price": 430.79998779296875
     },
     {
       "symbol": "MA",
       "shares": 8,
       "avg_cost": 486.510009765625,
-      "current_price": 659.969970703125
+      "current_price": 666.4600219726562
     },
     {
       "symbol": "META",
       "shares": 10,
       "avg_cost": 568.4299926757812,
-      "current_price": 609.8900146484375
+      "current_price": 627.6749877929688
     },
     {
       "symbol": "PG",
       "shares": 266,
       "avg_cost": 160.38491964698733,
-      "current_price": 173.22999572753906
+      "current_price": 175.88009643554688
     },
     {
       "symbol": "WMT",
       "shares": 234,
       "avg_cost": 116.92608971881052,
-      "current_price": 131.94000244140625
-    },
-    {
-      "symbol": "XOM",
-      "shares": 70,
-      "avg_cost": 168.8699951171875,
-      "current_price": 158.0800018310547
+      "current_price": 126.48999786376953
     },
     {
       "symbol": "HD",
       "shares": 38,
       "avg_cost": 317.9649963378906,
-      "current_price": 361.260009765625
+      "current_price": 358.0350036621094
     },
     {
       "symbol": "AVGO",
       "shares": 37,
       "avg_cost": 328.75,
-      "current_price": 300.8599853515625
+      "current_price": 317.25
     },
     {
       "symbol": "GOOGL",
       "shares": 55,
       "avg_cost": 280.45001220703125,
-      "current_price": 273.1000061035156
+      "current_price": 285.57000732421875
     },
     {
       "symbol": "NVDA",
       "shares": 85,
       "avg_cost": 148.25,
-      "current_price": 149.3000030517578
+      "current_price": 139.0196075439453
     },
     {
       "symbol": "TSM",
       "shares": 35,
       "avg_cost": 355.6755065917969,
-      "current_price": 342.3399963378906
+      "current_price": 359.7699890136719
+    },
+    {
+      "symbol": "UNH",
+      "shares": 32,
+      "avg_cost": 351.4100036621094,
+      "current_price": 365.3699951171875
+    },
+    {
+      "symbol": "CAT",
+      "shares": 20,
+      "avg_cost": 561.739990234375,
+      "current_price": 591.8250122070312
+    },
+    {
+      "symbol": "GLW",
+      "shares": 109,
+      "avg_cost": 105.08000183105469,
+      "current_price": 113.11000061035156
+    },
+    {
+      "symbol": "AMD",
+      "shares": 27,
+      "avg_cost": 424.5400085449219,
+      "current_price": 450.989990234375
     }
   ]
 }

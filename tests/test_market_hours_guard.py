@@ -102,3 +102,27 @@ def test_the_warning_degrades_gracefully_without_scheduling_context():
     line = skip_warning(datetime(2026, 11, 23, 21, 30, tzinfo=UTC), {})
 
     assert line.startswith("::warning::Skipped the unknown slot: fire time unknown;")
+
+
+# --- the guard names the calendar reason (the calendar itself is tested in test_market_hours.py)
+
+
+def test_guard_names_the_holiday_it_skipped(tmp_path, capsys):
+    """The Thanksgiving 2026 run: 19:34 UTC passed the old guard and traded."""
+    out = tmp_path / "gh_output"
+
+    main(now=datetime(2026, 11, 26, 19, 34, tzinfo=UTC), env=SCHEDULED | {"GITHUB_OUTPUT": str(out)})
+
+    printed = capsys.readouterr().out
+    assert "should_run=false (market closed: market holiday (2026-11-26))" in printed
+    assert "::warning::" in printed and "market holiday (2026-11-26)." in printed
+    assert out.read_text() == "should_run=false\nreason=market closed: market holiday (2026-11-26)\n"
+
+
+def test_guard_names_the_early_close_it_skipped(capsys):
+    """18:30 UTC on 2026-11-27 is 13:30 ET, past the 13:00 early bell."""
+    main(now=datetime(2026, 11, 27, 18, 30, tzinfo=UTC), env={"GITHUB_EVENT_NAME": "schedule"})
+
+    printed = capsys.readouterr().out
+    assert "should_run=false (market closed: after the 13:00 early close (2026-11-27))" in printed
+    assert "after the 13:00 early close (2026-11-27)." in printed

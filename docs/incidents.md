@@ -15,6 +15,42 @@ Entry template:
 
 ---
 
+## 2026-11-11 → 2026-12-04 · The deploy step lost a race with the artifact API, three times
+
+- **Symptom.** Three of the last four red daily runs (2026-11-11 run 43094309678, 2026-11-27
+  run 46056723874, 2026-12-04 run 47403597205) failed only at the last step, `Deploy to
+  GitHub Pages`. `actions/upload-pages-artifact@v5` had finalized the `github-pages` artifact
+  successfully (on 12-04: ID 15879995011 at 19:03:24.14Z); ~370 ms later
+  `actions/deploy-pages@v5` logged `Fetching artifact metadata ... Found 0 artifact(s)` and
+  `No artifacts named "github-pages" were found`. The cycle, the journal commit and the push
+  to `main` had all succeeded, so the fund traded and the audit trail is intact — the only
+  loss was site freshness: glasshousefund.com served the 2026-12-03 17:52Z run all of
+  2026-12-04.
+- **Root cause.** Eventual consistency in the Actions artifacts API. The upload action's
+  "finalized" and the deploy action's "list artifacts" are two different endpoints, and the
+  list lags the write by at least a few hundred milliseconds some of the time. deploy-pages
+  has an `error_count: 10` retry loop, but it only wraps deployment-*status* polling; the
+  one-shot metadata fetch before it is not retried, so a sub-second gap fails the job
+  outright.
+- **Fix.** The deploy step now runs with `continue-on-error: true`; if its outcome is
+  `failure` a follow-up step sleeps 30 s and runs the identical `actions/deploy-pages@v5`
+  again, without `continue-on-error`, so a second failure still turns the job red. The
+  environment URL falls back to the retry's `page_url`. Nothing before the deploy step was
+  touched. The three failed jobs were deliberately **not** re-run: the job is one unit and a
+  rerun would re-execute the trading cycle.
+- **Detection gap.** Caught, not missed — the job went red and the owner saw it. What was
+  missing was the distinction: a red *deploy* and a red *cycle* look identical on the
+  workflow list, and the first instinct (re-run the failed job) would have been wrong here.
+  The red run is also the only signal; nothing watches whether the published site's run
+  timestamp matches the latest `run_history` row.
+- **Article angle.** *Read the retry loop before trusting it.* The action advertised retries
+  and had them, just around a different call than the one that failed; "it retries" is a
+  property of a code path, not of an action. And the cheapest resilience for a
+  last-step-only failure is to make the step idempotent and run it twice — no new
+  infrastructure, no change to what is being published. The subtler lesson is the
+  one-unit job: because deploy is welded to the trading cycle, the obvious remediation
+  (re-run) is forbidden, so the retry has to live *inside* the job.
+
 ## 2026-11-27 · Fix for the November scheduler drift (PR #130)
 
 The incident itself - the delay reaching ~8.5 h, the DST close shift, the morning run
@@ -46,6 +82,41 @@ only what changed:
   delay on the cron's *last* fire, when a skip means the slot is lost.
 - `tests/test_daily_schedule.py` simulates every delay from 0 to 600 min in 15-min steps
   against both DST seasons; the failed-push scenario has its own test.
+
+## 2026-11-26 · The fund traded on Thanksgiving
+
+Scoped to the holiday-calendar fault; the November scheduler story around it is its own
+entry (2026-11-02 → 2026-11-26).
+
+- **Symptom.** The 14:40 UTC slot fired 4h54m late (cron 10:10, 9h24m late), started at
+  19:34 UTC = 14:34 ET on Thanksgiving Day with the NYSE closed, passed the market-hours
+  guard with "regular market hours", and sold the whole ORCL position (113 shares at
+  $103.88). The exchange printed nothing that day: the fill was Wednesday's close,
+  which yfinance serves as the latest price because it is. The 17:50 slot fired at
+  22:22 UTC and was correctly skipped as after the close.
+- **Root cause.** `is_regular_market_hours()` knew weekdays and 09:30–16:00 ET only. Its
+  docstring said holidays were ignored because "a holiday just means a no-op run" — true
+  of research, false of execution: a holiday is a weekday on which the data source still
+  answers, so the guard, the in-cycle gate and the price feed all said yes. The next
+  day, 2026-11-27, was a 13:00 ET early close the check did not know either — and the
+  14:40 slot fired at 19:26 UTC (14:26 ET, 86 minutes after the early bell), passed the
+  guard as "regular market hours" and executed six trades (XOM sell; UNH, CAT, ORCL,
+  GLW, AMD buys), every one at that day's official 13:00 close. Same fault, milder
+  symptom: the stale print was the same day's close rather than the previous day's.
+- **Fix.** (#129) `src/utils/market_hours.py` carries the NYSE calendar for 2026–2027:
+  full-day closures (the list `scripts/check_run_health.py` already had; a test keeps
+  the two copies equal, since the watchdog must stay dependency-free) and the 13:00
+  early closes. `market_status()` returns the reason with the verdict; the guard and the
+  execution gate both print it. Tests refuse 19:34 UTC on 11-26 and 18:30 UTC on 11-27
+  (the 19:26 UTC run that traded sits inside that window).
+- **Detection gap.** Everything checked the clock; nothing checked whether the market had
+  opened. The watchdog knows the holiday list and so stayed quiet on a day it expected no
+  run — right for "did the fund run?", blind to "did it run when it shouldn't have?".
+  Found by reading the trades CSV the next morning.
+- **Article angle.** The stale-price trade from the manual-run stub below, on the
+  *scheduled* path. A data source that answers is not a market that is open, and "this
+  case is a harmless no-op" is a claim about the whole pipeline, not the node you were
+  thinking about when you wrote it.
 
 ## 2026-08-27 → 2026-10-02 · The scheduler drifted to 2–5 hours late and the fund quietly halved
 

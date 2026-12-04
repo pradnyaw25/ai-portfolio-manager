@@ -77,7 +77,7 @@ jobs:
   run:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     runs-on: ubuntu-latest
 
     steps:
@@ -260,9 +260,29 @@ jobs:
         with:
           path: public
 
+      # upload-pages-artifact finalizes the artifact and deploy-pages asks the Actions
+      # artifacts API for it ~400 ms later. On 2026-11-11, 11-27 and 12-04 the API had
+      # not caught up yet ("Found 0 artifact(s)") and the job went red at its last
+      # step; deploy-pages retries deployment-status polling but not that metadata
+      # fetch. The cycle and the push are done by now, so only site freshness is at
+      # stake: let the first attempt fail quietly, pause, and run the identical step
+      # once more. The retry has no continue-on-error, so a second failure is still
+      # red. See docs/incidents.md.
       - name: Deploy to GitHub Pages
         if: steps.market-hours.outputs.should_run == 'true'
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait for the artifact to become visible
+        if: steps.deployment.outcome == 'failure'
+        run: |
+          echo "::warning::deploy-pages failed on the first attempt; retrying in 30s"
+          sleep 30
+
+      - name: Deploy to GitHub Pages (retry)
+        if: steps.deployment.outcome == 'failure'
+        id: deployment-retry
         uses: actions/deploy-pages@v5
 
       # The journal and the site are published by now, so failing here loses nothing
