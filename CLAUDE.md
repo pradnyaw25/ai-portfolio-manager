@@ -297,11 +297,15 @@ All four shipped 2026-07-09 (PRs #69, #70, #71). Kept as a record.
   static pages get none, so the file doesn't churn daily.
 
 ### Medium Priority
-- [ ] **Reposition the launch around calibration** — Do *not* launch as "an AI portfolio manager":
-  it's a crowded, low-credibility genre whose implicit claim ("I beat the market") nobody believes.
-  Lead instead with *"I made an LLM make N stock predictions and then actually scored them"* —
-  the Brier score and confidence-calibration curve are the artifact. Secondary hook: the read-only
-  MCP server ("point Claude at a real fund's decision history and interrogate it"), currently
-  buried as README bullet 11.
+- [ ] **Reposition the launch around calibration** *(article staged 2026-12-04)* — Do *not* launch
+  as "an AI portfolio manager": it's a crowded, low-credibility genre whose implicit claim ("I beat
+  the market") nobody believes. Lead instead with *"I made an LLM make N stock predictions and then
+  actually scored them"* — the Brier score and confidence-calibration curve are the artifact. The
+  README already leads with calibration; piece 1 is written at N=857
+  (`docs/articles/01-i-scored-857-llm-stock-predictions.md`, published at `/articles/` by
+  `src/reporting/article_pages.py` every cycle) and what remains is posting it (HN / X copy in
+  `docs/articles/01-launch-notes.md`). Note the thesis moved twice with N — re-pull the tables on
+  the day. Secondary hook: the read-only MCP server ("point Claude at a real fund's decision history
+  and interrogate it").
 - [ ] **Draft the retrospective** — `docs/article-notes.md` and `docs/incidents.md` are already the
   skeleton. `incidents.md` gained the two August ops incidents on 2026-08-07 (#92, #93).
