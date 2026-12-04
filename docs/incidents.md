@@ -30,12 +30,17 @@ entry (2026-11-02 → 2026-11-26).
   docstring said holidays were ignored because "a holiday just means a no-op run" — true
   of research, false of execution: a holiday is a weekday on which the data source still
   answers, so the guard, the in-cycle gate and the price feed all said yes. The next
-  day, 2026-11-27, was a 13:00 ET early close the check did not know either.
+  day, 2026-11-27, was a 13:00 ET early close the check did not know either — and the
+  14:40 slot fired at 19:26 UTC (14:26 ET, 86 minutes after the early bell), passed the
+  guard as "regular market hours" and executed six trades (XOM sell; UNH, CAT, ORCL,
+  GLW, AMD buys), every one at that day's official 13:00 close. Same fault, milder
+  symptom: the stale print was the same day's close rather than the previous day's.
 - **Fix.** (#129) `src/utils/market_hours.py` carries the NYSE calendar for 2026–2027:
   full-day closures (the list `scripts/check_run_health.py` already had; a test keeps
   the two copies equal, since the watchdog must stay dependency-free) and the 13:00
   early closes. `market_status()` returns the reason with the verdict; the guard and the
-  execution gate both print it. Tests refuse 19:34 UTC on 11-26 and 18:30 UTC on 11-27.
+  execution gate both print it. Tests refuse 19:34 UTC on 11-26 and 18:30 UTC on 11-27
+  (the 19:26 UTC run that traded sits inside that window).
 - **Detection gap.** Everything checked the clock; nothing checked whether the market had
   opened. The watchdog knows the holiday list and so stayed quiet on a day it expected no
   run — right for "did the fund run?", blind to "did it run when it shouldn't have?".
