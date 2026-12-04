@@ -258,9 +258,10 @@ class PublicExporter:
 
     def _write_decision_pages(self) -> None:
         """Prerender the journal to /decisions/*.html, the weekly investor letters to
-        /letters/*.html, and regenerate sitemap.xml (which folds in both).
+        /letters/*.html, the articles to /articles/*.html, and regenerate sitemap.xml
+        (which folds in all three).
         Best-effort — a template error must not fail an otherwise good run."""
-        from src.reporting import decision_pages, letter_pages
+        from src.reporting import article_pages, decision_pages, letter_pages
 
         # Letters first: their week_ends go into the sitemap that decision_pages owns.
         # Guard independently so a letter-render failure can't sink the decision pages.
@@ -271,7 +272,13 @@ class PublicExporter:
             letter_weeks = None
 
         try:
-            decision_pages.export(letters=letter_weeks)
+            article_slugs = article_pages.export()
+        except Exception as exc:  # noqa: BLE001 — a bad article must not fail the run
+            logger.warning("Article prerender skipped: %s", exc)
+            article_slugs = None
+
+        try:
+            decision_pages.export(letters=letter_weeks, articles=article_slugs)
         except Exception as exc:  # noqa: BLE001 — export is not worth failing a run over
             logger.warning("Decision page prerender skipped: %s", exc)
 
