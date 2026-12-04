@@ -180,6 +180,8 @@ GitHub Actions runs the portfolio cycle twice each weekday (`.github/workflows/d
 
 Each cron slot has its own concurrency group. They previously shared one, and on 2026-08-06 a late morning run was still queued when the afternoon run arrived and evicted it — the fund lost a whole trading day.
 
+The final `Deploy to GitHub Pages` step is attempted twice: the Actions artifacts API sometimes has not yet listed the just-uploaded `github-pages` artifact when `actions/deploy-pages` asks for it (three runs in November–December 2026 went red that way with the cycle already committed and pushed), so a failed first attempt pauses 30 seconds and deploys again, and only a second failure fails the job.
+
 **Run health check** (`.github/workflows/run-health.yml`) — a separate watchdog at 22:15 UTC on weekdays that verifies the fund actually ran, in **both** slots, and succeeded that trading day, and fails (emailing the owner) if not. It is deliberately independent of the daily run: a run cancelled before its first step writes no `run_history` row, so the pipeline cannot detect its own absence — and in September 2026 the afternoon slot was lost on 21 of 23 days while a check that only asked "did it run?" passed every one. It stays quiet on weekends, on the market holidays listed in `scripts/check_run_health.py`, and when a failed run was recovered by the day's second slot. Run it by hand for any date:
 
 ```bash
