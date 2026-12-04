@@ -15,6 +15,35 @@ Entry template:
 
 ---
 
+## 2026-08-18 → 2026-12-04 · Two NaNs blanked the live trade log for three and a half months
+
+- **Symptom.** `glasshousefund.com/decisions.html` showed "Loading..." forever. Found by
+  the owner on 2026-12-04 while checking the site after the X account came back; the
+  console said `JSON.parse: Unexpected token 'N', ..."d_price": NaN`.
+- **Root cause.** The research agent's `get_history` tool took `float(hist["Close"].iloc[-1])`
+  from yfinance, which on 2026-08-18 and 2026-09-23 was `NaN` for AAPL and AMZN (a 30-day
+  window whose newest row had no close). `json.dumps` wrote it as the bare token `NaN`,
+  which Python's own `json.loads` accepts — so the store re-read and re-wrote the rows
+  every run, every Python-side check passed, and the exporter copied the file to
+  `public/` byte for byte. Browsers follow the JSON spec and refuse the token. The page
+  did `.map(JSON.parse)` over all 188 rows before rendering any, so two bad rows out of
+  188 took down the whole page, and the per-day permalinks (rendered in Python) looked
+  fine next to it.
+- **Fix.** `get_history` now uses the last *real* close (`dropna()`), the decision store
+  serializes with non-finite floats mapped to `null` and `allow_nan=False` so a repeat
+  fails loudly at write time, the four values in the two rows were nulled in `data/` and
+  `public/`, the page parses row by row and skips (and counts) what it cannot read, and
+  `tests/test_public_json_is_strict.py` parses every served JSON file with a strict
+  decoder — the committed data is the fixture.
+- **Detection gap.** Nothing read the site the way a browser does. Every reader of the
+  journal in CI, in tests and in the MCP server is Python, and Python is lenient about
+  exactly the token that broke it. The watchdog checks that runs happened, not that the
+  published pages render. Three and a half months is the cost of having no end-to-end
+  check on the one page the project's public claim rests on.
+- **Article angle.** The same shape as the fixture-drift bugs: a producer and its tests
+  share a tolerance the real consumer does not have. "Valid JSON" meant "Python can read
+  it" everywhere in this codebase, and the browser was the only consumer that disagreed.
+
 ## 2026-11-11 → 2026-12-04 · The deploy step lost a race with the artifact API, three times
 
 - **Symptom.** Three of the last four red daily runs (2026-11-11 run 43094309678, 2026-11-27

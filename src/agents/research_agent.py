@@ -55,10 +55,17 @@ def build_research_registry(market_data, news_client, snapshot) -> ToolRegistry:
 
     def get_history(args: HistoryInput) -> dict:
         hist = market_data.get_history(args.symbol, days=args.days)
-        if hist.empty or len(hist) < 2:
+        if hist.empty or "Close" not in hist:
             return {"symbol": args.symbol.upper(), "error": "no history"}
-        start = float(hist["Close"].iloc[0])
-        end = float(hist["Close"].iloc[-1])
+        # yfinance can return a frame whose newest rows have no close yet (a holiday, a
+        # half-finished session). float(NaN) then rode through json.dumps as the
+        # non-standard ``NaN`` literal and broke every browser reading the journal
+        # (docs/incidents.md, 2026-08-18 -> 2026-12-04). Use the last real close.
+        closes = hist["Close"].dropna()
+        if len(closes) < 2:
+            return {"symbol": args.symbol.upper(), "error": "no history"}
+        start = float(closes.iloc[0])
+        end = float(closes.iloc[-1])
         return {
             "symbol": args.symbol.upper(),
             "days": args.days,

@@ -770,19 +770,38 @@
     }
 
     async function loadDecisions() {
-      const res = await fetch("./decisions.jsonl");
-      const text = await res.text();
-
-      const entries = text.trim().split("\n")
-        .filter(line => line.trim())
-        .map(line => JSON.parse(line))
-        .reverse()
-        .slice(0, 10);
-
       const container = document.getElementById("entries");
+      let text;
+      try {
+        const res = await fetch("./decisions.jsonl");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        text = await res.text();
+      } catch (e) {
+        container.textContent = `Could not load the decision journal (${e.message}).`;
+        return;
+      }
+
+      // Parse row by row. Two rows written in Aug/Sep 2026 carried a bare NaN, which
+      // Python's json module emits but JSON.parse rejects, and a single .map(JSON.parse)
+      // over the whole file left this page on "Loading..." for three months. A bad row
+      // is now skipped and counted, never fatal.
+      const parsed = [];
+      let skipped = 0;
+      for (const line of text.split("\n")) {
+        if (!line.trim()) continue;
+        try {
+          parsed.push(JSON.parse(line));
+        } catch (e) {
+          skipped += 1;
+          console.warn("decisions.jsonl: skipping unparseable row:", e.message);
+        }
+      }
+      const entries = parsed.reverse().slice(0, 10);
 
       if (entries.length === 0) {
-        container.textContent = "No decisions yet.";
+        container.textContent = skipped
+          ? `No readable decisions (${skipped} row${skipped === 1 ? "" : "s"} could not be parsed).`
+          : "No decisions yet.";
         return;
       }
 
@@ -909,6 +928,13 @@
         html += `</div>`;
         return html;
       }).join("");
+
+      if (skipped) {
+        const note = document.createElement("p");
+        note.className = "updated-at";
+        note.textContent = `${skipped} older journal row${skipped === 1 ? "" : "s"} could not be parsed and ${skipped === 1 ? "was" : "were"} skipped.`;
+        container.prepend(note);
+      }
     }
 
     setupThemeToggle();
