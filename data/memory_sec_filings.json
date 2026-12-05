@@ -1,12 +1,12 @@
 {
-  "ingested_at": "2026-11-28T20:59:09.599495Z",
+  "ingested_at": "2026-12-05T21:20:16.404939Z",
   "ingestion": {
     "status": "ok",
-    "created": 2830,
+    "created": 2833,
     "updated": 0,
     "skipped": 0,
     "errors": [],
-    "total_processed": 2830
+    "total_processed": 2833
   },
   "processed": [
     {
@@ -645,13 +645,13 @@
     {
       "symbol": "WMT",
       "form": "10-Q",
-      "accession_number": "0000104169-26-000154",
-      "filing_date": "2026-08-28",
+      "accession_number": "0000104169-26-000174",
+      "filing_date": "2026-11-30",
       "sections": [
         "item_2",
         "item_3"
       ],
-      "records": 46
+      "records": 49
     },
     {
       "symbol": "PG",
