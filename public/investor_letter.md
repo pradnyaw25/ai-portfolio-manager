@@ -1,27 +1,27 @@
-# Portfolio gains 0.68% but trails benchmark
+# Modest decline, but relative resilience versus the benchmark
 
-*Week of 2026-11-23 to 2026-11-29*
+*Week of 2026-11-30 to 2026-12-06*
 
 ## Performance
 
-For the week ended 2026-11-29, the portfolio increased from 1034733.31 to 1041738.5, a 0.68% return. The benchmark returned 1.70%, producing alpha of -1.02%.
+For the week ended 2026-12-06, the portfolio declined -0.71%, ending at 1025355.64 from 1032661.37. The benchmark returned -0.88%, producing 0.17% of alpha.
 
 ## Winners
 
-- HD rose 7.26% this week; its return since the position was opened is 13.90%.
-- WMT gained 4.53% this week; its return since the position was opened is 13.86%.
-- MA advanced 3.67% this week; its return since the position was opened is 37.09%.
+- GLW gained 12.66% this week; its return since the position was opened is 7.64%.
+- AMD gained 11.11% this week; its return since the position was opened is 6.23%.
+- CAT gained 7.86% this week; its return since the position was opened is 5.36%.
 
 ## Losers
 
-- AMD declined 19.92% this week; its return since the position was opened is 0.00%.
-- AVGO fell 11.78% this week; its return since the position was opened is -4.99%.
-- ORCL declined 5.94% this week; its return since the position was opened is 0.00%.
+- MSFT declined -8.15% this week; its return since the position was opened is 8.60%.
+- NVDA declined -6.88% this week; its return since the position was opened is -6.23%.
+- WMT declined -3.93% this week; its return since the position was opened is 8.18%.
 
 ## Portfolio Changes
 
-We sold 30 AMD shares on 2026-11-24 and 113 ORCL shares on 2026-11-26. On 2026-11-27, we sold 70 XOM shares; bought 32 UNH shares, 20 CAT shares, 107 ORCL shares, 109 GLW shares, and 27 AMD shares.
+On 2026-12-03, the fund sold 107 shares of ORCL and 50 shares of AAPL.
 
 ## Outlook
 
-This was a positive week in absolute terms, but the portfolio lagged the benchmark. We will continue to evaluate the portfolio based on position-level performance and maintain discipline around the recent adjustments.
+This was a down week in absolute terms, but the portfolio outperformed the benchmark by 0.17%. We will continue to monitor position-level dispersion and manage the portfolio based on the available evidence.

@@ -1,244 +1,202 @@
 {
-  "week_end": "2026-11-29",
-  "week_start": "2026-11-23",
+  "week_end": "2026-12-06",
+  "week_start": "2026-11-30",
   "letter": {
-    "headline": "Portfolio gains 0.68% but trails benchmark",
-    "performance": "For the week ended 2026-11-29, the portfolio increased from 1034733.31 to 1041738.5, a 0.68% return. The benchmark returned 1.70%, producing alpha of -1.02%.",
+    "headline": "Modest decline, but relative resilience versus the benchmark",
+    "performance": "For the week ended 2026-12-06, the portfolio declined -0.71%, ending at 1025355.64 from 1032661.37. The benchmark returned -0.88%, producing 0.17% of alpha.",
     "winners": [
-      "HD rose 7.26% this week; its return since the position was opened is 13.90%.",
-      "WMT gained 4.53% this week; its return since the position was opened is 13.86%.",
-      "MA advanced 3.67% this week; its return since the position was opened is 37.09%."
+      "GLW gained 12.66% this week; its return since the position was opened is 7.64%.",
+      "AMD gained 11.11% this week; its return since the position was opened is 6.23%.",
+      "CAT gained 7.86% this week; its return since the position was opened is 5.36%."
     ],
     "losers": [
-      "AMD declined 19.92% this week; its return since the position was opened is 0.00%.",
-      "AVGO fell 11.78% this week; its return since the position was opened is -4.99%.",
-      "ORCL declined 5.94% this week; its return since the position was opened is 0.00%."
+      "MSFT declined -8.15% this week; its return since the position was opened is 8.60%.",
+      "NVDA declined -6.88% this week; its return since the position was opened is -6.23%.",
+      "WMT declined -3.93% this week; its return since the position was opened is 8.18%."
     ],
-    "portfolio_changes": "We sold 30 AMD shares on 2026-11-24 and 113 ORCL shares on 2026-11-26. On 2026-11-27, we sold 70 XOM shares; bought 32 UNH shares, 20 CAT shares, 107 ORCL shares, 109 GLW shares, and 27 AMD shares.",
-    "outlook": "This was a positive week in absolute terms, but the portfolio lagged the benchmark. We will continue to evaluate the portfolio based on position-level performance and maintain discipline around the recent adjustments."
+    "portfolio_changes": "On 2026-12-03, the fund sold 107 shares of ORCL and 50 shares of AAPL.",
+    "outlook": "This was a down week in absolute terms, but the portfolio outperformed the benchmark by 0.17%. We will continue to monitor position-level dispersion and manage the portfolio based on the available evidence."
   },
   "facts": {
-    "week_start": "2026-11-23",
-    "week_end": "2026-11-29",
-    "start_value": 1034733.31,
-    "end_value": 1041738.5,
-    "return_pct": 0.0068,
-    "benchmark_return_pct": 0.017,
-    "alpha": -0.0102,
+    "week_start": "2026-11-30",
+    "week_end": "2026-12-06",
+    "start_value": 1032661.37,
+    "end_value": 1025355.64,
+    "return_pct": -0.0071,
+    "benchmark_return_pct": -0.0088,
+    "alpha": 0.0017,
     "winners": [
       {
-        "symbol": "HD",
-        "return_since_entry_pct": 0.139,
-        "week_return_pct": 0.0726,
-        "market_value": 13761.7
+        "symbol": "GLW",
+        "return_since_entry_pct": 0.0764,
+        "week_return_pct": 0.1266,
+        "market_value": 12328.99
       },
       {
-        "symbol": "WMT",
-        "return_since_entry_pct": 0.1386,
-        "week_return_pct": 0.0453,
-        "market_value": 31152.42
+        "symbol": "AMD",
+        "return_since_entry_pct": 0.0623,
+        "week_return_pct": 0.1111,
+        "market_value": 12176.73
       },
       {
-        "symbol": "MA",
-        "return_since_entry_pct": 0.3709,
-        "week_return_pct": 0.0367,
-        "market_value": 5335.68
+        "symbol": "CAT",
+        "return_since_entry_pct": 0.0536,
+        "week_return_pct": 0.0786,
+        "market_value": 11836.5
       }
     ],
     "losers": [
       {
-        "symbol": "ORCL",
-        "return_since_entry_pct": 0.0,
-        "week_return_pct": -0.0594,
-        "market_value": 11462.91
+        "symbol": "WMT",
+        "return_since_entry_pct": 0.0818,
+        "week_return_pct": -0.0393,
+        "market_value": 29598.66
       },
       {
-        "symbol": "AVGO",
-        "return_since_entry_pct": -0.0499,
-        "week_return_pct": -0.1178,
-        "market_value": 11556.58
+        "symbol": "NVDA",
+        "return_since_entry_pct": -0.0623,
+        "week_return_pct": -0.0688,
+        "market_value": 11816.67
       },
       {
-        "symbol": "AMD",
-        "return_since_entry_pct": 0.0,
-        "week_return_pct": -0.1992,
-        "market_value": 11462.58
+        "symbol": "MSFT",
+        "return_since_entry_pct": 0.086,
+        "week_return_pct": -0.0815,
+        "market_value": 61410.25
       }
     ],
     "positions": [
       {
-        "symbol": "HD",
-        "return_since_entry_pct": 0.139,
-        "week_return_pct": 0.0726,
-        "market_value": 13761.7
-      },
-      {
-        "symbol": "WMT",
-        "return_since_entry_pct": 0.1386,
-        "week_return_pct": 0.0453,
-        "market_value": 31152.42
-      },
-      {
-        "symbol": "MA",
-        "return_since_entry_pct": 0.3709,
-        "week_return_pct": 0.0367,
-        "market_value": 5335.68
-      },
-      {
-        "symbol": "V",
-        "return_since_entry_pct": 0.2461,
-        "week_return_pct": 0.0345,
-        "market_value": 24914.48
-      },
-      {
-        "symbol": "META",
-        "return_since_entry_pct": 0.1065,
-        "week_return_pct": 0.0204,
-        "market_value": 6289.6
-      },
-      {
-        "symbol": "AAPL",
-        "return_since_entry_pct": 0.2004,
-        "week_return_pct": 0.0173,
-        "market_value": 214765.47
-      },
-      {
-        "symbol": "JNJ",
-        "return_since_entry_pct": 0.15,
-        "week_return_pct": 0.0153,
-        "market_value": 149601.94
-      },
-      {
-        "symbol": "PG",
-        "return_since_entry_pct": 0.0778,
-        "week_return_pct": 0.0151,
-        "market_value": 45980.76
-      },
-      {
-        "symbol": "CAT",
-        "return_since_entry_pct": 0.0,
-        "week_return_pct": 0.0053,
-        "market_value": 11234.8
-      },
-      {
-        "symbol": "UNH",
-        "return_since_entry_pct": 0.0,
-        "week_return_pct": 0.0043,
-        "market_value": 11245.12
-      },
-      {
-        "symbol": "NVDA",
-        "return_since_entry_pct": 0.0151,
-        "week_return_pct": -0.0031,
-        "market_value": 12791.65
-      },
-      {
-        "symbol": "JPM",
-        "return_since_entry_pct": 0.0302,
-        "week_return_pct": -0.0035,
-        "market_value": 3229.6
-      },
-      {
-        "symbol": "TSM",
-        "return_since_entry_pct": -0.0066,
-        "week_return_pct": -0.0256,
-        "market_value": 12366.9
-      },
-      {
-        "symbol": "GOOGL",
-        "return_since_entry_pct": -0.0196,
-        "week_return_pct": -0.0265,
-        "market_value": 15122.8
-      },
-      {
         "symbol": "GLW",
-        "return_since_entry_pct": 0.0,
-        "week_return_pct": -0.0284,
-        "market_value": 11453.72
-      },
-      {
-        "symbol": "MSFT",
-        "return_since_entry_pct": 0.194,
-        "week_return_pct": -0.0285,
-        "market_value": 67520.45
-      },
-      {
-        "symbol": "AMZN",
-        "return_since_entry_pct": 0.0546,
-        "week_return_pct": -0.0509,
-        "market_value": 109525.72
-      },
-      {
-        "symbol": "ORCL",
-        "return_since_entry_pct": 0.0,
-        "week_return_pct": -0.0594,
-        "market_value": 11462.91
-      },
-      {
-        "symbol": "AVGO",
-        "return_since_entry_pct": -0.0499,
-        "week_return_pct": -0.1178,
-        "market_value": 11556.58
+        "return_since_entry_pct": 0.0764,
+        "week_return_pct": 0.1266,
+        "market_value": 12328.99
       },
       {
         "symbol": "AMD",
-        "return_since_entry_pct": 0.0,
-        "week_return_pct": -0.1992,
-        "market_value": 11462.58
+        "return_since_entry_pct": 0.0623,
+        "week_return_pct": 0.1111,
+        "market_value": 12176.73
+      },
+      {
+        "symbol": "CAT",
+        "return_since_entry_pct": 0.0536,
+        "week_return_pct": 0.0786,
+        "market_value": 11836.5
+      },
+      {
+        "symbol": "AVGO",
+        "return_since_entry_pct": -0.035,
+        "week_return_pct": 0.0542,
+        "market_value": 11738.25
+      },
+      {
+        "symbol": "TSM",
+        "return_since_entry_pct": 0.0115,
+        "week_return_pct": 0.0469,
+        "market_value": 12591.95
+      },
+      {
+        "symbol": "UNH",
+        "return_since_entry_pct": 0.0397,
+        "week_return_pct": 0.0461,
+        "market_value": 11691.84
+      },
+      {
+        "symbol": "GOOGL",
+        "return_since_entry_pct": 0.0183,
+        "week_return_pct": 0.045,
+        "market_value": 15706.35
+      },
+      {
+        "symbol": "AMZN",
+        "return_since_entry_pct": 0.0539,
+        "week_return_pct": 0.0413,
+        "market_value": 109452.45
+      },
+      {
+        "symbol": "META",
+        "return_since_entry_pct": 0.1042,
+        "week_return_pct": 0.0259,
+        "market_value": 6276.75
+      },
+      {
+        "symbol": "V",
+        "return_since_entry_pct": 0.2497,
+        "week_return_pct": 0.0155,
+        "market_value": 24986.4
+      },
+      {
+        "symbol": "PG",
+        "return_since_entry_pct": 0.0966,
+        "week_return_pct": 0.0153,
+        "market_value": 46784.11
+      },
+      {
+        "symbol": "MA",
+        "return_since_entry_pct": 0.3699,
+        "week_return_pct": 0.0123,
+        "market_value": 5331.68
+      },
+      {
+        "symbol": "JPM",
+        "return_since_entry_pct": 0.0161,
+        "week_return_pct": 0.0035,
+        "market_value": 3185.3
+      },
+      {
+        "symbol": "HD",
+        "return_since_entry_pct": 0.126,
+        "week_return_pct": -0.0059,
+        "market_value": 13605.33
+      },
+      {
+        "symbol": "JNJ",
+        "return_since_entry_pct": 0.1176,
+        "week_return_pct": -0.0206,
+        "market_value": 145388.25
+      },
+      {
+        "symbol": "AAPL",
+        "return_since_entry_pct": 0.1583,
+        "week_return_pct": -0.0273,
+        "market_value": 189943.03
+      },
+      {
+        "symbol": "WMT",
+        "return_since_entry_pct": 0.0818,
+        "week_return_pct": -0.0393,
+        "market_value": 29598.66
+      },
+      {
+        "symbol": "NVDA",
+        "return_since_entry_pct": -0.0623,
+        "week_return_pct": -0.0688,
+        "market_value": 11816.67
+      },
+      {
+        "symbol": "MSFT",
+        "return_since_entry_pct": 0.086,
+        "week_return_pct": -0.0815,
+        "market_value": 61410.25
       }
     ],
     "trades": [
       {
-        "date": "2026-11-24",
-        "symbol": "AMD",
-        "action": "SELL",
-        "shares": "30"
-      },
-      {
-        "date": "2026-11-26",
+        "date": "2026-12-03",
         "symbol": "ORCL",
         "action": "SELL",
-        "shares": "113"
-      },
-      {
-        "date": "2026-11-27",
-        "symbol": "XOM",
-        "action": "SELL",
-        "shares": "70"
-      },
-      {
-        "date": "2026-11-27",
-        "symbol": "UNH",
-        "action": "BUY",
-        "shares": "32"
-      },
-      {
-        "date": "2026-11-27",
-        "symbol": "CAT",
-        "action": "BUY",
-        "shares": "20"
-      },
-      {
-        "date": "2026-11-27",
-        "symbol": "ORCL",
-        "action": "BUY",
         "shares": "107"
       },
       {
-        "date": "2026-11-27",
-        "symbol": "GLW",
-        "action": "BUY",
-        "shares": "109"
-      },
-      {
-        "date": "2026-11-27",
-        "symbol": "AMD",
-        "action": "BUY",
-        "shares": "27"
+        "date": "2026-12-03",
+        "symbol": "AAPL",
+        "action": "SELL",
+        "shares": "50"
       }
     ]
   },
-  "markdown": "# Portfolio gains 0.68% but trails benchmark\n\n*Week of 2026-11-23 to 2026-11-29*\n\n## Performance\n\nFor the week ended 2026-11-29, the portfolio increased from 1034733.31 to 1041738.5, a 0.68% return. The benchmark returned 1.70%, producing alpha of -1.02%.\n\n## Winners\n\n- HD rose 7.26% this week; its return since the position was opened is 13.90%.\n- WMT gained 4.53% this week; its return since the position was opened is 13.86%.\n- MA advanced 3.67% this week; its return since the position was opened is 37.09%.\n\n## Losers\n\n- AMD declined 19.92% this week; its return since the position was opened is 0.00%.\n- AVGO fell 11.78% this week; its return since the position was opened is -4.99%.\n- ORCL declined 5.94% this week; its return since the position was opened is 0.00%.\n\n## Portfolio Changes\n\nWe sold 30 AMD shares on 2026-11-24 and 113 ORCL shares on 2026-11-26. On 2026-11-27, we sold 70 XOM shares; bought 32 UNH shares, 20 CAT shares, 107 ORCL shares, 109 GLW shares, and 27 AMD shares.\n\n## Outlook\n\nThis was a positive week in absolute terms, but the portfolio lagged the benchmark. We will continue to evaluate the portfolio based on position-level performance and maintain discipline around the recent adjustments.\n",
+  "markdown": "# Modest decline, but relative resilience versus the benchmark\n\n*Week of 2026-11-30 to 2026-12-06*\n\n## Performance\n\nFor the week ended 2026-12-06, the portfolio declined -0.71%, ending at 1025355.64 from 1032661.37. The benchmark returned -0.88%, producing 0.17% of alpha.\n\n## Winners\n\n- GLW gained 12.66% this week; its return since the position was opened is 7.64%.\n- AMD gained 11.11% this week; its return since the position was opened is 6.23%.\n- CAT gained 7.86% this week; its return since the position was opened is 5.36%.\n\n## Losers\n\n- MSFT declined -8.15% this week; its return since the position was opened is 8.60%.\n- NVDA declined -6.88% this week; its return since the position was opened is -6.23%.\n- WMT declined -3.93% this week; its return since the position was opened is 8.18%.\n\n## Portfolio Changes\n\nOn 2026-12-03, the fund sold 107 shares of ORCL and 50 shares of AAPL.\n\n## Outlook\n\nThis was a down week in absolute terms, but the portfolio outperformed the benchmark by 0.17%. We will continue to monitor position-level dispersion and manage the portfolio based on the available evidence.\n",
   "grounding": {
     "status": "ok",
     "grounded": true,
