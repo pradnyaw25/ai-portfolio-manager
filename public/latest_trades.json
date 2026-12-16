@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "run_id": "run_20261216T195454Z_52a254ea",
+    "date": "2026-12-16",
+    "symbol": "NVDA",
+    "action": "SELL",
+    "shares": 85,
+    "price": 122.73500061035156,
+    "total": 10432.475051879883,
+    "reasoning": "stop-loss: NVDA down -17% from cost basis"
+  },
+  {
+    "run_id": "run_20261216T195454Z_52a254ea",
+    "date": "2026-12-16",
+    "symbol": "GLW",
+    "action": "SELL",
+    "shares": 109,
+    "price": 105.75499725341797,
+    "total": 11527.294700622559,
+    "reasoning": "Exit the small GLW position. It is down 17.5% over 30 days, has only a 0.6% gain versus cost, and lacks confirming relative strength in a broad risk-off market. This follows the fund's higher-priority lesson to simplify and trim sustained momentum failures rather than average into weakness."
+  },
+  {
+    "run_id": "run_20261216T195454Z_52a254ea",
+    "date": "2026-12-16",
+    "symbol": "ORCL",
+    "action": "BUY",
+    "shares": 113,
+    "price": 110.64009857177734,
+    "total": 12502.33113861084,
+    "reasoning": "Initiates a meaningful cloud and enterprise-software position. Oracle adds recurring enterprise revenue and AI infrastructure exposure while diversifying the portfolio's existing consumer and mega-cap technology holdings."
+  },
+  {
+    "run_id": "run_20261216T195454Z_52a254ea",
+    "date": "2026-12-16",
+    "symbol": "XOM",
+    "action": "BUY",
+    "shares": 85,
+    "price": 146.72999572753906,
+    "total": 12472.04963684082,
+    "reasoning": "Adds energy-sector diversification and cash-flow exposure, helping balance the portfolio's substantial technology allocation and providing a potential inflation and commodity-price hedge."
+  },
+  {
+    "run_id": "run_20261216T195454Z_52a254ea",
+    "date": "2026-12-16",
+    "symbol": "GOOGL",
+    "action": "BUY",
+    "shares": 47,
+    "price": 266.0050048828125,
+    "total": 12502.235229492188,
+    "reasoning": "Adds to a comparatively modest existing position in a highly profitable platform business with search, cloud, advertising, and AI optionality. The purchase remains well below the portfolio's largest existing single-name exposures."
+  },
+  {
+    "run_id": "run_20261216T195454Z_52a254ea",
+    "date": "2026-12-16",
+    "symbol": "UNH",
+    "action": "BUY",
+    "shares": 37,
+    "price": 339.7200012207031,
+    "total": 12569.640045166016,
+    "reasoning": "Expands healthcare exposure through a large, diversified managed-care and services business, improving sector balance versus the portfolio's technology-heavy allocation."
+  },
+  {
+    "run_id": "run_20261216T195454Z_52a254ea",
+    "date": "2026-12-16",
+    "symbol": "TSLA",
+    "action": "BUY",
+    "shares": 34,
+    "price": 366.8800048828125,
+    "total": 12473.920166015625,
+    "reasoning": "Initiates a measured growth allocation to electric vehicles, energy storage, and autonomy. Position sizing is kept near the required allocation level given the stock's higher volatility and execution sensitivity."
+  }
+]

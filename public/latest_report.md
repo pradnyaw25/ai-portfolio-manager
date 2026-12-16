@@ -1,45 +1,52 @@
-# Portfolio Report, 2026-12-04
+# Portfolio Report, 2026-12-16
 
 ## Summary
-- **Run ID:** `run_20261204T190043Z_d7f6e545`
-- **Total Value:** $1,025,355.64
-- **Cash:** $289,506.16 (28.2%)
-- **Invested:** $735,849.48
-- **Positions:** 19
+- **Run ID:** `run_20261216T195454Z_52a254ea`
+- **Total Value:** $994,291.23
+- **Cash:** $248,945.76 (25.0%)
+- **Invested:** $745,345.47
+- **Positions:** 20
 - **Outlook:** NEUTRAL
 
 ## Holdings
 
 | Symbol | Shares | Avg Cost | Current | P&L % |
 |--------|--------|----------|---------|-------|
-| AAPL | 549 | $298.69 | $345.98 | 15.8% |
-| JNJ | 543 | $239.58 | $267.75 | 11.8% |
-| AMZN | 431 | $240.96 | $253.95 | 5.4% |
-| MSFT | 137 | $412.76 | $448.25 | 8.6% |
-| PG | 266 | $160.38 | $175.88 | 9.7% |
-| WMT | 234 | $116.93 | $126.49 | 8.2% |
-| V | 58 | $344.73 | $430.80 | 25.0% |
-| GOOGL | 55 | $280.45 | $285.57 | 1.8% |
-| HD | 38 | $317.96 | $358.04 | 12.6% |
-| TSM | 35 | $355.68 | $359.77 | 1.2% |
-| GLW | 109 | $105.08 | $113.11 | 7.6% |
-| AMD | 27 | $424.54 | $450.99 | 6.2% |
-| CAT | 20 | $561.74 | $591.83 | 5.4% |
-| NVDA | 85 | $148.25 | $139.02 | -6.2% |
-| AVGO | 37 | $328.75 | $317.25 | -3.5% |
-| UNH | 32 | $351.41 | $365.37 | 4.0% |
-| META | 10 | $568.43 | $627.67 | 10.4% |
-| MA | 8 | $486.51 | $666.46 | 37.0% |
-| JPM | 10 | $313.49 | $318.53 | 1.6% |
+| AAPL | 549 | $298.69 | $327.12 | 9.5% |
+| JNJ | 543 | $239.58 | $254.60 | 6.3% |
+| AMZN | 431 | $240.96 | $249.41 | 3.5% |
+| MSFT | 137 | $412.76 | $424.69 | 2.9% |
+| PG | 266 | $160.38 | $173.20 | 8.0% |
+| WMT | 234 | $116.93 | $119.76 | 2.4% |
+| GOOGL | 102 | $273.79 | $266.01 | -2.8% |
+| V | 58 | $344.73 | $419.28 | 21.6% |
+| UNH | 69 | $345.14 | $339.72 | -1.6% |
+| AVGO | 37 | $328.75 | $362.08 | 10.1% |
+| HD | 38 | $317.96 | $329.57 | 3.6% |
+| ORCL | 113 | $110.64 | $110.64 | 0.0% |
+| TSLA | 34 | $366.88 | $366.88 | 0.0% |
+| XOM | 85 | $146.73 | $146.73 | 0.0% |
+| AMD | 27 | $424.54 | $451.49 | 6.3% |
+| TSM | 35 | $355.68 | $332.52 | -6.5% |
+| CAT | 20 | $561.74 | $541.04 | -3.7% |
+| META | 10 | $568.43 | $676.60 | 19.0% |
+| MA | 8 | $486.51 | $642.97 | 32.2% |
+| JPM | 10 | $313.49 | $291.29 | -7.1% |
 
 ## Today's Trades
 
-No trades executed today.
+- **SELL** 85 NVDA @ $122.74, stop-loss: NVDA down -17% from cost basis
+- **SELL** 109 GLW @ $105.75. Exit the small GLW position. It is down 17.5% over 30 days, has only a 0.6% gain versus cost, and lacks confirming relative strength in a broad risk-off market. This follows the fund's higher-priority lesson to simplify and trim sustained momentum failures rather than average into weakness.
+- **BUY** 113 ORCL @ $110.64. Initiates a meaningful cloud and enterprise-software position. Oracle adds recurring enterprise revenue and AI infrastructure exposure while diversifying the portfolio's existing consumer and mega-cap technology holdings.
+- **BUY** 85 XOM @ $146.73. Adds energy-sector diversification and cash-flow exposure, helping balance the portfolio's substantial technology allocation and providing a potential inflation and commodity-price hedge.
+- **BUY** 47 GOOGL @ $266.01. Adds to a comparatively modest existing position in a highly profitable platform business with search, cloud, advertising, and AI optionality. The purchase remains well below the portfolio's largest existing single-name exposures.
+- **BUY** 37 UNH @ $339.72. Expands healthcare exposure through a large, diversified managed-care and services business, improving sector balance versus the portfolio's technology-heavy allocation.
+- **BUY** 34 TSLA @ $366.88. Initiates a measured growth allocation to electric vehicles, energy storage, and autonomy. Position sizing is kept near the required allocation level given the stock's higher volatility and execution sensitivity.
 
 ## Analysis
 
-No purchases or sales are warranted. Preserve the 28.23% cash reserve, hold the profitable core without increasing concentration, and do not average down in weak technology or semiconductor holdings until price trends and market breadth improve.
+Maintain a neutral, low-turnover posture: exit GLW as the clearest weak small position, retain stronger relative-strength holdings without adding, avoid averaging into weak technology and semiconductor exposure, and preserve the substantial cash reserve until breadth improves.
 
 ## Risk Assessment
 
-The primary risk is concentration, not insufficient exposure. AAPL, JNJ and AMZN represent a large share of invested capital, while technology-linked holdings remain correlated to AI-spending expectations and valuation compression. NVDA, MSFT, TSM and UNH have materially weak 30-day momentum; AVGO remains below cost despite its rebound. The cash reserve moderates total-portfolio drawdown but does not eliminate losses in the concentrated equity sleeve.
+Primary risks are concentration and correlated downside. AAPL, JNJ and AMZN dominate invested capital, while technology, health care and consumer discretionary account for most exposure. Semiconductor weakness is correlated across NVDA, AMD and TSM; mega-cap technology weakness extends to MSFT and GOOGL. Elevated VIX and broad negative 30-day momentum raise the probability that short-term rallies fail. Cash cushions total-portfolio volatility but does not remove single-name risk in the large core positions.
