@@ -1,10 +1,10 @@
 # Portfolio Report, 2026-12-17
 
 ## Summary
-- **Run ID:** `run_20261217T163026Z_b8b08d7b`
-- **Total Value:** $1,004,781.07
-- **Cash:** $248,945.76 (24.8%)
-- **Invested:** $755,835.32
+- **Run ID:** `run_20261217T182841Z_3bf77a3b`
+- **Total Value:** $1,007,878.65
+- **Cash:** $248,945.76 (24.7%)
+- **Invested:** $758,932.89
 - **Positions:** 20
 - **Outlook:** NEUTRAL
 
@@ -12,26 +12,26 @@
 
 | Symbol | Shares | Avg Cost | Current | P&L % |
 |--------|--------|----------|---------|-------|
-| AAPL | 549 | $298.69 | $328.15 | 9.9% |
-| JNJ | 543 | $239.58 | $250.42 | 4.5% |
-| AMZN | 431 | $240.96 | $258.13 | 7.1% |
-| MSFT | 137 | $412.76 | $440.67 | 6.8% |
-| PG | 266 | $160.38 | $171.50 | 6.9% |
-| GOOGL | 102 | $273.79 | $278.33 | 1.7% |
-| WMT | 234 | $116.93 | $119.08 | 1.8% |
-| V | 58 | $344.73 | $421.15 | 22.2% |
-| UNH | 69 | $345.14 | $348.23 | 0.9% |
-| AVGO | 37 | $328.75 | $380.66 | 15.8% |
-| ORCL | 113 | $110.64 | $119.40 | 7.9% |
-| AMD | 27 | $424.54 | $494.88 | 16.6% |
-| TSLA | 34 | $366.88 | $377.21 | 2.8% |
-| XOM | 85 | $146.73 | $149.31 | 1.8% |
-| TSM | 35 | $355.68 | $354.01 | -0.5% |
-| HD | 38 | $317.96 | $325.83 | 2.5% |
-| CAT | 20 | $561.74 | $566.74 | 0.9% |
-| META | 10 | $568.43 | $704.23 | 23.9% |
-| MA | 8 | $486.51 | $643.38 | 32.2% |
-| JPM | 10 | $313.49 | $299.80 | -4.4% |
+| AAPL | 549 | $298.69 | $329.45 | 10.3% |
+| JNJ | 543 | $239.58 | $252.31 | 5.3% |
+| AMZN | 431 | $240.96 | $259.03 | 7.5% |
+| MSFT | 137 | $412.76 | $440.93 | 6.8% |
+| PG | 266 | $160.38 | $171.79 | 7.1% |
+| GOOGL | 102 | $273.79 | $278.71 | 1.8% |
+| WMT | 234 | $116.93 | $119.39 | 2.1% |
+| V | 58 | $344.73 | $422.30 | 22.5% |
+| UNH | 69 | $345.14 | $346.75 | 0.5% |
+| AVGO | 37 | $328.75 | $385.70 | 17.3% |
+| ORCL | 113 | $110.64 | $120.52 | 8.9% |
+| AMD | 27 | $424.54 | $501.37 | 18.1% |
+| TSLA | 34 | $366.88 | $377.31 | 2.8% |
+| XOM | 85 | $146.73 | $149.63 | 2.0% |
+| HD | 38 | $317.96 | $328.52 | 3.3% |
+| TSM | 35 | $355.68 | $355.80 | 0.0% |
+| CAT | 20 | $561.74 | $568.15 | 1.1% |
+| META | 10 | $568.43 | $708.51 | 24.6% |
+| MA | 8 | $486.51 | $644.72 | 32.5% |
+| JPM | 10 | $313.49 | $301.37 | -3.9% |
 
 ## Today's Trades
 
@@ -39,8 +39,8 @@ No trades executed today.
 
 ## Analysis
 
-Maintain a neutral, low-turnover stance: execute no trades, retain the roughly one-quarter cash reserve, hold core profitable positions, and require broader and more persistent relative-strength confirmation before deploying cash. Sources used include current 5-day and 30-day returns, supplied market and company news, and risk memory IDs risk_lesson:run_20260729T184341Z_54100baf:report_risk, risk_lesson:run_20260803T191113Z_b5f11a59:report_risk, risk_lesson:run_20260730T161151Z_1b5d1b4c:report_risk, trade:run_20260812T183945Z_0d1bf062:AAPL:SELL, and report_summary:run_20261028T163624Z_f7ac1816.
+No trades. Maintain a neutral, low-turnover posture: preserve the 24.7% liquidity reserve, hold profitable core positions, avoid adding to concentrated leaders or damaged momentum names, and wait for broader market confirmation before deploying cash.
 
 ## Risk Assessment
 
-Concentration is the primary risk. AAPL is approximately 17.9% of total portfolio value, while JNJ and AMZN are also large positions. The top holdings create meaningful single-name and correlated-sector exposure despite the cash buffer. Momentum risk is broad: MSFT, AMD, TSM, JPM, UNH, JNJ, GOOGL, ORCL and XOM have all fallen materially over 30 days. Fund memory continues to prioritize selective trimming over averaging down in weakening names and cautions against adding to already concentrated leaders.
+Primary risks are concentration and correlated downside. AAPL, JNJ, AMZN, and MSFT dominate the portfolio, while technology, health care, and consumer discretionary account for most invested capital. Several holdings have fallen more than SPY over 30 days, including AMD, MSFT, TSM, UNH, JPM, ORCL, GOOGL, JNJ, and XOM. The portfolio should avoid adding to concentrated leaders or chasing high-beta rebound candidates. Memory also supports low turnover, selective trimming rather than averaging into sustained weakness, and maintaining liquidity.
