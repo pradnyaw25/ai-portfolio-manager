@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-16T19:57:23.133793Z",
-  "count": 157,
+  "updated_at": "2026-12-17T16:33:51.596221Z",
+  "count": 158,
   "runs": [
+    {
+      "run_id": "run_20261217T163026Z_b8b08d7b",
+      "status": "success",
+      "completed_at": "2026-12-17T16:33:46.734425Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1004781.0721130371,
+      "llm_cost_usd": 0.087787,
+      "llm_calls": 9,
+      "llm_latency_ms": 165118.3
+    },
     {
       "run_id": "run_20261216T195454Z_52a254ea",
       "status": "success",
