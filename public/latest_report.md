@@ -1,10 +1,10 @@
-# Portfolio Report, 2026-12-17
+# Portfolio Report, 2026-12-18
 
 ## Summary
-- **Run ID:** `run_20261217T182841Z_3bf77a3b`
-- **Total Value:** $1,007,878.65
-- **Cash:** $248,945.76 (24.7%)
-- **Invested:** $758,932.89
+- **Run ID:** `run_20261218T161252Z_6ac33af1`
+- **Total Value:** $1,020,627.46
+- **Cash:** $248,945.76 (24.4%)
+- **Invested:** $771,681.70
 - **Positions:** 20
 - **Outlook:** NEUTRAL
 
@@ -12,26 +12,26 @@
 
 | Symbol | Shares | Avg Cost | Current | P&L % |
 |--------|--------|----------|---------|-------|
-| AAPL | 549 | $298.69 | $329.45 | 10.3% |
-| JNJ | 543 | $239.58 | $252.31 | 5.3% |
-| AMZN | 431 | $240.96 | $259.03 | 7.5% |
-| MSFT | 137 | $412.76 | $440.93 | 6.8% |
-| PG | 266 | $160.38 | $171.79 | 7.1% |
-| GOOGL | 102 | $273.79 | $278.71 | 1.8% |
-| WMT | 234 | $116.93 | $119.39 | 2.1% |
-| V | 58 | $344.73 | $422.30 | 22.5% |
-| UNH | 69 | $345.14 | $346.75 | 0.5% |
-| AVGO | 37 | $328.75 | $385.70 | 17.3% |
-| ORCL | 113 | $110.64 | $120.52 | 8.9% |
-| AMD | 27 | $424.54 | $501.37 | 18.1% |
-| TSLA | 34 | $366.88 | $377.31 | 2.8% |
-| XOM | 85 | $146.73 | $149.63 | 2.0% |
-| HD | 38 | $317.96 | $328.52 | 3.3% |
-| TSM | 35 | $355.68 | $355.80 | 0.0% |
-| CAT | 20 | $561.74 | $568.15 | 1.1% |
-| META | 10 | $568.43 | $708.51 | 24.6% |
-| MA | 8 | $486.51 | $644.72 | 32.5% |
-| JPM | 10 | $313.49 | $301.37 | -3.9% |
+| AAPL | 549 | $298.69 | $336.32 | 12.6% |
+| JNJ | 543 | $239.58 | $253.71 | 5.9% |
+| AMZN | 431 | $240.96 | $265.81 | 10.3% |
+| MSFT | 137 | $412.76 | $450.81 | 9.2% |
+| PG | 266 | $160.38 | $174.58 | 8.9% |
+| GOOGL | 102 | $273.79 | $282.39 | 3.1% |
+| WMT | 234 | $116.93 | $122.29 | 4.6% |
+| V | 58 | $344.73 | $430.96 | 25.0% |
+| UNH | 69 | $345.14 | $350.14 | 1.4% |
+| AVGO | 37 | $328.75 | $389.12 | 18.4% |
+| AMD | 27 | $424.54 | $504.67 | 18.9% |
+| ORCL | 113 | $110.64 | $120.40 | 8.8% |
+| TSLA | 34 | $366.88 | $392.34 | 6.9% |
+| XOM | 85 | $146.73 | $153.29 | 4.5% |
+| HD | 38 | $317.96 | $332.37 | 4.5% |
+| TSM | 35 | $355.68 | $354.49 | -0.3% |
+| CAT | 20 | $561.74 | $571.63 | 1.8% |
+| META | 10 | $568.43 | $714.13 | 25.6% |
+| MA | 8 | $486.51 | $659.75 | 35.6% |
+| JPM | 10 | $313.49 | $305.16 | -2.7% |
 
 ## Today's Trades
 
@@ -39,8 +39,8 @@ No trades executed today.
 
 ## Analysis
 
-No trades. Maintain a neutral, low-turnover posture: preserve the 24.7% liquidity reserve, hold profitable core positions, avoid adding to concentrated leaders or damaged momentum names, and wait for broader market confirmation before deploying cash.
+No trades. Hold existing core positions, retain the 24.4% cash reserve, avoid adding to concentrated or weak-momentum holdings, and require sustained intermediate-term confirmation before deploying capital.
 
 ## Risk Assessment
 
-Primary risks are concentration and correlated downside. AAPL, JNJ, AMZN, and MSFT dominate the portfolio, while technology, health care, and consumer discretionary account for most invested capital. Several holdings have fallen more than SPY over 30 days, including AMD, MSFT, TSM, UNH, JPM, ORCL, GOOGL, JNJ, and XOM. The portfolio should avoid adding to concentrated leaders or chasing high-beta rebound candidates. Memory also supports low turnover, selective trimming rather than averaging into sustained weakness, and maintaining liquidity.
+The key risk is not insufficient equity exposure but concentrated and correlated exposure. AAPL is approximately 18.1% of total portfolio value, JNJ approximately 13.5%, and AMZN approximately 11.2%; the top four holdings also include MSFT and dominate invested capital. Technology-linked holdings remain exposed to AI-spending, valuation, regulatory, and momentum-reversal risk. Broad weakness across health care, financials, energy, consumer, and cyclicals reduces the diversification benefit of the current equity sleeve. Cash moderates total-portfolio volatility but does not eliminate single-name risk inside invested assets.
