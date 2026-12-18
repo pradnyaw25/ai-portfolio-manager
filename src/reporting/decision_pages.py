@@ -150,6 +150,20 @@ footer { margin-top:48px; border-top:1px solid var(--row-border); padding-top:16
   .topbar { flex-direction:column; align-items:flex-start; gap:12px; }
   .nav a { padding:0 9px; font-size:13px; }
 }
+
+    /* long-form articles (src/reporting/article_pages.py) */
+    .prose { max-width: 720px; font-size: 17px; line-height: 1.65; }
+    .prose p, .prose ul, .prose blockquote, .prose table { margin: 0 0 18px; }
+    .prose h2 { margin-top: 36px; }
+    .prose table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .prose th, .prose td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .prose th { color: var(--muted); font-weight: 600; }
+    .prose th:empty { border-bottom: none; }
+    .prose blockquote { margin-left: 0; padding: 4px 16px; border-left: 3px solid var(--border-strong, var(--border)); color: var(--muted); }
+    .prose blockquote p { margin: 0; }
+    .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; padding: 1px 5px; border-radius: 4px; background: var(--surface-subtle, rgba(127,127,127,0.15)); }
+    .prose hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+    .prose li { margin-bottom: 6px; }
 """
 
 _THEME_SCRIPT = """
@@ -270,6 +284,7 @@ def _shell(
         {nav("decisions.html", "Trade log")}
         {nav("letters/", "Weekly Investor Letters")}
         {nav("predictions.html", "Prediction Accuracy")}
+        {nav("articles/", "Writing")}
         {nav("engineering.html", "Engineering")}
         {nav("about.html", "About")}
       </nav>
@@ -857,12 +872,14 @@ def build_sitemap(
     entries: list[dict],
     symbols: list[str] | None = None,
     letters: list[str] | None = None,
+    articles: list[str] | None = None,
 ) -> str:
     """Generate sitemap.xml from the real page set. Replaces the hand-written file,
     which went stale the moment decision pages started being emitted.
 
     ``symbols`` is the set of tickers that earned a hub page (see export);
-    ``letters`` is the set of ``week_end`` dates that have a published letter page."""
+    ``letters`` is the set of ``week_end`` dates that have a published letter page;
+    ``articles`` is the set of slugs with a published long-form page."""
     latest = entries[-1]["date"] if entries else None
 
     def url(loc: str, changefreq: str, priority: str, lastmod: str | None) -> str:
@@ -895,6 +912,11 @@ def build_sitemap(
         for week_end in sorted(letters, reverse=True):
             parts.append(url(f"{SITE}/letters/{week_end}.html", "monthly", "0.6", week_end))
 
+    if articles:
+        parts.append(url(f"{SITE}/articles/", "monthly", "0.8", latest))
+        for slug in articles:
+            parts.append(url(f"{SITE}/articles/{slug}.html", "monthly", "0.8", latest))
+
     body = "\n".join(parts)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -923,6 +945,7 @@ def export(
     rows: list[dict] | None = None,
     public_dir: Path | None = None,
     letters: list[str] | None = None,
+    articles: list[str] | None = None,
 ) -> list[str]:
     """Write /decisions/*.html, /decisions/index.html, /symbols/*.html and sitemap.xml.
     Returns the decision dates published.
@@ -962,7 +985,7 @@ def export(
     # Only non-empty hubs go in the sitemap; empty placeholders stay noindexed.
     indexable = [s for s in hub_symbols if touches.get(s)]
     (public_dir / "sitemap.xml").write_text(
-        build_sitemap(entries, symbols=indexable, letters=letters)
+        build_sitemap(entries, symbols=indexable, letters=letters, articles=articles)
     )
 
     logger.info(
