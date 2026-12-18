@@ -1,10 +1,10 @@
 # Portfolio Report, 2026-12-18
 
 ## Summary
-- **Run ID:** `run_20261218T161252Z_6ac33af1`
-- **Total Value:** $1,020,627.46
+- **Run ID:** `run_20261218T180911Z_13051852`
+- **Total Value:** $1,020,898.65
 - **Cash:** $248,945.76 (24.4%)
-- **Invested:** $771,681.70
+- **Invested:** $771,952.89
 - **Positions:** 20
 - **Outlook:** NEUTRAL
 
@@ -12,26 +12,26 @@
 
 | Symbol | Shares | Avg Cost | Current | P&L % |
 |--------|--------|----------|---------|-------|
-| AAPL | 549 | $298.69 | $336.32 | 12.6% |
-| JNJ | 543 | $239.58 | $253.71 | 5.9% |
-| AMZN | 431 | $240.96 | $265.81 | 10.3% |
-| MSFT | 137 | $412.76 | $450.81 | 9.2% |
-| PG | 266 | $160.38 | $174.58 | 8.9% |
+| AAPL | 549 | $298.69 | $337.22 | 12.9% |
+| JNJ | 543 | $239.58 | $254.52 | 6.2% |
+| AMZN | 431 | $240.96 | $265.51 | 10.2% |
+| MSFT | 137 | $412.76 | $448.11 | 8.6% |
+| PG | 266 | $160.38 | $174.23 | 8.6% |
 | GOOGL | 102 | $273.79 | $282.39 | 3.1% |
-| WMT | 234 | $116.93 | $122.29 | 4.6% |
-| V | 58 | $344.73 | $430.96 | 25.0% |
-| UNH | 69 | $345.14 | $350.14 | 1.4% |
-| AVGO | 37 | $328.75 | $389.12 | 18.4% |
-| AMD | 27 | $424.54 | $504.67 | 18.9% |
-| ORCL | 113 | $110.64 | $120.40 | 8.8% |
-| TSLA | 34 | $366.88 | $392.34 | 6.9% |
-| XOM | 85 | $146.73 | $153.29 | 4.5% |
-| HD | 38 | $317.96 | $332.37 | 4.5% |
-| TSM | 35 | $355.68 | $354.49 | -0.3% |
-| CAT | 20 | $561.74 | $571.63 | 1.8% |
-| META | 10 | $568.43 | $714.13 | 25.6% |
-| MA | 8 | $486.51 | $659.75 | 35.6% |
-| JPM | 10 | $313.49 | $305.16 | -2.7% |
+| WMT | 234 | $116.93 | $121.88 | 4.2% |
+| V | 58 | $344.73 | $429.31 | 24.5% |
+| UNH | 69 | $345.14 | $348.34 | 0.9% |
+| AVGO | 37 | $328.75 | $390.36 | 18.7% |
+| AMD | 27 | $424.54 | $512.15 | 20.6% |
+| ORCL | 113 | $110.64 | $119.85 | 8.3% |
+| TSLA | 34 | $366.88 | $390.40 | 6.4% |
+| XOM | 85 | $146.73 | $153.49 | 4.6% |
+| HD | 38 | $317.96 | $332.36 | 4.5% |
+| TSM | 35 | $355.68 | $356.43 | 0.2% |
+| CAT | 20 | $561.74 | $574.43 | 2.3% |
+| META | 10 | $568.43 | $714.45 | 25.7% |
+| MA | 8 | $486.51 | $657.48 | 35.1% |
+| JPM | 10 | $313.49 | $305.44 | -2.6% |
 
 ## Today's Trades
 
@@ -39,8 +39,8 @@ No trades executed today.
 
 ## Analysis
 
-No trades. Hold existing core positions, retain the 24.4% cash reserve, avoid adding to concentrated or weak-momentum holdings, and require sustained intermediate-term confirmation before deploying capital.
+Maintain a neutral, low-turnover posture with no trades. Preserve the 24.4% cash reserve, hold profitable core positions, do not add to concentrated holdings, and wait for broad 30-day momentum confirmation before increasing equity exposure. Sources used include current five-day and 30-day returns, supplied news, risk_lesson:run_20260729T184341Z_54100baf:report_risk, risk_lesson:run_20260803T191113Z_b5f11a59:report_risk, trade:run_20260812T183945Z_0d1bf062:AAPL:SELL, and report_summary:run_20261217T163026Z_b8b08d7b.
 
 ## Risk Assessment
 
-The key risk is not insufficient equity exposure but concentrated and correlated exposure. AAPL is approximately 18.1% of total portfolio value, JNJ approximately 13.5%, and AMZN approximately 11.2%; the top four holdings also include MSFT and dominate invested capital. Technology-linked holdings remain exposed to AI-spending, valuation, regulatory, and momentum-reversal risk. Broad weakness across health care, financials, energy, consumer, and cyclicals reduces the diversification benefit of the current equity sleeve. Cash moderates total-portfolio volatility but does not eliminate single-name risk inside invested assets.
+The principal risk is concentration rather than lack of equity exposure. AAPL represents about 18.1% of total portfolio value, JNJ about 13.5%, AMZN about 11.2%, and MSFT about 6.0%. These four holdings, together with technology-linked positions, create meaningful correlated downside exposure. The portfolio should not average into weakening names, especially AAPL, MSFT, JNJ, JPM, TSM, UNH and XOM, merely because they remain above cost. This follows prior risk lessons emphasizing disciplined trimming, avoidance of overtrading, and preservation of liquidity.
