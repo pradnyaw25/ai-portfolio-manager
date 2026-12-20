@@ -53,6 +53,19 @@ EXPECTED_SLOTS = ("morning", "afternoon")
 # not stop the real afternoon fire from running (scripts/slot_already_served.py).
 MANUAL_SLOT = "manual"
 
+# The tweets a run publishes, as recorded on its run_history row (each a dict from
+# TweetPublishResult.to_dict(): status, error, http_status, ...). "posted", "dry_run",
+# "skipped" and "blocked_grounding" are all fine outcomes; only status "error" means
+# the fund decided and traded and nothing reached X. From 2026-11-16 to 2026-12-04
+# every tweet failed with 402 Payment Required (the X API plan had lapsed), 13 runs
+# straight, and this check passed every one of them because it only asked whether
+# the fund ran. The run itself warns, but a warning on a green job is read by no one.
+TWEET_FIELDS = (
+    ("tweet_publish", "daily tweet"),
+    ("receipts_publish", "receipts tweet"),
+    ("spotlight_publish", "spotlight tweet"),
+)
+
 # NYSE full-day closures. Only weekdays are listed — a weekend is already handled.
 #
 # Kept as a literal rather than a dependency: the check must not need network access
@@ -154,6 +167,38 @@ def _slot(run: dict) -> str | None:
     return "morning" if stamp.hour < MORNING_CUTOFF_HOUR_UTC else "afternoon"
 
 
+def _tweet_failures(runs: list[dict]) -> list[str]:
+    """One line per tweet that errored across ``runs``, oldest run first."""
+    failures = []
+    for run in sorted(runs, key=lambda r: str(r.get("started_at") or "")):
+        for field, label in TWEET_FIELDS:
+            result = run.get(field)
+            if not isinstance(result, dict) or result.get("status") != "error":
+                continue
+            http = result.get("http_status")
+            where = f"HTTP {http}" if http else (result.get("error_code") or "no status")
+            failures.append(
+                f"{label} ({run.get('run_id')}, {where}): "
+                f"{result.get('error') or 'no error detail recorded'}"
+            )
+    return failures
+
+
+def _tweet_failure_hint(failures: list[str]) -> str:
+    """What the HTTP status usually means, so the email says where to look."""
+    joined = " ".join(failures)
+    if "HTTP 402" in joined:
+        return "402 is billing: the X API plan has lapsed or its credit is spent."
+    if "HTTP 401" in joined or "HTTP 403" in joined:
+        return (
+            "401/403 is auth: the app's keys were revoked, its permissions were reduced, "
+            "or the account is locked."
+        )
+    if "HTTP 429" in joined:
+        return "429 is the monthly post cap or a rate limit."
+    return "Check the run's log for the publisher's error."
+
+
 def check(runs: list[dict], today: date) -> tuple[bool, str]:
     """Return (healthy, message).
 
@@ -169,6 +214,11 @@ def check(runs: list[dict], today: date) -> tuple[bool, str]:
     September 2026 the afternoon slot was lost on 21 of 23 trading days and nothing
     said so. Since the daily run now absorbs the scheduler delay instead of budgeting
     for it, a missing slot is rare enough to page on.
+
+    A run whose tweets errored is paged too, even though the fund traded: the tweets
+    are the fund's only outbound channel, and in November 2026 they failed for thirteen
+    runs straight while every job stayed green. A tweet that was skipped, dry-run or
+    blocked by the grounding gate is a decision, not a failure, and does not page.
     """
     if not is_trading_day(today):
         return True, f"{today} is not a trading day — nothing expected."
@@ -212,6 +262,17 @@ def check(runs: list[dict], today: date) -> tuple[bool, str]:
             f"Run' entries in the Actions tab; it names the slot, fire time and delay. "
             f"If data/slot_claims/ has a {today}-{missing[0]}.json, that run DID start "
             f"its cycle and its final push failed: its trades may be unrecorded."
+        )
+
+    tweet_failures = _tweet_failures(todays)
+    if tweet_failures:
+        return False, (
+            f"TWEETS FAILED on {today}: {len(tweet_failures)} tweet(s) errored across "
+            f"{len(todays)} run(s). The fund decided and traded but nothing reached X. "
+            f"{_tweet_failure_hint(tweet_failures)} "
+            + " | ".join(tweet_failures)
+            + ". From 2026-11-16 to 2026-12-04 every tweet failed with 402 and this "
+            "check passed, because it only asked whether the fund ran."
         )
 
     failed_earlier = [r for r in todays if str(r.get("status") or "") != "success"]

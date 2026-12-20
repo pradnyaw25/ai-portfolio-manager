@@ -15,6 +15,33 @@ Entry template:
 
 ---
 
+## 2026-11-16 → 2026-12-04 · Every tweet failed for thirteen runs and nothing paged
+
+- **Symptom.** From the 2026-11-16 afternoon run to the 2026-12-04 run, every post to X
+  returned `402 Client Error: Payment Required` (one `403 Forbidden` on 11-24): 13 runs,
+  25 tweets — daily, receipts and spotlight alike — none delivered. The account went quiet
+  for three weeks in the middle of the launch window. Posting resumed by itself on
+  2026-12-16 once the account was back.
+- **Root cause.** The X API plan's billing lapsed (402 is X's billing status; the 403 on
+  11-24 is consistent with the app being restricted in between). An account-side event,
+  not a code change — the publisher's request was the same one that had posted 143 times.
+- **Fix.** `scripts/check_run_health.py` now pages when any tweet on a successful run has
+  publish status `error`, naming the tweet, the run, the HTTP status and what that status
+  usually means (402 billing, 401/403 auth, 429 cap). Skipped, dry-run and
+  grounding-blocked tweets are decisions and stay quiet. Verified against the real
+  2026-12-03 rows: `TWEETS FAILED ... 4 tweet(s) errored across 2 run(s)`.
+- **Detection gap.** The run *did* record it — `tweet_publish.status = "error"` on every
+  row and a `Tweet publish status=error: 402 ...` line in `warnings` — and the job stayed
+  green because a tweet failure is non-fatal by design (the trade must not depend on the
+  tweet). The watchdog asked only "did the fund run, in both slots, and succeed?", so it
+  passed all thirteen. Found on 2026-12-20 during a health check, by counting warning
+  strings across `run_history.jsonl`. The same shape as the September slot loss: the
+  signal was in the data, nothing read it.
+- **Article angle.** "Non-fatal" needs an owner. Every time a step is made non-fatal so
+  the critical path survives it, that step's failure has to be routed *somewhere* that a
+  human reads — otherwise non-fatal becomes invisible, and the fund can trade perfectly
+  for three weeks while its only public channel is dead.
+
 ## 2026-08-18 → 2026-12-04 · Two NaNs blanked the live trade log for three and a half months
 
 - **Symptom.** `glasshousefund.com/decisions.html` showed "Loading..." forever. Found by
