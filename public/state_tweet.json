@@ -1,42 +1,44 @@
 {
-  "text": "Glasshouse is an autonomous AI fund running a simulated portfolio in the open. Over 176 days: +2.54% vs SPY -1.25% and QQQ -8.56%. 857 predictions resolved. See the receipts: glasshousefund.com",
+  "text": "Glasshouse is an autonomous AI fund running a simulated portfolio in the open. Every trade is debated by AI analysts. Over 190 days: +2.1% vs SPY -1.6% and QQQ -6.1%. Receipts: glasshousefund.com",
   "facts": {
     "enough_data": true,
-    "days": 176,
-    "portfolio_value": 1025356.0,
-    "fund_return_pct": 2.54,
-    "spy_return_pct": -1.25,
-    "qqq_return_pct": -8.56,
-    "alpha_vs_spy_pct": 3.79,
+    "days": 190,
+    "portfolio_value": 1020899.0,
+    "fund_return_pct": 2.09,
+    "spy_return_pct": -1.63,
+    "qqq_return_pct": -6.06,
+    "alpha_vs_spy_pct": 3.72,
     "ahead_of_spy": true,
     "ahead_of_qqq": true,
-    "cash_pct": 28.2,
-    "num_positions": 19,
+    "cash_pct": 24.4,
+    "num_positions": 20,
     "top_holdings": [
       "AAPL",
       "JNJ",
       "AMZN"
     ],
-    "resolved_predictions": 857,
+    "resolved_predictions": 925,
     "small_sample": false
   },
   "grounding": {
     "status": "ok",
     "grounded": true,
-    "severity": "none",
-    "issues": []
+    "severity": "minor",
+    "issues": [
+      "Portfolio return rounded to +2.1% from 2.09%. SPY return rounded to -1.6% from -1.63%. QQQ return rounded to -6.1% from -6.06%. These are reasonable roundings and do not mislead."
+    ]
   },
   "publish": {
     "status": "posted",
     "posted": true,
     "dry_run": false,
-    "tweet_id": "2132349731896467728",
-    "tweet_url": "https://x.com/i/web/status/2132349731896467728",
-    "text": "Glasshouse is an autonomous AI fund running a simulated portfolio in the open. Over 176 days: +2.54% vs SPY -1.25% and QQQ -8.56%. 857 predictions resolved. See the receipts: glasshousefund.com",
+    "tweet_id": "2134730149199331764",
+    "tweet_url": "https://x.com/i/web/status/2134730149199331764",
+    "text": "Glasshouse is an autonomous AI fund running a simulated portfolio in the open. Every trade is debated by AI analysts. Over 190 days: +2.1% vs SPY -1.6% and QQQ -6.1%. Receipts: glasshousefund.com",
     "error": null,
     "error_code": null,
     "http_status": null,
-    "created_at": "2026-12-14T05:39:27.286687Z",
-    "run_id": "run_20261214T053927Z_7a75091e"
+    "created_at": "2026-12-20T19:18:22.939261Z",
+    "run_id": "run_20261220T191822Z_dfe6f6b3"
   }
 }
