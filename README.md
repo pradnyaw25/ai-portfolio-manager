@@ -51,7 +51,7 @@ The interesting part is not the trading. It is what is built around an unreliabl
 - **Prerendered decision pages**: Every trading day gets a static, indexable page at `/decisions/YYYY-MM-DD.html` — trades, the full debate, cash thesis and market calls as real HTML rather than a client-side fetch. Plus per-ticker hub pages and a generated `sitemap.xml`.
 - **Weekly investor letters**: An AI-written weekly letter (performance vs benchmark, winners and losers, portfolio changes, outlook) built from deterministically computed facts, gated by the grounding check, published at a dated permalink under `/letters/`.
 - **Public dashboard**: Portfolio, run status, prediction accuracy and decision journal, with last-updated metadata.
-- **Tweets**: Daily posts drafted by a tweet-writer agent through the same gateway as every other agent.
+- **Tweets**: Three kinds of daily post, all calibration-honest — no stated confidence ever appears without the fund's scored hit rate for that confidence band (see [Daily X posts](#daily-x-posts)).
 - **MCP server**: A read-only [MCP](https://modelcontextprotocol.io) server (`mcp_server/`) exposes the fund to Claude Desktop/Code — holdings, performance history, trades, decision journal, debate transcripts and memory search — so you can ask "why did the fund sell NVDA in June?" against real data.
 
 ### Memory
@@ -176,7 +176,7 @@ All configuration is managed via environment variables. See `.env.example` for r
 
 ## Automation
 
-GitHub Actions runs the portfolio cycle twice each weekday (`.github/workflows/daily-run.yml`), serving two slots: the **morning** run at 14:40 UTC (which posts the receipts tweet) and the **afternoon** run at 17:50 UTC (the spotlight). A market-hours guard (`scripts/market_hours_guard.py`) aborts any run that lands outside the NYSE session: weekends, full-day closures, and anything past the bell (4:00pm America/New_York; 1:00pm on early-close days). The calendar for 2026–2027 lives in `src/utils/market_hours.py` (stdlib-only, since the guard runs before `pip install`) and must be extended each January; the guard prints why it skipped. The same check gates execution inside the cycle unless `EXECUTE_OUTSIDE_MARKET_HOURS` is set, so a manual dispatch (which skips the guard) still cannot fill on a closed market. Until 2026-11-27 it knew no holidays, and on Thanksgiving 2026 a late run sold on the previous day's close (`docs/incidents.md`). GitHub's scheduler fires this repo's crons late — 59–101 minutes through July 2026, a median of ~105 minutes from late August, and a median of **~8.5 hours** (max ~12) in November 2026.
+GitHub Actions runs the portfolio cycle twice each weekday (`.github/workflows/daily-run.yml`), serving two slots: the **morning** run at 14:40 UTC (which posts the receipts tweet) and the **afternoon** run at 17:50 UTC (the scored-call spotlight). A market-hours guard (`scripts/market_hours_guard.py`) aborts any run that lands outside the NYSE session: weekends, full-day closures, and anything past the bell (4:00pm America/New_York; 1:00pm on early-close days). The calendar for 2026–2027 lives in `src/utils/market_hours.py` (stdlib-only, since the guard runs before `pip install`) and must be extended each January; the guard prints why it skipped. The same check gates execution inside the cycle unless `EXECUTE_OUTSIDE_MARKET_HOURS` is set, so a manual dispatch (which skips the guard) still cannot fill on a closed market. Until 2026-11-27 it knew no holidays, and on Thanksgiving 2026 a late run sold on the previous day's close (`docs/incidents.md`). GitHub's scheduler fires this repo's crons late — 59–101 minutes through July 2026, a median of ~105 minutes from late August, and a median of **~8.5 hours** (max ~12) in November 2026.
 
 So each slot's cron fires **every two hours from ~10 hours before the slot** (`40 4,6,8,10,12 * * 1-5` for 14:40; `50 7,9,11,13,15 * * 1-5` for 17:50), and every fire sleeps until the slot (`scripts/wait_for_slot.py`, stdlib only, wait capped at 5 h). A fire more than 5 h early starts at once, lands before the open and is skipped; a fire inside the window waits; a fire after the slot runs at once if the slot is still open. With fires 2 h apart and a 5 h window, **any delay from 0 to 10 hours still serves the slot at its slot time**, and a delay beyond that serves it late but in-hours up to the close. Each slot is a single multi-hour cron *expression*, so all of its fires share one concurrency group (keyed on the expression) and GitHub serializes them: the first fire to reach the slot runs the cycle, and after the wait each later fire fast-forwards its checkout and checks whether the slot is already served (`scripts/slot_already_served.py`) — a `data/run_history.jsonl` row for the slot's market date and slot, or a *claim*. The serving run pushes a claim file (`data/slot_claims/<date>-<slot>.json`, `scripts/claim_slot.py`) **before** its cycle starts, because the run_history row is pushed last: without the claim, a failed final push would leave the slot looking unserved after the trades and the tweet were already out, and the next fire would decide the day again. If the claim itself cannot be pushed the job fails before anything irreversible. A few cancelled backup fires per slot per day are normal. Manual workflow dispatches never wait, never check, claim nothing, and always run.
 
@@ -352,6 +352,39 @@ stored on the decision journal entry under `grounding`, and a flagged decision
 posts unsupported claims. If the judge is unavailable the check degrades to
 `unavailable` (non-blocking) rather than failing the run. The judge shares its
 schema with the offline eval harness (`evals/grounding.py`).
+
+### Daily X posts
+
+The fund posts to X from the daily run (`POST_TWEET=true`; unset, every publish is a
+dry run that is logged to `data/social_posts.jsonl` but never sent). Three kinds of
+post, each a different shape so no two tweets in a day say the same thing twice:
+
+- **The daily tweet** (both runs) — written by the tweet-writer agent
+  (`src/agents/tweet_generator.py`, `prompts/tweet_writer.txt`). It leads with the
+  day's trade and its thesis; failing that, a *beat* call that clears 60% conviction
+  (the fund says "lag" four times in five, so the beat call is the rarer read); then a
+  lag call; then the market read on a quiet day. The prompt forbids restating the
+  5-day/30-day return as the reason for a call — the thesis the PM wrote is usually
+  just that — and asks for what the fund is watching instead.
+- **The receipts tweet** (morning run, when predictions resolved) — the scorecard for
+  the calls that just settled, with the running record (`src/agents/receipts_tweet.py`).
+- **The spotlight** (afternoon run) — the most instructive call the fund has *scored*
+  in the last `SPOTLIGHT_SCORED_WINDOW_DAYS` (7): what it said, at what confidence,
+  what happened, and the hit rate of calls at that confidence; falling back to a
+  position's P&L-since-entry note when nothing has resolved lately
+  (`src/agents/spotlight_tweet.py`). Until 2026-12-20 the spotlight was a second
+  forward call in the same shape as the daily tweet's usual lead; the module docstring
+  records why it changed.
+
+**Calibration rule.** The fund's stated confidences average ~74% while its scored
+record is ~55% right, so a tweet that quotes a confidence must quote the record next
+to it: `72% (our 70%+ calls have hit 62% so far, 120/192)`. The record is computed
+once, from `data/predictions.jsonl`, in `src/social/track_record.py` (bands: sub-60%,
+60–69%, 70%+; a band under 30 scored calls falls back to the overall record), and
+reaches the spotlight and receipts templates directly and the tweet writer through
+its context, with a prompt rule that a confidence without its record is not allowed.
+Percentages in tweets are rounded to one decimal. One `$cashtag` per tweet
+(`_apply_cashtag`); the X API rejects more.
 
 ### Human-in-the-Loop Approval
 

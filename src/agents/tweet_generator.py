@@ -5,11 +5,12 @@ from src.config import BENCHMARK_SYMBOLS, PROMPTS_DIR, WATCHLIST
 from src.llm import complete_text
 from src.models.portfolio import PortfolioSnapshot
 from src.models.trade import Trade
+from src.social.track_record import calibration_note, calibration_summary, round_percents
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-PROMPT_VERSION = "tweet_writer/v2"
+PROMPT_VERSION = "tweet_writer/v3"
 
 # Indices are references ("beat the S&P 500"), not the tweet's subject, so they never
 # earn a cashtag and don't count toward the "only one symbol" test.
@@ -33,7 +34,12 @@ class TweetGeneratorAgent:
         research: dict | None = None,
     ) -> str:
         context = self._build_context(
-            portfolio, trades, decisions or {}, research or {}, self._cooldown_symbols()
+            portfolio,
+            trades,
+            decisions or {},
+            research or {},
+            self._cooldown_symbols(),
+            predictions=self._prediction_history(),
         )
 
         text = complete_text(
@@ -65,6 +71,18 @@ class TweetGeneratorAgent:
             logger.warning("Tweet cooldown lookup skipped: %s", exc)
             return set()
 
+    def _prediction_history(self) -> list[dict]:
+        """Every prediction row, for the scored record quoted next to any confidence.
+        Best-effort like the cooldown: an unreadable store means the writer sees no
+        record and the prompt then forbids quoting a confidence at all."""
+        try:
+            from src.social.track_record import load_predictions
+
+            return load_predictions()
+        except Exception as exc:  # noqa: BLE001 — a missing record must not fail the tweet
+            logger.warning("Tweet track-record lookup skipped: %s", exc)
+            return []
+
     def _build_context(
         self,
         portfolio: PortfolioSnapshot,
@@ -72,8 +90,10 @@ class TweetGeneratorAgent:
         decisions: dict,
         research: dict,
         cooldown_symbols: set[str] | None = None,
+        predictions: list[dict] | None = None,
     ) -> str:
         cooldown_symbols = cooldown_symbols or set()
+        predictions = predictions or []
         today = date.today().strftime("%b %d")
 
         # Headlines per symbol, so a trade can be tied to its actual news catalyst.
@@ -106,29 +126,50 @@ class TweetGeneratorAgent:
 
         # The sharpest scored calls (beat/lag the S&P). These carry a real view and give
         # the tweet something to say on quiet days. Rank fresh names (not tweeted inside
-        # the cooldown) ahead of recently-featured ones, then by conviction — so a quiet
-        # day doesn't lead with the same name three days running. Confidence still breaks
-        # ties, and if every call is on cooldown they simply sort by conviction as before.
-        def _call_rank(call: dict) -> tuple[bool, float]:
+        # the cooldown) ahead of recently-featured ones, then BEAT calls ahead of lag
+        # calls (73 of the last 90 call tweets said "lag"; a beat call that clears the
+        # floor is the rarer, more useful read), then by conviction — so a quiet day
+        # doesn't lead with the same name, or the same direction, three days running.
+        def _is_lag(call: dict) -> bool:
+            return str(call.get("direction") or "").upper() == "UNDERPERFORM"
+
+        def _call_rank(call: dict) -> tuple[bool, bool, float]:
             symbol = str(call.get("symbol", "")).upper()
             confidence = call.get("confidence") or 0
-            return (symbol in cooldown_symbols, -confidence)
+            return (symbol in cooldown_symbols, _is_lag(call), -confidence)
 
         calls = sorted(decisions.get("market_calls", []), key=_call_rank)[:3]
         if calls:
             call_lines = []
             for c in calls:
-                verb = "lag" if str(c.get("direction") or "").upper() == "UNDERPERFORM" else "beat"
-                conf = (c.get("confidence") or 0) * 100
-                thesis = str(c.get("thesis") or "")[:140]
+                verb = "lag" if _is_lag(c) else "beat"
+                confidence = c.get("confidence") or 0
+                conf = confidence * 100
+                # Each confidence travels with the record for its band, so the writer
+                # can quote one only by quoting the other.
+                note = calibration_note(predictions, confidence)
+                thesis = round_percents(str(c.get("thesis") or "")[:140])
                 call_lines.append(
                     f"- {c.get('symbol')}: {verb} the S&P 500 over ~1 month, {conf:.0f}% conviction"
+                    + (f" {note}" if note else "")
                     + (f" — {thesis}" if thesis else "")
                 )
             calls_block = (
                 "The fund's sharpest directional calls (its scored predictions vs the S&P 500):\n"
                 + "\n".join(call_lines)
             )
+            record_lines = calibration_summary(predictions)
+            if record_lines:
+                calls_block += (
+                    "\n\nThe fund's scored record — a stated confidence must never appear "
+                    "without the matching record from this block, quoted as it reads above:\n"
+                    + "\n".join(f"- {line}" for line in record_lines)
+                )
+            else:
+                calls_block += (
+                    "\n\nNo scored record is available this run, so do NOT quote any "
+                    "confidence percentage — describe the call's direction and reason only."
+                )
         else:
             calls_block = ""
 
@@ -163,7 +204,8 @@ Write the one tweet now — lead with the most interesting thing and say why. If
             if "simulated portfolio" in lower:
                 continue
             lines.append(line.rstrip())
-        return "\n".join(lines).strip()[:280]
+        # One decimal on any percentage, whatever the model did with the figures it saw.
+        return round_percents("\n".join(lines).strip())[:280]
 
     def _known_symbols(
         self, portfolio: PortfolioSnapshot, trades: list[Trade], decisions: dict
