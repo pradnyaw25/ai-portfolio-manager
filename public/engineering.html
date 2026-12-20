@@ -147,6 +147,10 @@
     svg .box.risk   { fill: var(--warning-bg); stroke: var(--warning); }
     svg .box.exec   { fill: var(--positive-bg); stroke: var(--positive); }
     svg .box.fail   { fill: var(--negative-bg); stroke: var(--negative); }
+    svg .box.opt    { stroke-dasharray: 4 3; }
+    svg .nd   { fill: var(--ink); font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    svg .nd.on-accent { fill: var(--accent); } svg .nd.on-risk { fill: var(--warning); } svg .nd.on-exec { fill: var(--positive); }
+    svg .ph   { fill: var(--muted); font: 800 10px Inter, system-ui, sans-serif; letter-spacing: 0.08em; }
     svg .lbl  { fill: var(--ink); font: 700 13px Inter, system-ui, sans-serif; }
     svg .lbl.on-accent { fill: var(--accent); }
     svg .lbl.on-risk   { fill: var(--warning); }
@@ -202,7 +206,7 @@
         <header class="page-header">
       <div class="eyebrow">Engineering</div>
       <h1>How the fund is built</h1>
-      <p class="subtitle">An LLM runs a simulated $1M book in public. A 22-node LangGraph cycle sits on one hardened LLM gateway; deterministic guardrails sit outside the model; append-only files are the system of record; and every directional call the fund makes is scored against what actually happened.</p>
+      <p class="subtitle">An LLM runs a simulated $1M book in public. A 23-node LangGraph cycle sits on one hardened LLM gateway; deterministic guardrails sit outside the model; append-only files are the system of record; and every directional call the fund makes is scored against what actually happened.</p>
     </header>
 
     <section>
@@ -214,78 +218,83 @@
     <section>
       <div class="section-head">
         <h2 id="daily-cycle">One daily cycle</h2>
-        <p>Twice each weekday the graph runs 22 nodes end to end. Two edges matter more than the happy path: the branch that skips execution on a no-trade day, and the fact that <em>every</em> node is wrapped, so a failure anywhere still produces a journalled run rather than silence.</p>
+        <p>Twice each weekday the graph runs 23 nodes end to end. Two edges matter more than the happy path: the branch that skips execution on a no-trade day or a closed market, and the fact that <em>every</em> node is wrapped, so a failure anywhere still produces a journalled run rather than silence.</p>
       </div>
       <figure class="diagram" style="margin:0;">
         <div class="svgwrap">
-          <svg viewBox="0 0 1120 330" style="width:100%;min-width:900px" role="img" aria-label="The daily cycle runs six phases left to right; a branch skips execution when no trades are approved, and any node that raises routes to a failure finalizer that still journals the run.">
+          <svg viewBox="0 0 1150 570" style="width:100%;min-width:900px" role="img" aria-label="The daily cycle: 23 guarded nodes in four rows, from load_portfolio to ingest_run_memory. After check_rebalance a branch skips approval and execution when nothing was approved or the market is closed, and still records the day's calls. Any node that raises routes to finalize_failure, which journals the day and exits non-zero.">
             <defs>
-              <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 z" fill="var(--muted-strong)"/>
-              </marker>
-              <marker id="arf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 z" fill="var(--negative)"/>
-              </marker>
-              <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
-              </marker>
+              <marker id="f1ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted-strong)"/></marker>
+              <marker id="f1arf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--negative)"/></marker>
+              <marker id="f1ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
             </defs>
-
-            <rect class="box" x="20" y="70" width="160" height="68" rx="8"/>
-            <text class="lbl" x="100" y="98" text-anchor="middle">Contextualize</text>
-            <text class="sub" x="100" y="116" text-anchor="middle">mark-to-market</text>
-            <text class="sub" x="100" y="130" text-anchor="middle">research · memory</text>
-
-            <rect class="box" x="200" y="70" width="160" height="68" rx="8"/>
-            <text class="lbl" x="280" y="98" text-anchor="middle">Decide</text>
-            <text class="sub" x="280" y="116" text-anchor="middle">bull · bear · risk</text>
-            <text class="sub" x="280" y="130" text-anchor="middle">→ PM synthesis</text>
-
-            <rect class="box accent" x="380" y="70" width="160" height="68" rx="8"/>
-            <text class="lbl on-accent" x="460" y="98" text-anchor="middle">Ground</text>
-            <text class="sub" x="460" y="116" text-anchor="middle">claims checked</text>
-            <text class="sub" x="460" y="130" text-anchor="middle">against the facts</text>
-
-            <rect class="box risk" x="560" y="70" width="160" height="68" rx="8"/>
-            <text class="lbl on-risk" x="640" y="98" text-anchor="middle">Guardrails</text>
-            <text class="sub" x="640" y="116" text-anchor="middle">risk review</text>
-            <text class="sub" x="640" y="130" text-anchor="middle">rebalance check</text>
-
-            <rect class="box exec" x="740" y="70" width="160" height="68" rx="8"/>
-            <text class="lbl on-exec" x="820" y="98" text-anchor="middle">Execute</text>
-            <text class="sub" x="820" y="116" text-anchor="middle">approval gate</text>
-            <text class="sub" x="820" y="130" text-anchor="middle">fills · mark P&amp;L</text>
-
-            <rect class="box" x="920" y="70" width="160" height="68" rx="8"/>
-            <text class="lbl" x="1000" y="98" text-anchor="middle">Record</text>
-            <text class="sub" x="1000" y="116" text-anchor="middle">journal · calls</text>
-            <text class="sub" x="1000" y="130" text-anchor="middle">site · X · memory</text>
-
-            <line class="edge" x1="180" y1="104" x2="198" y2="104" marker-end="url(#ar)"/>
-            <line class="edge" x1="360" y1="104" x2="378" y2="104" marker-end="url(#ar)"/>
-            <line class="edge" x1="540" y1="104" x2="558" y2="104" marker-end="url(#ar)"/>
-            <line class="edge" x1="720" y1="104" x2="738" y2="104" marker-end="url(#ar)"/>
-            <line class="edge" x1="900" y1="104" x2="918" y2="104" marker-end="url(#ar)"/>
-
-            <path class="edge dash" d="M640 70 C 720 14, 900 14, 985 68" stroke="var(--accent)" marker-end="url(#ara)"/>
-            <text class="elabel" x="800" y="26" text-anchor="middle" fill="var(--accent)">nothing approved → skip execution, still record the day's calls</text>
-
-            <line class="edge dash" x1="100" y1="138" x2="100" y2="206" stroke="var(--negative)"/>
-            <line class="edge dash" x1="280" y1="138" x2="280" y2="206" stroke="var(--negative)"/>
-            <line class="edge dash" x1="460" y1="138" x2="460" y2="206" stroke="var(--negative)"/>
-            <line class="edge dash" x1="640" y1="138" x2="640" y2="206" stroke="var(--negative)"/>
-            <line class="edge dash" x1="820" y1="138" x2="820" y2="206" stroke="var(--negative)"/>
-            <line class="edge dash" x1="1000" y1="138" x2="1000" y2="206" stroke="var(--negative)"/>
-            <line class="edge dash" x1="100" y1="206" x2="1000" y2="206" stroke="var(--negative)"/>
-            <text class="elabel" x="550" y="200" text-anchor="middle" fill="var(--negative)">any node raises</text>
-            <line class="edge" x1="550" y1="206" x2="550" y2="243" stroke="var(--negative)" marker-end="url(#arf)"/>
-
-            <rect class="box fail" x="380" y="245" width="360" height="56" rx="8"/>
-            <text class="lbl on-fail" x="560" y="270" text-anchor="middle">finalize_failure</text>
-            <text class="sub" x="560" y="290" text-anchor="middle">status recorded, partial run still journalled, exit code non-zero</text>
+            <rect class="box " x="18" y="62" width="170" height="40" rx="8"/><text class="nd" x="103" y="87" text-anchor="middle">load_portfolio</text>
+            <line class="edge" x1="188" y1="82" x2="204" y2="82" marker-end="url(#f1ar)"/>
+            <rect class="box " x="205" y="62" width="170" height="40" rx="8"/><text class="nd" x="290" y="87" text-anchor="middle">create_clients</text>
+            <line class="edge" x1="375" y1="82" x2="391" y2="82" marker-end="url(#f1ar)"/>
+            <rect class="box " x="392" y="62" width="170" height="40" rx="8"/><text class="nd" x="477" y="87" text-anchor="middle">mark_to_market</text>
+            <line class="edge" x1="562" y1="82" x2="578" y2="82" marker-end="url(#f1ar)"/>
+            <rect class="box " x="579" y="62" width="170" height="40" rx="8"/><text class="nd" x="664" y="87" text-anchor="middle">build_research_context</text>
+            <line class="edge" x1="749" y1="82" x2="765" y2="82" marker-end="url(#f1ar)"/>
+            <rect class="box " x="766" y="62" width="170" height="40" rx="8"/><text class="nd" x="851" y="87" text-anchor="middle">retrieve_memory</text>
+            <line class="edge" x1="936" y1="82" x2="952" y2="82" marker-end="url(#f1ar)"/>
+            <rect class="box opt" x="953" y="62" width="170" height="40" rx="8"/><text class="nd" x="1038" y="87" text-anchor="middle">research_followup</text>
+            <path class="edge" d="M1038 102 V 142 H 103 V 179" marker-end="url(#f1ar)"/>
+            <rect class="box " x="18" y="180" width="170" height="40" rx="8"/><text class="nd" x="103" y="205" text-anchor="middle">decide_trades</text>
+            <line class="edge" x1="188" y1="200" x2="204" y2="200" marker-end="url(#f1ar)"/>
+            <rect class="box opt" x="205" y="180" width="170" height="40" rx="8"/><text class="nd" x="290" y="205" text-anchor="middle">shadow_market_calls</text>
+            <line class="edge" x1="375" y1="200" x2="391" y2="200" marker-end="url(#f1ar)"/>
+            <rect class="box accent" x="392" y="180" width="170" height="40" rx="8"/><text class="nd on-accent" x="477" y="205" text-anchor="middle">check_grounding</text>
+            <line class="edge" x1="562" y1="200" x2="578" y2="200" marker-end="url(#f1ar)"/>
+            <rect class="box risk" x="579" y="180" width="170" height="40" rx="8"/><text class="nd on-risk" x="664" y="205" text-anchor="middle">review_risk</text>
+            <line class="edge" x1="749" y1="200" x2="765" y2="200" marker-end="url(#f1ar)"/>
+            <rect class="box risk" x="766" y="180" width="170" height="40" rx="8"/><text class="nd on-risk" x="851" y="205" text-anchor="middle">check_rebalance</text>
+            <line class="edge" x1="936" y1="200" x2="952" y2="200" marker-end="url(#f1ar)"/>
+            <rect class="box exec" x="953" y="180" width="170" height="40" rx="8"/><text class="nd on-exec" x="1038" y="205" text-anchor="middle">human_approval</text>
+            <path class="edge" d="M1038 220 V 260 H 103 V 297" marker-end="url(#f1ar)"/>
+            <rect class="box exec" x="18" y="298" width="170" height="40" rx="8"/><text class="nd on-exec" x="103" y="323" text-anchor="middle">execute_trades</text>
+            <line class="edge" x1="188" y1="318" x2="204" y2="318" marker-end="url(#f1ar)"/>
+            <rect class="box " x="205" y="298" width="170" height="40" rx="8"/><text class="nd" x="290" y="323" text-anchor="middle">track_predictions</text>
+            <line class="edge" x1="375" y1="318" x2="391" y2="318" marker-end="url(#f1ar)"/>
+            <rect class="box " x="392" y="298" width="170" height="40" rx="8"/><text class="nd" x="477" y="323" text-anchor="middle">journal_run</text>
+            <line class="edge" x1="562" y1="318" x2="578" y2="318" marker-end="url(#f1ar)"/>
+            <rect class="box " x="579" y="298" width="170" height="40" rx="8"/><text class="nd" x="664" y="323" text-anchor="middle">save_portfolio</text>
+            <line class="edge" x1="749" y1="318" x2="765" y2="318" marker-end="url(#f1ar)"/>
+            <rect class="box " x="766" y="298" width="170" height="40" rx="8"/><text class="nd" x="851" y="323" text-anchor="middle">generate_outputs</text>
+            <line class="edge" x1="936" y1="318" x2="952" y2="318" marker-end="url(#f1ar)"/>
+            <rect class="box " x="953" y="298" width="170" height="40" rx="8"/><text class="nd" x="1038" y="323" text-anchor="middle">build_run_status</text>
+            <path class="edge" d="M1038 338 V 378 H 103 V 415" marker-end="url(#f1ar)"/>
+            <rect class="box " x="18" y="416" width="170" height="40" rx="8"/><text class="nd" x="103" y="441" text-anchor="middle">export_public_artifacts</text>
+            <line class="edge" x1="188" y1="436" x2="204" y2="436" marker-end="url(#f1ar)"/>
+            <rect class="box " x="205" y="416" width="170" height="40" rx="8"/><text class="nd" x="290" y="441" text-anchor="middle">publish_tweet</text>
+            <line class="edge" x1="375" y1="436" x2="391" y2="436" marker-end="url(#f1ar)"/>
+            <rect class="box " x="392" y="416" width="170" height="40" rx="8"/><text class="nd" x="477" y="441" text-anchor="middle">publish_receipts</text>
+            <line class="edge" x1="562" y1="436" x2="578" y2="436" marker-end="url(#f1ar)"/>
+            <rect class="box " x="579" y="416" width="170" height="40" rx="8"/><text class="nd" x="664" y="441" text-anchor="middle">publish_spotlight</text>
+            <line class="edge" x1="749" y1="436" x2="765" y2="436" marker-end="url(#f1ar)"/>
+            <rect class="box " x="766" y="416" width="170" height="40" rx="8"/><text class="nd" x="851" y="441" text-anchor="middle">ingest_run_memory</text>
+            <line class="edge" x1="936" y1="436" x2="952" y2="436" marker-end="url(#f1ar)"/>
+            <rect class="box exec" x="953" y="416" width="170" height="40" rx="20"/><text class="nd on-exec" x="1038" y="441" text-anchor="middle">run complete · exit 0</text>
+            <line x1="18" y1="52" x2="1123" y2="52" stroke="var(--border-strong)"/><text class="ph" x="570" y="46" text-anchor="middle">CONTEXTUALIZE</text>
+            <line x1="18" y1="170" x2="375" y2="170" stroke="var(--border-strong)"/><text class="ph" x="196" y="164" text-anchor="middle">DECIDE</text>
+            <line x1="392" y1="170" x2="562" y2="170" stroke="var(--border-strong)"/><text class="ph" x="477" y="164" text-anchor="middle">GROUND</text>
+            <line x1="579" y1="170" x2="936" y2="170" stroke="var(--border-strong)"/><text class="ph" x="757" y="164" text-anchor="middle">GUARDRAILS</text>
+            <line x1="953" y1="170" x2="1123" y2="170" stroke="var(--border-strong)"/><text class="ph" x="1038" y="164" text-anchor="middle">APPROVE</text>
+            <line x1="18" y1="288" x2="188" y2="288" stroke="var(--border-strong)"/><text class="ph" x="103" y="282" text-anchor="middle">EXECUTE</text>
+            <line x1="205" y1="288" x2="1123" y2="288" stroke="var(--border-strong)"/><text class="ph" x="664" y="282" text-anchor="middle">RECORD</text>
+            <line x1="18" y1="406" x2="188" y2="406" stroke="var(--border-strong)"/><text class="ph" x="103" y="400" text-anchor="middle">RECORD</text>
+            <line x1="205" y1="406" x2="749" y2="406" stroke="var(--border-strong)"/><text class="ph" x="477" y="400" text-anchor="middle">PUBLISH</text>
+            <line x1="766" y1="406" x2="936" y2="406" stroke="var(--border-strong)"/><text class="ph" x="851" y="400" text-anchor="middle">REMEMBER</text>
+            <path class="edge dash" d="M851 220 V 246 H 290 V 297" stroke="var(--accent)" marker-end="url(#f1ara)"/>
+            <text class="elabel" x="570" y="236" text-anchor="middle" fill="var(--accent)">nothing approved, or the market is closed → skip approval and execution, still record the day's calls</text>
+            <line class="edge dash" x1="18" y1="486" x2="1123" y2="486" stroke="var(--negative)"/>
+            <text class="elabel" x="22" y="480" fill="var(--negative)">any node raises: the error is recorded on the run, every remaining node is skipped, and the finalizer still journals the day</text>
+            <line class="edge" x1="580" y1="486" x2="580" y2="508" stroke="var(--negative)" marker-end="url(#f1arf)"/>
+            <rect class="box fail" x="410" y="510" width="340" height="44" rx="8"/><text class="lbl on-fail" x="580" y="529" text-anchor="middle">finalize_failure</text><text class="sub" x="580" y="546" text-anchor="middle">status row written · exit code non-zero · CI goes red</text>
+            <text class="elabel" x="1123" y="550" text-anchor="end">dashed outline = optional node, skipped when its feature is off</text>
           </svg>
         </div>
-        <figcaption class="sub" style="margin-top:10px;">Every node is wrapped by <code>guarded_node</code>: a raise is caught, recorded against the run, and short-circuits the rest of the graph to the finalizer. The run still writes its journal: a failed day is a visible row, not a gap.</figcaption>
+        <figcaption class="sub" style="margin-top:10px;">Every node is wrapped by <code>guarded_node</code>: a raise is caught, recorded against the run, and short-circuits the rest of the graph to the finalizer, so a failed day is a visible row, not a gap. Each completed node also writes a progress row, which is what lets a crashed run resume under the same <code>run_id</code> without double-executing. Two nodes are optional and dashed: the tool-calling research follow-up, and the shadow calls that replay the manager's prompt through comparison models for the per-model calibration curves.</figcaption>
       </figure>
     </section>
 
@@ -296,73 +305,56 @@
       </div>
       <figure class="diagram" style="margin:0;">
         <div class="svgwrap">
-          <svg viewBox="0 0 760 470" style="width:100%;min-width:620px" role="img" aria-label="Proposed trades pass through five deterministic gates: HOLD skip, confidence floor, turnover cap, sector cap and per-order position cap, with rejects and share-caps exiting to the right.">
+          <svg viewBox="0 0 800 676" style="width:100%;min-width:640px" role="img" aria-label="Proposed trades pass down a ladder of deterministic gates: system exits are injected first, HOLDs are skipped, then confidence floor, turnover cap, sector cap, human approval, the market-calendar gate, and the execution engine's order-size and cash checks, before a fill at the last marked price. Every rejection goes to a journalled not-executed bucket; rebalance trades re-enter at the top.">
             <defs>
-              <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 z" fill="var(--muted-strong)"/>
-              </marker>
-              <marker id="ar2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 z" fill="var(--negative)"/>
-              </marker>
+              <marker id="f2ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted-strong)"/></marker>
+              <marker id="f2arf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--negative)"/></marker>
+              <marker id="f2ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
             </defs>
-
-            <rect class="box accent" x="120" y="14" width="300" height="46" rx="8"/>
-            <text class="lbl on-accent" x="270" y="34" text-anchor="middle">PM proposes a decision per researched name</text>
-            <text class="sub" x="270" y="50" text-anchor="middle">BUY / SELL / HOLD, each with a stated confidence</text>
-
-            <rect class="box risk" x="120" y="78" width="300" height="46" rx="8"/>
-            <text class="lbl on-risk" x="270" y="97" text-anchor="middle">system exits injected</text>
-            <text class="sub" x="270" y="114" text-anchor="middle">stop-loss 15% · take-profit 40%</text>
-
-            <rect class="box" x="120" y="136" width="300" height="40" rx="8"/>
-            <text class="lbl" x="270" y="161" text-anchor="middle">HOLD → skipped, never a &ldquo;trade&rdquo;</text>
-
-            <rect class="box" x="120" y="194" width="300" height="40" rx="8"/>
-            <text class="lbl" x="270" y="219" text-anchor="middle">confidence ≥ 0.60</text>
-
-            <rect class="box" x="120" y="252" width="300" height="40" rx="8"/>
-            <text class="lbl" x="270" y="277" text-anchor="middle">daily turnover ≤ 20% of book</text>
-
-            <rect class="box" x="120" y="310" width="300" height="40" rx="8"/>
-            <text class="lbl" x="270" y="335" text-anchor="middle">sector exposure ≤ 40%</text>
-
-            <rect class="box" x="120" y="368" width="300" height="40" rx="8"/>
-            <text class="lbl" x="270" y="393" text-anchor="middle">order ≤ 10% of book</text>
-
-            <rect class="box exec" x="120" y="426" width="300" height="38" rx="8"/>
-            <text class="lbl on-exec" x="270" y="450" text-anchor="middle">filled at the last marked price</text>
-
-            <line class="edge" x1="270" y1="60" x2="270" y2="76" marker-end="url(#ar2)"/>
-            <line class="edge" x1="270" y1="124" x2="270" y2="134" marker-end="url(#ar2)"/>
-            <line class="edge" x1="270" y1="176" x2="270" y2="192" marker-end="url(#ar2)"/>
-            <line class="edge" x1="270" y1="234" x2="270" y2="250" marker-end="url(#ar2)"/>
-            <line class="edge" x1="270" y1="292" x2="270" y2="308" marker-end="url(#ar2)"/>
-            <line class="edge" x1="270" y1="350" x2="270" y2="366" marker-end="url(#ar2)"/>
-            <line class="edge" x1="270" y1="408" x2="270" y2="424" marker-end="url(#ar2)"/>
-
-            <line class="edge dash" x1="420" y1="214" x2="560" y2="214" stroke="var(--negative)" marker-end="url(#ar2r)"/>
-            <text class="elabel" x="490" y="208" text-anchor="middle" fill="var(--negative)">rejected</text>
-            <line class="edge dash" x1="420" y1="272" x2="560" y2="272" stroke="var(--negative)" marker-end="url(#ar2r)"/>
-            <text class="elabel" x="490" y="266" text-anchor="middle" fill="var(--negative)">capped or rejected</text>
-            <line class="edge dash" x1="420" y1="330" x2="560" y2="330" stroke="var(--negative)" marker-end="url(#ar2r)"/>
-            <text class="elabel" x="490" y="324" text-anchor="middle" fill="var(--negative)">capped or rejected</text>
-            <line class="edge dash" x1="420" y1="388" x2="560" y2="388" stroke="var(--negative)" marker-end="url(#ar2r)"/>
-            <text class="elabel" x="490" y="382" text-anchor="middle" fill="var(--negative)">shares reduced</text>
-
-            <rect class="box fail" x="560" y="188" width="180" height="220" rx="8"/>
-            <text class="lbl on-fail" x="650" y="286" text-anchor="middle">not executed</text>
-            <text class="sub" x="650" y="306" text-anchor="middle">every rejection is</text>
-            <text class="sub" x="650" y="320" text-anchor="middle">journalled with a reason</text>
-
-            <text class="sub" x="20" y="103">injected</text>
-            <text class="sub" x="20" y="161">no-ops</text>
-            <text class="sub" x="20" y="219">floor</text>
-            <text class="sub" x="20" y="277">budget</text>
-            <text class="sub" x="20" y="335">concentration</text>
-            <text class="sub" x="20" y="393">sizing</text>
+            <rect class="box accent" x="120" y="62" width="330" height="46" rx="8"/><text class="lbl on-accent" x="285" y="82" text-anchor="middle">PM proposes a decision per researched name</text>
+            <text class="sub" x="285" y="97" text-anchor="middle">BUY / SELL / HOLD, each with a stated confidence</text>
+            <rect class="box risk" x="120" y="128" width="330" height="44" rx="8"/><text class="lbl on-risk" x="285" y="147" text-anchor="middle">system exits injected</text>
+            <text class="sub" x="285" y="162" text-anchor="middle">stop-loss 15% · take-profit 40%, overriding the model</text>
+            <text class="elabel" x="28" y="154">injected</text>
+            <rect class="box " x="120" y="192" width="330" height="36" rx="8"/><text class="lbl" x="285" y="215" text-anchor="middle">HOLD → skipped, never a “trade”</text>
+            <text class="elabel" x="28" y="214">no-ops</text>
+            <rect class="box " x="120" y="248" width="330" height="36" rx="8"/><text class="lbl" x="285" y="271" text-anchor="middle">confidence ≥ 0.60</text>
+            <text class="elabel" x="28" y="270">floor</text>
+            <line class="edge dash" x1="450" y1="266" x2="598" y2="266" stroke="var(--negative)" marker-end="url(#f2arf)"/><text class="elabel" x="525" y="260" text-anchor="middle" fill="var(--negative)">rejected</text>
+            <rect class="box " x="120" y="304" width="330" height="36" rx="8"/><text class="lbl" x="285" y="327" text-anchor="middle">daily turnover ≤ 20% of book</text>
+            <text class="elabel" x="28" y="326">budget</text>
+            <line class="edge dash" x1="450" y1="322" x2="598" y2="322" stroke="var(--negative)" marker-end="url(#f2arf)"/><text class="elabel" x="525" y="316" text-anchor="middle" fill="var(--negative)">capped or rejected</text>
+            <rect class="box " x="120" y="360" width="330" height="44" rx="8"/><text class="lbl" x="285" y="379" text-anchor="middle">sector exposure ≤ 40%</text>
+            <text class="sub" x="285" y="394" text-anchor="middle">BUYs only; SELLs reduce exposure</text>
+            <text class="elabel" x="28" y="386">concentration</text>
+            <line class="edge dash" x1="450" y1="382" x2="598" y2="382" stroke="var(--negative)" marker-end="url(#f2arf)"/><text class="elabel" x="525" y="376" text-anchor="middle" fill="var(--negative)">capped or rejected</text>
+            <rect class="box exec" x="120" y="424" width="330" height="44" rx="8"/><text class="lbl on-exec" x="285" y="443" text-anchor="middle">human approval</text>
+            <text class="sub" x="285" y="458" text-anchor="middle">auto-approved on scheduled runs; a person can veto or edit</text>
+            <text class="elabel" x="28" y="450">gate</text>
+            <line class="edge dash" x1="450" y1="446" x2="598" y2="446" stroke="var(--negative)" marker-end="url(#f2arf)"/><text class="elabel" x="525" y="440" text-anchor="middle" fill="var(--negative)">vetoed</text>
+            <rect class="box risk" x="120" y="488" width="330" height="44" rx="8"/><text class="lbl on-risk" x="285" y="507" text-anchor="middle">is the market open?</text>
+            <text class="sub" x="285" y="522" text-anchor="middle">weekday · no NYSE holiday · before the bell (16:00, or 13:00 early close)</text>
+            <text class="elabel" x="28" y="514">calendar</text>
+            <line class="edge dash" x1="450" y1="510" x2="598" y2="510" stroke="var(--negative)" marker-end="url(#f2arf)"/><text class="elabel" x="525" y="504" text-anchor="middle" fill="var(--negative)">skipped + reason</text>
+            <rect class="box " x="120" y="552" width="330" height="44" rx="8"/><text class="lbl" x="285" y="571" text-anchor="middle">order ≤ 10% of book · cash on hand</text>
+            <text class="sub" x="285" y="586" text-anchor="middle">execution engine, not the risk agent</text>
+            <text class="elabel" x="28" y="578">sizing</text>
+            <line class="edge dash" x1="450" y1="574" x2="598" y2="574" stroke="var(--negative)" marker-end="url(#f2arf)"/><text class="elabel" x="525" y="568" text-anchor="middle" fill="var(--negative)">shares reduced</text>
+            <rect class="box exec" x="120" y="616" width="330" height="40" rx="8"/><text class="lbl on-exec" x="285" y="641" text-anchor="middle">filled at the last marked price</text>
+            <line class="edge" x1="285" y1="108" x2="285" y2="127" marker-end="url(#f2ar)"/>
+            <line class="edge" x1="285" y1="172" x2="285" y2="191" marker-end="url(#f2ar)"/>
+            <line class="edge" x1="285" y1="228" x2="285" y2="247" marker-end="url(#f2ar)"/>
+            <line class="edge" x1="285" y1="284" x2="285" y2="303" marker-end="url(#f2ar)"/>
+            <line class="edge" x1="285" y1="340" x2="285" y2="359" marker-end="url(#f2ar)"/>
+            <line class="edge" x1="285" y1="404" x2="285" y2="423" marker-end="url(#f2ar)"/>
+            <line class="edge" x1="285" y1="468" x2="285" y2="487" marker-end="url(#f2ar)"/>
+            <line class="edge" x1="285" y1="532" x2="285" y2="551" marker-end="url(#f2ar)"/>
+            <line class="edge" x1="285" y1="596" x2="285" y2="615" marker-end="url(#f2ar)"/>
+            <rect class="box fail" x="600" y="240" width="170" height="364" rx="10"/><text class="lbl on-fail" x="685" y="412" text-anchor="middle">not executed</text><text class="sub" x="685" y="432" text-anchor="middle">every rejection, veto and</text><text class="sub" x="685" y="446" text-anchor="middle">calendar skip is journalled</text><text class="sub" x="685" y="460" text-anchor="middle">with its reason</text>
+            <path class="edge dash" d="M450 636 H 786 V 150 H 454" stroke="var(--accent)" marker-end="url(#f2ara)"/><text class="elabel" x="786" y="140" text-anchor="end" fill="var(--accent)">rebalance BUYs re-enter here; no bypass</text>
           </svg>
         </div>
-        <figcaption class="sub" style="margin-top:10px;">The first four gates run in <code>RiskManagerAgent.review</code>; the last is enforced by the execution engine. Note it caps the <em>order</em>, not the resulting position: a holding already near the limit can still be topped up, which is a known gap rather than a design choice. Rebalance trades re-enter at the top of this same sequence; there is no bypass.</figcaption>
+        <figcaption class="sub" style="margin-top:10px;">Gates three to five run in <code>RiskManagerAgent.review</code>; the calendar gate is the graph's routing after the rebalance check; the last two belong to the execution engine. The calendar gate is new as of 2026-11-27: until then the check knew weekdays and 09:30–16:00 only, and on Thanksgiving 2026 a late run passed it and sold on the previous day's close. Note the sizing gate caps the <em>order</em>, not the resulting position: a holding already near the limit can still be topped up, a known gap rather than a design choice.</figcaption>
       </figure>
     </section>
 
@@ -373,86 +365,109 @@
       </div>
       <figure class="diagram" style="margin:0;">
         <div class="svgwrap">
-          <svg viewBox="0 0 1080 430" style="width:100%;min-width:860px" role="img" aria-label="Layered architecture: schedulers drive the graph, which drives agents; all model calls funnel through one gateway to providers, while data sources, vector memory and append-only stores sit alongside, and the site, X and a read-only MCP server read from the stores.">
+          <svg viewBox="0 0 1180 480" style="width:100%;min-width:960px" role="img" aria-label="Layered architecture: four triggers (daily cron, weekly jobs, SEC ingestion, watchdog) sit above a LangGraph of 23 guarded nodes, which calls agents in order; every model call goes through one gateway to OpenAI, optional OpenAI-compatible hosts, and market data. The graph journals to append-only stores, which feed the static site, the X account and a read-only MCP server; agents recall from and ingest into Qdrant memory; evals in CI use the same gateway.">
             <defs>
-              <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 z" fill="var(--muted-strong)"/>
-              </marker>
+              <marker id="f3ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted-strong)"/></marker>
+              <marker id="f3arf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--negative)"/></marker>
+              <marker id="f3ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
             </defs>
-
-            <text class="sub" x="14" y="42">TRIGGERS</text>
-            <rect class="box" x="140" y="22" width="180" height="34" rx="7"/>
-            <text class="lbl" x="230" y="44" text-anchor="middle">cron ×2 weekdays</text>
-            <rect class="box" x="340" y="22" width="200" height="34" rx="7"/>
-            <text class="lbl" x="440" y="44" text-anchor="middle">health watchdog 22:15</text>
-
-            <text class="sub" x="14" y="112">ORCHESTRATION</text>
-            <rect class="box accent" x="140" y="86" width="400" height="48" rx="7"/>
-            <text class="lbl on-accent" x="340" y="107" text-anchor="middle">LangGraph: 22 guarded nodes</text>
-            <text class="sub" x="340" y="124" text-anchor="middle">resume by run_id · progress in SQLite</text>
-
-            <text class="sub" x="14" y="188">AGENTS</text>
-            <rect class="box" x="140" y="164" width="400" height="44" rx="7"/>
-            <text class="lbl" x="340" y="183" text-anchor="middle">analysts · portfolio manager · risk · rebalancer</text>
-            <text class="sub" x="340" y="199" text-anchor="middle">letter writer · tweet writer · grounding judge</text>
-
-            <text class="sub" x="14" y="264">GATEWAY</text>
-            <rect class="box accent" x="140" y="238" width="400" height="62" rx="7"/>
-            <text class="lbl on-accent" x="340" y="257" text-anchor="middle">one LLM gateway</text>
-            <text class="sub" x="340" y="273" text-anchor="middle">strong (terra) → decisions, judges · cheap (luna) → analysts, tweets</text>
-            <text class="sub" x="340" y="290" text-anchor="middle">schema validation + repair · backoff · 60s timeout</text>
-
-            <text class="sub" x="14" y="338">PROVIDERS</text>
-            <rect class="box" x="140" y="312" width="190" height="46" rx="7"/>
-            <text class="lbl" x="235" y="331" text-anchor="middle">OpenAI</text>
-            <text class="sub" x="235" y="347" text-anchor="middle">gpt-5.6-terra · gpt-5.6-luna</text>
-            <rect class="box" x="350" y="312" width="190" height="46" rx="7"/>
-            <text class="lbl" x="445" y="331" text-anchor="middle">yfinance · news · SEC</text>
-            <text class="sub" x="445" y="347" text-anchor="middle">fallback provider slot unset</text>
-
-            <line class="edge" x1="340" y1="56" x2="340" y2="84" marker-end="url(#ar3)"/>
-            <line class="edge" x1="340" y1="134" x2="340" y2="162" marker-end="url(#ar3)"/>
-            <line class="edge" x1="340" y1="208" x2="340" y2="236" marker-end="url(#ar3)"/>
-            <text class="elabel" x="352" y="227">every model call</text>
-            <line class="edge" x1="340" y1="300" x2="340" y2="310" marker-end="url(#ar3)"/>
-
-            <rect class="box" x="640" y="86" width="200" height="48" rx="7"/>
-            <text class="lbl" x="740" y="107" text-anchor="middle">Qdrant memory</text>
-            <text class="sub" x="740" y="124" text-anchor="middle">theses · lessons · trades · macro</text>
-            <line class="edge" x1="540" y1="110" x2="638" y2="110" marker-end="url(#ar3)" marker-start="url(#ar3)"/>
-            <text class="elabel" x="589" y="102" text-anchor="middle">read + write</text>
-
-            <rect class="box" x="640" y="180" width="200" height="76" rx="7"/>
-            <text class="lbl" x="740" y="204" text-anchor="middle">stores</text>
-            <text class="sub" x="740" y="222" text-anchor="middle">decisions · trades · predictions</text>
-            <text class="sub" x="740" y="236" text-anchor="middle">letters · history · run log</text>
-            <text class="sub" x="740" y="250" text-anchor="middle">append-only jsonl / csv / json</text>
-            <line class="edge" x1="540" y1="200" x2="638" y2="205" marker-end="url(#ar3)"/>
-            <text class="elabel" x="589" y="194" text-anchor="middle">append</text>
-
-            <rect class="box exec" x="890" y="86" width="170" height="44" rx="7"/>
-            <text class="lbl on-exec" x="975" y="106" text-anchor="middle">static site</text>
-            <text class="sub" x="975" y="122" text-anchor="middle">prerendered, on Pages</text>
-            <rect class="box exec" x="890" y="148" width="170" height="46" rx="7"/>
-            <text class="lbl on-exec" x="975" y="167" text-anchor="middle">X / @GlassHouseFund</text>
-            <text class="sub" x="975" y="183" text-anchor="middle">3 posts per run</text>
-            <rect class="box exec" x="890" y="210" width="170" height="46" rx="7"/>
-            <text class="lbl on-exec" x="975" y="230" text-anchor="middle">MCP server</text>
-            <text class="sub" x="975" y="246" text-anchor="middle">read-only, 6 tools</text>
-
-            <line class="edge" x1="840" y1="140" x2="888" y2="112" marker-end="url(#ar3)"/>
-            <path class="edge" d="M540 178 H 572 V 70 H 868 V 171 H 886" marker-end="url(#ar3)"/>
-            <text class="elabel" x="720" y="64" text-anchor="middle">tweet writer drafts each post</text>
-            <line class="edge" x1="840" y1="228" x2="888" y2="230" marker-end="url(#ar3)"/>
-            <text class="elabel" x="864" y="256" text-anchor="middle">reads</text>
-
-            <rect class="box" x="640" y="316" width="420" height="60" rx="7"/>
-            <text class="lbl" x="850" y="340" text-anchor="middle">evals in CI</text>
-            <text class="sub" x="850" y="358" text-anchor="middle">golden decision set · ablations (memory / debate) · chunking · grounding</text>
-            <text class="sub" x="850" y="371" text-anchor="middle">temperature 0, no network, runs on every pull request</text>
+            <text class="ph" x="18" y="76">TRIGGERS</text>
+            <rect class="box " x="96" y="46" width="240" height="52" rx="8"/><text class="lbl" x="216" y="67" text-anchor="middle">daily cron ×2, weekdays</text><text class="sub" x="216" y="82" text-anchor="middle">fires hours early, sleeps to its slot</text><text class="sub" x="216" y="95" text-anchor="middle">14:40 and 17:50 UTC</text>
+            <rect class="box opt" x="356" y="46" width="200" height="52" rx="8"/><text class="lbl" x="456" y="67" text-anchor="middle">weekly jobs</text><text class="sub" x="456" y="82" text-anchor="middle">letter · reflection · state tweet</text><text class="sub" x="456" y="95" text-anchor="middle">same agents, same gateway</text>
+            <rect class="box " x="596" y="46" width="180" height="52" rx="8"/><text class="lbl" x="686" y="67" text-anchor="middle">SEC ingestion</text><text class="sub" x="686" y="82" text-anchor="middle">Saturdays</text><text class="sub" x="686" y="95" text-anchor="middle">8-K filings, chunked</text>
+            <rect class="box risk" x="816" y="46" width="200" height="52" rx="8"/><text class="lbl on-risk" x="916" y="67" text-anchor="middle">watchdog 22:15 UTC</text><text class="sub" x="916" y="82" text-anchor="middle">expects a run in both slots</text><text class="sub" x="916" y="95" text-anchor="middle">on every trading day</text>
+            <text class="ph" x="18" y="164">GRAPH</text>
+            <rect class="box accent" x="96" y="132" width="460" height="56" rx="8"/><text class="lbl on-accent" x="326" y="153" text-anchor="middle">LangGraph · 23 guarded nodes + a finalizer</text><text class="sub" x="326" y="168" text-anchor="middle">calendar-aware execution gate · progress row per node</text><text class="sub" x="326" y="181" text-anchor="middle">resume by run_id · idempotent stores dedupe on it</text>
+            <line class="edge" x1="216" y1="98" x2="216" y2="131" marker-end="url(#f3ar)"/><text class="elabel" x="224" y="109" text-anchor="start">runs the cycle</text>
+            <text class="ph" x="18" y="254">AGENTS</text>
+            <rect class="box " x="96" y="222" width="460" height="56" rx="8"/><text class="lbl" x="326" y="243" text-anchor="middle">analysts (bull · bear · risk) · manager · risk · rebalancer</text><text class="sub" x="326" y="258" text-anchor="middle">letter writer · tweet writers · grounding judge · reflection</text>
+            <line class="edge" x1="326" y1="188" x2="326" y2="221" marker-end="url(#f3ar)"/><text class="elabel" x="334" y="199" text-anchor="start">calls, in order</text>
+            <text class="ph" x="18" y="346">GATEWAY</text>
+            <rect class="box accent" x="96" y="312" width="460" height="62" rx="8"/><text class="lbl on-accent" x="326" y="333" text-anchor="middle">one LLM gateway</text><text class="sub" x="326" y="348" text-anchor="middle">strong tier terra → manager, judges · cheap tier luna → analysts, tweets</text><text class="sub" x="326" y="361" text-anchor="middle">schema validation + one repair · backoff · 60 s timeout · cost ledger</text>
+            <line class="edge" x1="326" y1="278" x2="326" y2="311" marker-end="url(#f3ar)"/><text class="elabel" x="334" y="289" text-anchor="start">every model call</text>
+            <text class="ph" x="18" y="434">PROVIDERS</text>
+            <rect class="box " x="96" y="404" width="180" height="52" rx="8"/><text class="lbl" x="186" y="425" text-anchor="middle">OpenAI</text><text class="sub" x="186" y="440" text-anchor="middle">gpt-5.6-terra · gpt-5.6-luna</text><text class="sub" x="186" y="453" text-anchor="middle">eval judge: gpt-4.1-mini</text>
+            <rect class="box " x="296" y="404" width="260" height="52" rx="8"/><text class="lbl" x="426" y="425" text-anchor="middle">OpenAI-compatible hosts</text><text class="sub" x="426" y="440" text-anchor="middle">Groq, registered when a key is present</text><text class="sub" x="426" y="453" text-anchor="middle">shadow routes replay the manager's prompt</text>
+            <rect class="box " x="596" y="404" width="180" height="52" rx="8"/><text class="lbl" x="686" y="425" text-anchor="middle">market data</text><text class="sub" x="686" y="440" text-anchor="middle">yfinance · news feeds</text><text class="sub" x="686" y="453" text-anchor="middle">retry 429s; >25% gaps raise</text>
+            <line class="edge" x1="186" y1="374" x2="186" y2="403" marker-end="url(#f3ar)"/><text class="elabel" x="194" y="383" text-anchor="start">routes by tier</text>
+            <line class="edge" x1="426" y1="374" x2="426" y2="403" marker-end="url(#f3ar)"/><text class="elabel" x="434" y="383" text-anchor="start">optional</text>
+            <rect class="box " x="596" y="222" width="180" height="56" rx="8"/><text class="lbl" x="686" y="243" text-anchor="middle">Qdrant memory</text><text class="sub" x="686" y="258" text-anchor="middle">theses · lessons · trades</text><text class="sub" x="686" y="271" text-anchor="middle">macro · filings</text>
+            <line class="edge" x1="686" y1="98" x2="686" y2="221" marker-end="url(#f3ar)"/><text class="elabel" x="694" y="122" text-anchor="start">8-K chunks</text>
+            <line class="edge" x1="595" y1="238" x2="557" y2="238" marker-end="url(#f3ar)"/><text class="elabel" x="576" y="233" text-anchor="middle">recall</text>
+            <line class="edge" x1="556" y1="262" x2="595" y2="262" marker-end="url(#f3ar)"/><text class="elabel" x="575" y="277" text-anchor="middle">ingest</text>
+            <rect class="box " x="816" y="132" width="200" height="56" rx="8"/><text class="lbl" x="916" y="153" text-anchor="middle">stores</text><text class="sub" x="916" y="168" text-anchor="middle">append-only JSONL · CSV · JSON</text><text class="sub" x="916" y="181" text-anchor="middle">strict JSON, committed with the site</text>
+            <line class="edge" x1="556" y1="160" x2="815" y2="160" marker-end="url(#f3ar)"/><text class="elabel" x="686" y="154" text-anchor="middle">journals</text>
+            <line class="edge dash" x1="916" y1="98" x2="916" y2="131" marker-end="url(#f3ar)"/><text class="elabel" x="924" y="118" text-anchor="start">reads run_history</text>
+            <rect class="box " x="596" y="312" width="420" height="56" rx="8"/><text class="lbl" x="806" y="333" text-anchor="middle">evals in CI</text><text class="sub" x="806" y="348" text-anchor="middle">golden decision set · ablations (memory / debate) · chunking · grounding</text><text class="sub" x="806" y="361" text-anchor="middle">temperature 0, no network, on every pull request that touches a prompt</text>
+            <line class="edge dash" x1="556" y1="343" x2="595" y2="343" marker-end="url(#f3ar)"/><text class="elabel" x="575" y="338" text-anchor="middle">same gateway</text>
+            <rect class="box exec" x="1046" y="120" width="120" height="38" rx="8"/><text class="lbl on-exec" x="1106" y="141" text-anchor="middle">static site</text><text class="sub" x="1106" y="156" text-anchor="middle">deployed on push</text>
+            <rect class="box exec" x="1046" y="168" width="120" height="38" rx="8"/><text class="lbl on-exec" x="1106" y="189" text-anchor="middle">X account</text><text class="sub" x="1106" y="204" text-anchor="middle">2 posts per run</text>
+            <rect class="box exec" x="1046" y="216" width="120" height="38" rx="8"/><text class="lbl on-exec" x="1106" y="237" text-anchor="middle">MCP server</text><text class="sub" x="1106" y="252" text-anchor="middle">read-only · 7 tools</text>
+            <line class="edge" x1="1016" y1="160" x2="1045" y2="139" marker-end="url(#f3ar)"/>
+            <line class="edge" x1="1016" y1="160" x2="1045" y2="187" marker-end="url(#f3ar)"/>
+            <line class="edge" x1="1016" y1="165" x2="1045" y2="235" marker-end="url(#f3ar)"/>
+            <text class="elabel" x="1106" y="272" text-anchor="middle">renders · drafts · serves</text>
           </svg>
         </div>
-        <figcaption class="sub" style="margin-top:10px;">The gateway is the highest-leverage piece: routing, retries, structured-output validation, timeouts, tracing and cost accounting are paid for once rather than per agent. Everything downstream of it is deterministic.</figcaption>
+        <figcaption class="sub" style="margin-top:10px;">The gateway is the highest-leverage piece: routing, retries, structured-output validation, timeouts, tracing and cost accounting are paid for once rather than per agent. Everything downstream of it is deterministic. The stores are the system of record, committed next to the site so the published numbers and the data behind them move together; since 2026-12-04 they are written as strict JSON, because two rows carrying a bare <code>NaN</code> (fine for Python, fatal for a browser) left the trade log blank for three months.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 id="schedule">When a scheduled run is allowed to trade</h2>
+        <p>The cycle is only as trustworthy as the clock that starts it. Three of the fund's worst incidents were not model failures but scheduling ones: a cron that fired hours late, a market-hours check that did not know Thanksgiving, and the same check not knowing the day after is a 13:00 close. This is the mechanism that now decides whether a fire becomes a run.</p>
+      </div>
+      <figure class="diagram" style="margin:0;">
+        <div class="svgwrap">
+          <svg viewBox="0 0 1120 296" style="width:100%;min-width:900px" role="img" aria-label="A UTC timeline of one trading day. Each daily cron fires hours before its slot and sleeps until 14:40 or 17:50 UTC. Two bands show the NYSE session in summer and winter, with the 13:00 ET early-close bell marked. At the slot a calendar-aware guard decides whether the run may trade. A watchdog at 22:15 UTC checks that both slots ran.">
+            <defs>
+              <marker id="f4ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted-strong)"/></marker>
+              <marker id="f4arf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--negative)"/></marker>
+              <marker id="f4ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+            </defs>
+                        <line x1="60" y1="200" x2="1059" y2="200" stroke="var(--border-strong)" stroke-width="1.2"/>
+            <line x1="60" y1="196" x2="60" y2="204" stroke="var(--border-strong)"/><text class="sub" x="60" y="220" text-anchor="middle">09:00</text>
+            <line x1="131" y1="196" x2="131" y2="204" stroke="var(--border-strong)"/><text class="sub" x="131" y="220" text-anchor="middle">10:00</text>
+            <line x1="202" y1="196" x2="202" y2="204" stroke="var(--border-strong)"/><text class="sub" x="202" y="220" text-anchor="middle">11:00</text>
+            <line x1="274" y1="196" x2="274" y2="204" stroke="var(--border-strong)"/><text class="sub" x="274" y="220" text-anchor="middle">12:00</text>
+            <line x1="345" y1="196" x2="345" y2="204" stroke="var(--border-strong)"/><text class="sub" x="345" y="220" text-anchor="middle">13:00</text>
+            <line x1="417" y1="196" x2="417" y2="204" stroke="var(--border-strong)"/><text class="sub" x="417" y="220" text-anchor="middle">14:00</text>
+            <line x1="488" y1="196" x2="488" y2="204" stroke="var(--border-strong)"/><text class="sub" x="488" y="220" text-anchor="middle">15:00</text>
+            <line x1="559" y1="196" x2="559" y2="204" stroke="var(--border-strong)"/><text class="sub" x="559" y="220" text-anchor="middle">16:00</text>
+            <line x1="631" y1="196" x2="631" y2="204" stroke="var(--border-strong)"/><text class="sub" x="631" y="220" text-anchor="middle">17:00</text>
+            <line x1="702" y1="196" x2="702" y2="204" stroke="var(--border-strong)"/><text class="sub" x="702" y="220" text-anchor="middle">18:00</text>
+            <line x1="774" y1="196" x2="774" y2="204" stroke="var(--border-strong)"/><text class="sub" x="774" y="220" text-anchor="middle">19:00</text>
+            <line x1="845" y1="196" x2="845" y2="204" stroke="var(--border-strong)"/><text class="sub" x="845" y="220" text-anchor="middle">20:00</text>
+            <line x1="916" y1="196" x2="916" y2="204" stroke="var(--border-strong)"/><text class="sub" x="916" y="220" text-anchor="middle">21:00</text>
+            <line x1="988" y1="196" x2="988" y2="204" stroke="var(--border-strong)"/><text class="sub" x="988" y="220" text-anchor="middle">22:00</text>
+            <line x1="1059" y1="196" x2="1059" y2="204" stroke="var(--border-strong)"/><text class="sub" x="1059" y="220" text-anchor="middle">23:00</text>
+            <text class="elabel" x="1059" y="236" text-anchor="end">UTC</text>
+            <rect x="381" y="120" width="464" height="22" rx="4" fill="var(--positive-bg)" stroke="var(--positive)"/><text class="sub" x="387" y="135">NYSE session, summer (EDT): 13:30–20:00</text>
+            <rect x="452" y="150" width="464" height="22" rx="4" fill="var(--positive-bg)" stroke="var(--positive)"/><text class="sub" x="458" y="165">NYSE session, winter (EST): 14:30–21:00</text>
+            <line x1="631" y1="116" x2="631" y2="146" stroke="var(--warning)" stroke-width="2"/>
+            <line x1="702" y1="146" x2="702" y2="176" stroke="var(--warning)" stroke-width="2"/>
+            <text class="elabel" x="631" y="112" text-anchor="middle" fill="var(--warning)">13:00 ET early-close bell</text>
+            <circle cx="143" cy="60" r="6" fill="var(--surface)" stroke="var(--muted-strong)" stroke-width="1.5"/>
+            <text class="elabel" x="143" y="44" text-anchor="middle">cron fires</text>
+            <line class="edge dash" x1="151" y1="60" x2="454" y2="60" marker-end="url(#f4ar)"/>
+            <text class="sub" x="303" y="76" text-anchor="middle">sleeps up to 4.5 h</text>
+            <rect class="box exec" x="455" y="51" width="18" height="18" rx="4"/>
+            <text class="elabel" x="464" y="44" text-anchor="middle" fill="var(--positive)">morning slot</text>
+            <line x1="464" y1="70" x2="464" y2="196" stroke="var(--positive)" stroke-dasharray="3 4"/>
+            <circle cx="369" cy="60" r="6" fill="var(--surface)" stroke="var(--muted-strong)" stroke-width="1.5"/>
+            <text class="elabel" x="369" y="44" text-anchor="middle">cron fires</text>
+            <line class="edge dash" x1="377" y1="60" x2="680" y2="60" marker-end="url(#f4ar)"/>
+            <text class="sub" x="529" y="76" text-anchor="middle">sleeps up to 4.5 h</text>
+            <rect class="box exec" x="681" y="51" width="18" height="18" rx="4"/>
+            <text class="elabel" x="690" y="44" text-anchor="middle" fill="var(--positive)">afternoon slot</text>
+            <line x1="690" y1="70" x2="690" y2="196" stroke="var(--positive)" stroke-dasharray="3 4"/>
+            <path d="M1006 52 l8 8 l-8 8 l-8 -8 z" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="1.5"/><text class="elabel" x="1006" y="44" text-anchor="middle" fill="var(--warning)">watchdog</text><text class="sub" x="1006" y="84" text-anchor="middle">both slots ran?</text>
+            <text class="elabel" x="60" y="262">At the slot the guard asks, in order: weekend? · NYSE holiday? · before 09:30 ET? · after the bell (16:00, or 13:00 on an early close)? Any yes skips the run and prints which.</text>
+            <text class="elabel" x="60" y="280">A fire that lands past its slot runs at once if the session is still open; otherwise it is skipped and the watchdog pages a half day.</text>
+          </svg>
+        </div>
+        <figcaption class="sub" style="margin-top:10px;">Why the picture is shaped like this: GitHub's scheduler fired this repo's crons 59–101 minutes late through July 2026, a median of ~105 minutes from late August, and hours late in November. Budgeting the delay into the cron time failed as soon as the delay outgrew the budget, so each cron now fires early and sleeps to its slot. In winter the afternoon slot is 12:50 ET, ten minutes before an early-close bell, which is why the calendar lives in the guard and not in a comment.</figcaption>
       </figure>
     </section>
 
@@ -471,6 +486,11 @@
             <tr><td>The model states something it cannot support</td><td>A grounding judge compares every claim against the facts the writer was given. Ungrounded decisions and letters are blocked before publication, not after.</td></tr>
             <tr><td>A process dies halfway</td><td>Re-entering reuses the same <code>run_id</code>; the stores dedupe on it, so replaying a partial run does not double-write or double-tweet.</td></tr>
             <tr><td>The run never happens at all</td><td>An independent watchdog. A run cancelled before its first step writes no row anywhere: the audit trail cannot record its own absence, so only an outside observer can notice the gap.</td></tr>
+            <tr><td>The scheduler fires hours late</td><td>Each cron fires early and sleeps to its slot, so a delay inside the headroom changes nothing. Past the headroom the run starts at once and the calendar guard decides; the watchdog pages when a slot is missing, not only when the whole day is.</td></tr>
+            <tr><td>It is a weekday and the market is closed</td><td>The guard and the in-cycle execution gate share one NYSE calendar: full-day closures and 13:00 early closes for the current and next year, stdlib-only so it runs before <code>pip install</code>. Added on 2026-11-27, the day after a late run sold on Thanksgiving at Wednesday's close.</td></tr>
+            <tr><td>A data source answers with gaps</td><td>Rate-limit errors are retried with backoff; an empty result is not, because that is a delisted ticker. A batch missing more than a quarter of its names raises instead of letting the fund decide on partial prices. News degrades to empty rather than failing a run.</td></tr>
+            <tr><td>A published file is valid for Python and invalid for a browser</td><td>The journal is written as strict JSON (non-finite floats become <code>null</code>), the page parses row by row and reports what it skipped, and a test parses every served file with a browser-strict decoder. Two bare <code>NaN</code>s had blanked the trade log for three months while every Python-side check passed.</td></tr>
+            <tr><td>The site deploy loses a race with the artifact API</td><td>The deploy step is allowed to fail once, waits 30 seconds, and runs again; only a second failure turns the job red. The cycle and the push are already done by then, so only freshness was ever at stake.</td></tr>
           </tbody>
         </table>
       </div>
@@ -493,6 +513,29 @@
           </tbody>
         </table>
       </div>
+      <p class="sub" style="margin:18px 0 10px;">The scoreboard is the one artifact this project exists to publish, so here is exactly how a number on it is made.</p>
+      <figure class="diagram" style="margin:0;">
+        <div class="svgwrap">
+          <svg viewBox="0 0 1120 222" style="width:100%;min-width:900px" role="img" aria-label="How a prediction is scored: a call is recorded with symbol, direction against SPY, horizon, confidence and model; one open call per symbol and horizon so windows never overlap; when the window closes the scorer compares the symbol's return with SPY's; results are bucketed by stated confidence into a calibration curve and Brier score, published next to the constant-call baseline for the same window.">
+            <defs>
+              <marker id="f5ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted-strong)"/></marker>
+              <marker id="f5arf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--negative)"/></marker>
+              <marker id="f5ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+            </defs>
+            <rect class="box accent" x="20" y="40" width="240" height="66" rx="8"/><text class="lbl on-accent" x="140" y="61" text-anchor="middle">call recorded</text><text class="sub" x="140" y="76" text-anchor="middle">symbol · beat or lag SPY</text><text class="sub" x="140" y="89" text-anchor="middle">5-day or 30-day · stated confidence · model</text>
+            <line class="edge" x1="260" y1="73" x2="299" y2="73" marker-end="url(#f5ar)"/>
+            <rect class="box " x="300" y="40" width="240" height="66" rx="8"/><text class="lbl" x="420" y="61" text-anchor="middle">window closes</text><text class="sub" x="420" y="76" text-anchor="middle">one open call per symbol and horizon,</text><text class="sub" x="420" y="89" text-anchor="middle">so windows never overlap</text>
+            <line class="edge" x1="540" y1="73" x2="579" y2="73" marker-end="url(#f5ar)"/>
+            <rect class="box " x="580" y="40" width="240" height="66" rx="8"/><text class="lbl" x="700" y="61" text-anchor="middle">scored</text><text class="sub" x="700" y="76" text-anchor="middle">symbol return vs SPY return</text><text class="sub" x="700" y="89" text-anchor="middle">→ correct or not, plus alpha</text>
+            <line class="edge" x1="820" y1="73" x2="859" y2="73" marker-end="url(#f5ar)"/>
+            <rect class="box accent" x="860" y="40" width="240" height="66" rx="8"/><text class="lbl on-accent" x="980" y="61" text-anchor="middle">curve + Brier</text><text class="sub" x="980" y="76" text-anchor="middle">bucket stated confidence</text><text class="sub" x="980" y="89" text-anchor="middle">against the realised hit rate</text>
+            <rect class="box risk" x="580" y="150" width="240" height="56" rx="8"/><text class="lbl on-risk" x="700" y="171" text-anchor="middle">constant-call baseline</text><text class="sub" x="700" y="186" text-anchor="middle">the majority outcome in the same window:</text><text class="sub" x="700" y="199" text-anchor="middle">what a hit rate has to beat</text>
+            <line class="edge dash" x1="700" y1="106" x2="700" y2="149" marker-end="url(#f5ar)"/><text class="elabel" x="708" y="132" text-anchor="start">same window</text>
+            <line class="edge dash" x1="820" y1="178" x2="980" y2="107" marker-end="url(#f5ar)"/><text class="elabel" x="930" y="160" text-anchor="middle">published side by side</text>
+          </svg>
+        </div>
+        <figcaption class="sub" style="margin-top:10px;">A call is written before the outcome exists and is never edited; a scorer grades it when the window closes. It is decoupled from trading, so the sample is every researched name, not only what the fund bought. The baseline matters more than the hit rate: "always say lag" would have scored 59% in July 2026 and 52% in September, so a directional hit rate only means something against the majority outcome of its own window. The predictions page prints both, per model, and the raw JSONL is in the repository.</figcaption>
+      </figure>
     </section>
 
     <section>
@@ -535,6 +578,18 @@
             <tr>
               <td><strong>Publish the misses too</strong></td>
               <td>Rejected trades, blocked letters, failed runs and wrong predictions are all part of the public record. A scoreboard that only shows wins is marketing; the point of this project is that it is checkable.</td>
+            </tr>
+            <tr>
+              <td><strong>The calendar is code, not a dependency</strong></td>
+              <td>The market-hours guard runs on a bare checkout before anything is installed, so the NYSE calendar is a two-year literal with a test that derives the early closes from the rule and asserts the watchdog's copy matches. It has to be extended every January; that is a cheaper failure mode than a network call the guard cannot make.</td>
+            </tr>
+            <tr>
+              <td><strong>Fire early and sleep, rather than budget for lateness</strong></td>
+              <td>A cron time that "allows for" scheduler delay fails the day the delay grows. Firing hours ahead and sleeping to the slot absorbs any delay up to the headroom, and hosted-runner minutes cost nothing on a public repository.</td>
+            </tr>
+            <tr>
+              <td><strong>Check the output the way its consumer reads it</strong></td>
+              <td>Every reader of the journal in CI, the tests and the MCP server was Python, and Python tolerates exactly the token that broke the browser. The fix was less about <code>NaN</code> than about adding a check that reads the published files as a browser would.</td>
             </tr>
           </tbody>
         </table>

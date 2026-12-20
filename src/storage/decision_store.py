@@ -1,4 +1,5 @@
 import json
+import math
 from dataclasses import asdict, is_dataclass
 from datetime import UTC, date, datetime
 from enum import Enum
@@ -84,7 +85,20 @@ class DecisionStore:
         rows.append(row)
         with open(DECISIONS_FILE, "w") as f:
             for entry in rows:
-                f.write(json.dumps(entry, default=self._json_default) + "\n")
+                f.write(self._strict_json(entry) + "\n")
+
+    def _strict_json(self, entry: Any) -> str:
+        """Serialize one row as JSON a browser will parse.
+
+        ``public/decisions.html`` fetches this file and ``JSON.parse``s every line, and
+        JSON has no NaN or Infinity. Python's encoder writes them anyway, and two rows
+        carrying ``"end_price": NaN`` blanked the live trade log from 2026-08-18 to
+        2026-12-04 (docs/incidents.md). Non-finite floats become ``null`` here, and
+        ``allow_nan=False`` makes any that slip past a loud failure at write time
+        rather than a silent one at read time.
+        """
+        plain = json.loads(json.dumps(entry, default=self._json_default))
+        return json.dumps(_finite(plain), allow_nan=False)
 
     def load_all(self) -> list[dict[str, Any]]:
         if not DECISIONS_FILE.exists():
@@ -99,3 +113,14 @@ class DecisionStore:
         if is_dataclass(obj):
             return asdict(obj)
         raise TypeError(f"Object of type {type(obj).__name__} is not JSON serializable")
+
+
+def _finite(value: Any) -> Any:
+    """Replace NaN and +/-Infinity with None, recursively."""
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {k: _finite(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_finite(v) for v in value]
+    return value

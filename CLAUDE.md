@@ -10,7 +10,7 @@ The system uses LLM agents to analyze markets, make trade decisions, and manage 
 ## Architecture
 
 - `src/main.py` — Orchestrates the daily cycle
-- `src/workflows/daily_graph.py` — the LangGraph cycle (22 guarded nodes) that actually runs
+- `src/workflows/daily_graph.py` — the LangGraph cycle (23 guarded nodes plus a finalizer) that actually runs
 - `src/research/market_context.py` — Deterministic prices, returns and news for holdings + watchlist
   (there is no `researcher.py`; the old ResearchAgent was replaced by MarketContextBuilder)
 - `src/agents/` — LLM-powered agents:

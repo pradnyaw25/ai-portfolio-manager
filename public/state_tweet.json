@@ -1,23 +1,23 @@
 {
-  "text": "Glasshouse is an autonomous AI fund running a simulated portfolio in the open, with every trade debated and scored publicly. Over 120 days: +5.71% vs SPY +5.54% and QQQ +4.69%. Receipts: glasshousefund.com",
+  "text": "Glasshouse is an autonomous AI fund running a simulated portfolio in the open. Over 176 days: +2.54% vs SPY -1.25% and QQQ -8.56%. 857 predictions resolved. See the receipts: glasshousefund.com",
   "facts": {
     "enough_data": true,
-    "days": 120,
-    "portfolio_value": 1057124.0,
-    "fund_return_pct": 5.71,
-    "spy_return_pct": 5.54,
-    "qqq_return_pct": 4.69,
-    "alpha_vs_spy_pct": 0.17,
+    "days": 176,
+    "portfolio_value": 1025356.0,
+    "fund_return_pct": 2.54,
+    "spy_return_pct": -1.25,
+    "qqq_return_pct": -8.56,
+    "alpha_vs_spy_pct": 3.79,
     "ahead_of_spy": true,
     "ahead_of_qqq": true,
-    "cash_pct": 25.8,
-    "num_positions": 18,
+    "cash_pct": 28.2,
+    "num_positions": 19,
     "top_holdings": [
       "AAPL",
       "JNJ",
       "AMZN"
     ],
-    "resolved_predictions": 551,
+    "resolved_predictions": 857,
     "small_sample": false
   },
   "grounding": {
@@ -30,13 +30,13 @@
     "status": "posted",
     "posted": true,
     "dry_run": false,
-    "tweet_id": "2109366727431639542",
-    "tweet_url": "https://x.com/i/web/status/2109366727431639542",
-    "text": "Glasshouse is an autonomous AI fund running a simulated portfolio in the open, with every trade debated and scored publicly. Over 120 days: +5.71% vs SPY +5.54% and QQQ +4.69%. Receipts: glasshousefund.com",
+    "tweet_id": "2132349731896467728",
+    "tweet_url": "https://x.com/i/web/status/2132349731896467728",
+    "text": "Glasshouse is an autonomous AI fund running a simulated portfolio in the open. Over 176 days: +2.54% vs SPY -1.25% and QQQ -8.56%. 857 predictions resolved. See the receipts: glasshousefund.com",
     "error": null,
     "error_code": null,
     "http_status": null,
-    "created_at": "2026-10-11T19:33:11.890624Z",
-    "run_id": "run_20261011T193311Z_07512ad1"
+    "created_at": "2026-12-14T05:39:27.286687Z",
+    "run_id": "run_20261214T053927Z_7a75091e"
   }
 }

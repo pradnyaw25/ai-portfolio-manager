@@ -140,3 +140,39 @@ def test_research_analyst_returns_brief_and_tool_trace():
     assert brief["brief"] == "Concise brief."
     assert brief["tool_calls"][0]["name"] == "get_price"
     assert captured["tier"] == "cheap"  # research runs on the cheap tier
+
+
+def test_get_history_ignores_a_missing_latest_close():
+    """yfinance can return a frame whose newest close is NaN (holiday, half-finished
+    session). On 2026-08-18 and 2026-09-23 that NaN was journaled as a bare ``NaN``
+    token and blanked the live trade log until December. Use the last real close."""
+    import math
+
+    market = SimpleNamespace(
+        get_price=lambda s: 1.0,
+        get_history=lambda s, days=30: pd.DataFrame({"Close": [100.0, 120.0, float("nan")]}),
+    )
+    news = SimpleNamespace(get_stock_news=lambda q, limit=5: [])
+    snap = SimpleNamespace(total_value=1.0, cash=1.0, cash_pct=1.0, positions=[])
+
+    result = build_research_registry(market, news, snap).dispatch(
+        "get_history", '{"symbol": "AAPL", "days": 30}'
+    )["result"]
+
+    assert result == {"symbol": "AAPL", "days": 30, "start_price": 100.0, "end_price": 120.0, "return_pct": 20.0}
+    assert all(math.isfinite(v) for v in result.values() if isinstance(v, float))
+
+
+def test_get_history_with_fewer_than_two_real_closes_is_an_error_not_a_nan():
+    market = SimpleNamespace(
+        get_price=lambda s: 1.0,
+        get_history=lambda s, days=30: pd.DataFrame({"Close": [float("nan"), 120.0, float("nan")]}),
+    )
+    news = SimpleNamespace(get_stock_news=lambda q, limit=5: [])
+    snap = SimpleNamespace(total_value=1.0, cash=1.0, cash_pct=1.0, positions=[])
+
+    result = build_research_registry(market, news, snap).dispatch(
+        "get_history", '{"symbol": "AAPL", "days": 30}'
+    )["result"]
+
+    assert result == {"symbol": "AAPL", "error": "no history"}

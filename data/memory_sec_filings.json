@@ -1,26 +1,26 @@
 {
-  "ingested_at": "2026-10-17T16:29:17.368013Z",
+  "ingested_at": "2026-12-19T17:41:18.942844Z",
   "ingestion": {
     "status": "ok",
-    "created": 2846,
+    "created": 2829,
     "updated": 0,
     "skipped": 0,
     "errors": [],
-    "total_processed": 2846
+    "total_processed": 2829
   },
   "processed": [
     {
       "symbol": "AAPL",
       "form": "10-K",
-      "accession_number": "0000320193-25-000079",
-      "filing_date": "2025-10-31",
+      "accession_number": "0000320193-26-000026",
+      "filing_date": "2026-11-03",
       "sections": [
         "item_1",
         "item_1a",
         "item_7",
         "item_7a"
       ],
-      "records": 51
+      "records": 59
     },
     {
       "symbol": "AAPL",
@@ -36,9 +36,9 @@
     {
       "symbol": "AAPL",
       "form": "8-K",
-      "accession_number": "0000320193-26-000018",
-      "filing_date": "2026-07-30",
-      "records": 14
+      "accession_number": "0000320193-26-000024",
+      "filing_date": "2026-11-02",
+      "records": 15
     },
     {
       "symbol": "MSFT",
@@ -56,8 +56,8 @@
     {
       "symbol": "MSFT",
       "form": "10-Q",
-      "accession_number": "0001193125-26-191507",
-      "filing_date": "2026-04-29",
+      "accession_number": "0001193125-26-436133",
+      "filing_date": "2026-10-28",
       "sections": [
         "item_2",
         "item_3"
@@ -67,9 +67,9 @@
     {
       "symbol": "MSFT",
       "form": "8-K",
-      "accession_number": "0001193125-26-323632",
-      "filing_date": "2026-07-29",
-      "records": 29
+      "accession_number": "0001193125-26-436122",
+      "filing_date": "2026-10-28",
+      "records": 25
     },
     {
       "symbol": "GOOGL",
@@ -87,13 +87,13 @@
     {
       "symbol": "GOOGL",
       "form": "10-Q",
-      "accession_number": "0001652044-26-000071",
-      "filing_date": "2026-07-23",
+      "accession_number": "0001652044-26-000084",
+      "filing_date": "2026-10-29",
       "sections": [
         "item_2",
         "item_3"
       ],
-      "records": 58
+      "records": 60
     },
     {
       "symbol": "AMZN",
@@ -111,8 +111,8 @@
     {
       "symbol": "AMZN",
       "form": "10-Q",
-      "accession_number": "0001018724-26-000026",
-      "filing_date": "2026-07-31",
+      "accession_number": "0001018724-26-000040",
+      "filing_date": "2026-10-30",
       "sections": [
         "item_2",
         "item_3"
@@ -122,8 +122,8 @@
     {
       "symbol": "AMZN",
       "form": "8-K",
-      "accession_number": "0001018724-26-000024",
-      "filing_date": "2026-07-30",
+      "accession_number": "0001018724-26-000038",
+      "filing_date": "2026-10-29",
       "records": 30
     },
     {
@@ -142,8 +142,8 @@
     {
       "symbol": "META",
       "form": "10-Q",
-      "accession_number": "0001628280-26-050705",
-      "filing_date": "2026-07-30",
+      "accession_number": "0001628280-26-066773",
+      "filing_date": "2026-10-22",
       "sections": [
         "item_2",
         "item_3"
@@ -166,8 +166,8 @@
     {
       "symbol": "NVDA",
       "form": "10-Q",
-      "accession_number": "0001045810-26-000075",
-      "filing_date": "2026-08-26",
+      "accession_number": "0001045810-26-000101",
+      "filing_date": "2026-12-09",
       "sections": [
         "item_2",
         "item_3"
@@ -187,8 +187,8 @@
     {
       "symbol": "AMD",
       "form": "10-Q",
-      "accession_number": "0000002488-26-000123",
-      "filing_date": "2026-08-05",
+      "accession_number": "0000002488-26-000191",
+      "filing_date": "2026-11-04",
       "sections": [
         "item_2",
         "item_3"
@@ -198,15 +198,15 @@
     {
       "symbol": "AVGO",
       "form": "10-K",
-      "accession_number": "0001730168-25-000121",
-      "filing_date": "2025-12-18",
+      "accession_number": "0001730168-26-000094",
+      "filing_date": "2026-12-16",
       "sections": [
         "item_1",
         "item_1a",
         "item_7",
         "item_7a"
       ],
-      "records": 37
+      "records": 36
     },
     {
       "symbol": "AVGO",
@@ -222,8 +222,8 @@
     {
       "symbol": "AVGO",
       "form": "8-K",
-      "accession_number": "0001730168-26-000076",
-      "filing_date": "2026-09-02",
+      "accession_number": "0001730168-26-000089",
+      "filing_date": "2026-12-09",
       "records": 30
     },
     {
@@ -242,8 +242,8 @@
     {
       "symbol": "MU",
       "form": "10-Q",
-      "accession_number": "0000723125-26-000015",
-      "filing_date": "2026-06-25",
+      "accession_number": "0000723125-26-000044",
+      "filing_date": "2026-12-18",
       "sections": [
         "item_2",
         "item_3"
@@ -253,9 +253,9 @@
     {
       "symbol": "MU",
       "form": "8-K",
-      "accession_number": "0000723125-26-000018",
-      "filing_date": "2026-09-30",
-      "records": 25
+      "accession_number": "0000723125-26-000042",
+      "filing_date": "2026-12-17",
+      "records": 22
     },
     {
       "symbol": "INTC",
@@ -272,8 +272,8 @@
     {
       "symbol": "INTC",
       "form": "10-Q",
-      "accession_number": "0000050863-26-000157",
-      "filing_date": "2026-07-24",
+      "accession_number": "0000050863-26-000191",
+      "filing_date": "2026-10-30",
       "sections": [
         "item_2",
         "item_3"
@@ -296,19 +296,19 @@
     {
       "symbol": "SNDK",
       "form": "10-Q",
-      "accession_number": "0001628280-26-029401",
-      "filing_date": "2026-05-01",
+      "accession_number": "0001628280-26-068601",
+      "filing_date": "2026-10-30",
       "sections": [
         "item_2",
         "item_3"
       ],
-      "records": 60
+      "records": 37
     },
     {
       "symbol": "SNDK",
       "form": "8-K",
-      "accession_number": "0001628280-26-053346",
-      "filing_date": "2026-08-05",
+      "accession_number": "0001628280-26-068243",
+      "filing_date": "2026-10-29",
       "records": 30
     },
     {
@@ -327,8 +327,8 @@
     {
       "symbol": "ORCL",
       "form": "10-Q",
-      "accession_number": "0001193125-26-389274",
-      "filing_date": "2026-09-11",
+      "accession_number": "0001193125-26-497485",
+      "filing_date": "2026-12-15",
       "sections": [
         "item_2",
         "item_3"
@@ -338,8 +338,8 @@
     {
       "symbol": "ORCL",
       "form": "8-K",
-      "accession_number": "0001193125-26-387905",
-      "filing_date": "2026-09-10",
+      "accession_number": "0001193125-26-495937",
+      "filing_date": "2026-12-14",
       "records": 30
     },
     {
@@ -358,8 +358,8 @@
     {
       "symbol": "CRWV",
       "form": "10-Q",
-      "accession_number": "0001769628-26-000366",
-      "filing_date": "2026-08-12",
+      "accession_number": "0001769628-26-000465",
+      "filing_date": "2026-11-12",
       "sections": [
         "item_2",
         "item_3"
@@ -382,8 +382,8 @@
     {
       "symbol": "IREN",
       "form": "10-Q",
-      "accession_number": "0001878848-26-000026",
-      "filing_date": "2026-05-08",
+      "accession_number": "0001878848-26-000066",
+      "filing_date": "2026-11-05",
       "sections": [
         "item_2",
         "item_3"
@@ -401,8 +401,8 @@
     {
       "symbol": "CORZ",
       "form": "10-Q",
-      "accession_number": "0001839341-26-000014",
-      "filing_date": "2026-07-28",
+      "accession_number": "0001839341-26-000030",
+      "filing_date": "2026-11-05",
       "sections": [
         "item_2",
         "item_3"
@@ -449,8 +449,8 @@
     {
       "symbol": "GLW",
       "form": "10-Q",
-      "accession_number": "0000024741-26-000255",
-      "filing_date": "2026-07-29",
+      "accession_number": "0000024741-26-000279",
+      "filing_date": "2026-10-29",
       "sections": [
         "item_2",
         "item_3"
@@ -460,8 +460,8 @@
     {
       "symbol": "GLW",
       "form": "8-K",
-      "accession_number": "0000024741-26-000253",
-      "filing_date": "2026-07-28",
+      "accession_number": "0000024741-26-000273",
+      "filing_date": "2026-10-27",
       "records": 30
     },
     {
@@ -475,16 +475,16 @@
     {
       "symbol": "BE",
       "form": "10-Q",
-      "accession_number": "0001628280-26-050325",
-      "filing_date": "2026-07-29",
+      "accession_number": "0001628280-26-066931",
+      "filing_date": "2026-10-22",
       "sections": [],
       "records": 0
     },
     {
       "symbol": "BE",
       "form": "8-K",
-      "accession_number": "0001628280-26-050150",
-      "filing_date": "2026-07-28",
+      "accession_number": "0001628280-26-066890",
+      "filing_date": "2026-10-22",
       "records": 30
     },
     {
@@ -498,8 +498,8 @@
     {
       "symbol": "TSLA",
       "form": "10-Q",
-      "accession_number": "0001628280-26-049270",
-      "filing_date": "2026-07-23",
+      "accession_number": "0001628280-26-066775",
+      "filing_date": "2026-10-22",
       "sections": [
         "item_2",
         "item_3"
@@ -522,8 +522,8 @@
     {
       "symbol": "JPM",
       "form": "10-Q",
-      "accession_number": "0001628280-26-054343",
-      "filing_date": "2026-08-06",
+      "accession_number": "0001628280-26-069523",
+      "filing_date": "2026-11-03",
       "sections": [
         "item_2",
         "item_3"
@@ -540,8 +540,8 @@
     {
       "symbol": "V",
       "form": "10-K",
-      "accession_number": "0001403161-25-000089",
-      "filing_date": "2025-11-06",
+      "accession_number": "0001403161-26-000134",
+      "filing_date": "2026-11-05",
       "sections": [
         "item_1",
         "item_1a",
@@ -577,8 +577,8 @@
     {
       "symbol": "MA",
       "form": "10-Q",
-      "accession_number": "0001141391-26-000083",
-      "filing_date": "2026-07-30",
+      "accession_number": "0001141391-26-000124",
+      "filing_date": "2026-10-29",
       "sections": [
         "item_2",
         "item_3"
@@ -601,8 +601,8 @@
     {
       "symbol": "UNH",
       "form": "10-Q",
-      "accession_number": "0000731766-26-000197",
-      "filing_date": "2026-08-10",
+      "accession_number": "0000731766-26-000266",
+      "filing_date": "2026-11-03",
       "sections": [
         "item_2",
         "item_3"
@@ -624,8 +624,8 @@
     {
       "symbol": "JNJ",
       "form": "10-Q",
-      "accession_number": "0000200406-26-000153",
-      "filing_date": "2026-07-23",
+      "accession_number": "0000200406-26-000197",
+      "filing_date": "2026-10-21",
       "sections": [],
       "records": 0
     },
@@ -645,13 +645,13 @@
     {
       "symbol": "WMT",
       "form": "10-Q",
-      "accession_number": "0000104169-26-000154",
-      "filing_date": "2026-08-28",
+      "accession_number": "0000104169-26-000174",
+      "filing_date": "2026-11-30",
       "sections": [
         "item_2",
         "item_3"
       ],
-      "records": 46
+      "records": 49
     },
     {
       "symbol": "PG",
@@ -669,8 +669,8 @@
     {
       "symbol": "PG",
       "form": "10-Q",
-      "accession_number": "0000080424-26-000060",
-      "filing_date": "2026-04-24",
+      "accession_number": "0000080424-26-000256",
+      "filing_date": "2026-10-22",
       "sections": [
         "item_2",
         "item_3"
@@ -693,8 +693,8 @@
     {
       "symbol": "HD",
       "form": "10-Q",
-      "accession_number": "0001628280-26-058715",
-      "filing_date": "2026-08-25",
+      "accession_number": "0001628280-26-075287",
+      "filing_date": "2026-11-20",
       "sections": [
         "item_2",
         "item_3"
@@ -741,8 +741,8 @@
     {
       "symbol": "CAT",
       "form": "10-Q",
-      "accession_number": "0000018230-26-000046",
-      "filing_date": "2026-08-05",
+      "accession_number": "0000018230-26-000057",
+      "filing_date": "2026-11-04",
       "sections": [
         "item_2",
         "item_3"
@@ -752,8 +752,8 @@
     {
       "symbol": "CAT",
       "form": "8-K",
-      "accession_number": "0000018230-26-000040",
-      "filing_date": "2026-08-04",
+      "accession_number": "0000018230-26-000052",
+      "filing_date": "2026-10-29",
       "records": 30
     }
   ],

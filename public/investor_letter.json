@@ -1,183 +1,182 @@
 {
-  "week_end": "2026-10-11",
-  "week_start": "2026-10-05",
+  "week_end": "2026-12-14",
+  "week_start": "2026-12-08",
   "letter": {
-    "headline": "The portfolio advanced 0.62% for the week ended 2026-10-11, outperforming the benchmark by 0.72%.",
-    "performance": "Portfolio value rose from 1050615.72 to 1057123.89. The benchmark returned -0.10%, versus the portfolio\u2019s 0.62%.",
+    "headline": "A difficult week for the portfolio, with broad declines outweighing gains in META and AVGO.",
+    "performance": "Weekly portfolio, benchmark, and alpha figures were not provided. The portfolio held 19 positions during the week.",
     "winners": [
-      "V gained 7.27% this week; since the position was opened, it is up 12.04%.",
-      "WMT gained 7.15% this week; since the position was opened, it is up 2.26%.",
-      "MA gained 6.99% this week; since the position was opened, it is up 21.36%."
+      "META rose 9.53% this week; its return since the position was opened is 10.42%.",
+      "AVGO gained 1.95% this week; its return since the position was opened is -3.50%."
     ],
     "losers": [
-      "JNJ declined -1.25% this week; since the position was opened, it is up 8.84%.",
-      "META declined -0.90% this week; since the position was opened, it is up 26.60%.",
-      "TSM declined -0.63% this week; since the position was opened, it is up 9.05%."
+      "NVDA declined 15.30% this week; its return since the position was opened is -6.23%.",
+      "GLW declined 14.84% this week; its return since the position was opened is 7.64%.",
+      "AMD declined 14.30% this week; its return since the position was opened is 6.23%."
     ],
     "portfolio_changes": "No trades were made during the week.",
-    "outlook": "This was a constructive week, with broad gains across several holdings outweighing modest declines in JNJ, META, and TSM. We remain focused on disciplined position monitoring and relative performance versus the benchmark."
+    "outlook": "The portfolio remains invested across its existing holdings. We will continue to monitor the pronounced weekly weakness in several positions while maintaining discipline around the current portfolio."
   },
   "facts": {
-    "week_start": "2026-10-05",
-    "week_end": "2026-10-11",
-    "start_value": 1050615.72,
-    "end_value": 1057123.89,
-    "return_pct": 0.0062,
-    "benchmark_return_pct": -0.001,
-    "alpha": 0.0072,
+    "week_start": "2026-12-08",
+    "week_end": "2026-12-14",
+    "start_value": null,
+    "end_value": null,
+    "return_pct": null,
+    "benchmark_return_pct": null,
+    "alpha": null,
     "winners": [
       {
-        "symbol": "V",
-        "return_since_entry_pct": 0.1204,
-        "week_return_pct": 0.0727,
-        "market_value": 22402.5
+        "symbol": "META",
+        "return_since_entry_pct": 0.1042,
+        "week_return_pct": 0.0953,
+        "market_value": 6276.75
       },
       {
-        "symbol": "WMT",
-        "return_since_entry_pct": 0.0226,
-        "week_return_pct": 0.0715,
-        "market_value": 12120.8
-      },
-      {
-        "symbol": "MA",
-        "return_since_entry_pct": 0.2136,
-        "week_return_pct": 0.0699,
-        "market_value": 4723.48
+        "symbol": "AVGO",
+        "return_since_entry_pct": -0.035,
+        "week_return_pct": 0.0195,
+        "market_value": 11738.25
       }
     ],
     "losers": [
       {
-        "symbol": "TSM",
-        "return_since_entry_pct": 0.0905,
-        "week_return_pct": -0.0063,
-        "market_value": 12656.28
+        "symbol": "AMD",
+        "return_since_entry_pct": 0.0623,
+        "week_return_pct": -0.143,
+        "market_value": 12176.73
       },
       {
-        "symbol": "META",
-        "return_since_entry_pct": 0.266,
-        "week_return_pct": -0.009,
-        "market_value": 7196.4
+        "symbol": "GLW",
+        "return_since_entry_pct": 0.0764,
+        "week_return_pct": -0.1484,
+        "market_value": 12328.99
       },
       {
-        "symbol": "JNJ",
-        "return_since_entry_pct": 0.0884,
-        "week_return_pct": -0.0125,
-        "market_value": 141587.25
+        "symbol": "NVDA",
+        "return_since_entry_pct": -0.0623,
+        "week_return_pct": -0.153,
+        "market_value": 11816.67
       }
     ],
     "positions": [
       {
-        "symbol": "V",
-        "return_since_entry_pct": 0.1204,
-        "week_return_pct": 0.0727,
-        "market_value": 22402.5
+        "symbol": "META",
+        "return_since_entry_pct": 0.1042,
+        "week_return_pct": 0.0953,
+        "market_value": 6276.75
       },
       {
-        "symbol": "WMT",
-        "return_since_entry_pct": 0.0226,
-        "week_return_pct": 0.0715,
-        "market_value": 12120.8
+        "symbol": "AVGO",
+        "return_since_entry_pct": -0.035,
+        "week_return_pct": 0.0195,
+        "market_value": 11738.25
+      },
+      {
+        "symbol": "V",
+        "return_since_entry_pct": 0.2497,
+        "week_return_pct": -0.0022,
+        "market_value": 24986.4
       },
       {
         "symbol": "MA",
-        "return_since_entry_pct": 0.2136,
-        "week_return_pct": 0.0699,
-        "market_value": 4723.48
-      },
-      {
-        "symbol": "AMZN",
-        "return_since_entry_pct": 0.0896,
-        "week_return_pct": 0.0533,
-        "market_value": 139419.36
-      },
-      {
-        "symbol": "MSFT",
-        "return_since_entry_pct": 0.298,
-        "week_return_pct": 0.0432,
-        "market_value": 73398.44
+        "return_since_entry_pct": 0.3699,
+        "week_return_pct": -0.0082,
+        "market_value": 5331.68
       },
       {
         "symbol": "PG",
-        "return_since_entry_pct": 0.0294,
-        "week_return_pct": 0.041,
-        "market_value": 12255.19
+        "return_since_entry_pct": 0.0966,
+        "week_return_pct": -0.0119,
+        "market_value": 46784.11
       },
       {
-        "symbol": "XOM",
-        "return_since_entry_pct": -0.0003,
-        "week_return_pct": 0.038,
-        "market_value": 11817.4
-      },
-      {
-        "symbol": "ORCL",
-        "return_since_entry_pct": 0.0297,
-        "week_return_pct": 0.0337,
-        "market_value": 13357.4
-      },
-      {
-        "symbol": "UNH",
-        "return_since_entry_pct": 0.0383,
-        "week_return_pct": 0.0333,
-        "market_value": 14527.59
-      },
-      {
-        "symbol": "GOOGL",
-        "return_since_entry_pct": 0.0004,
-        "week_return_pct": 0.022,
-        "market_value": 54224.17
-      },
-      {
-        "symbol": "GLW",
-        "return_since_entry_pct": 0.0916,
-        "week_return_pct": 0.019,
-        "market_value": 13004.44
-      },
-      {
-        "symbol": "JPM",
-        "return_since_entry_pct": 0.062,
-        "week_return_pct": 0.0116,
-        "market_value": 3329.2
-      },
-      {
-        "symbol": "AAPL",
-        "return_since_entry_pct": 0.1262,
-        "week_return_pct": 0.0109,
-        "market_value": 201491.62
-      },
-      {
-        "symbol": "NVDA",
-        "return_since_entry_pct": 0.129,
-        "week_return_pct": 0.0039,
-        "market_value": 34427.25
-      },
-      {
-        "symbol": "AMD",
-        "return_since_entry_pct": -0.0173,
-        "week_return_pct": -0.006,
-        "market_value": 12735.87
-      },
-      {
-        "symbol": "TSM",
-        "return_since_entry_pct": 0.0905,
-        "week_return_pct": -0.0063,
-        "market_value": 12656.28
-      },
-      {
-        "symbol": "META",
-        "return_since_entry_pct": 0.266,
-        "week_return_pct": -0.009,
-        "market_value": 7196.4
+        "symbol": "WMT",
+        "return_since_entry_pct": 0.0818,
+        "week_return_pct": -0.0129,
+        "market_value": 29598.66
       },
       {
         "symbol": "JNJ",
-        "return_since_entry_pct": 0.0884,
-        "week_return_pct": -0.0125,
-        "market_value": 141587.25
+        "return_since_entry_pct": 0.1176,
+        "week_return_pct": -0.0223,
+        "market_value": 145388.25
+      },
+      {
+        "symbol": "AAPL",
+        "return_since_entry_pct": 0.1583,
+        "week_return_pct": -0.0236,
+        "market_value": 189943.03
+      },
+      {
+        "symbol": "AMZN",
+        "return_since_entry_pct": 0.0539,
+        "week_return_pct": -0.0247,
+        "market_value": 109452.45
+      },
+      {
+        "symbol": "HD",
+        "return_since_entry_pct": 0.126,
+        "week_return_pct": -0.0249,
+        "market_value": 13605.33
+      },
+      {
+        "symbol": "UNH",
+        "return_since_entry_pct": 0.0397,
+        "week_return_pct": -0.0526,
+        "market_value": 11691.84
+      },
+      {
+        "symbol": "JPM",
+        "return_since_entry_pct": 0.0161,
+        "week_return_pct": -0.0561,
+        "market_value": 3185.3
+      },
+      {
+        "symbol": "MSFT",
+        "return_since_entry_pct": 0.086,
+        "week_return_pct": -0.0582,
+        "market_value": 61410.25
+      },
+      {
+        "symbol": "GOOGL",
+        "return_since_entry_pct": 0.0183,
+        "week_return_pct": -0.0777,
+        "market_value": 15706.35
+      },
+      {
+        "symbol": "CAT",
+        "return_since_entry_pct": 0.0536,
+        "week_return_pct": -0.1109,
+        "market_value": 11836.5
+      },
+      {
+        "symbol": "TSM",
+        "return_since_entry_pct": 0.0115,
+        "week_return_pct": -0.1171,
+        "market_value": 12591.95
+      },
+      {
+        "symbol": "AMD",
+        "return_since_entry_pct": 0.0623,
+        "week_return_pct": -0.143,
+        "market_value": 12176.73
+      },
+      {
+        "symbol": "GLW",
+        "return_since_entry_pct": 0.0764,
+        "week_return_pct": -0.1484,
+        "market_value": 12328.99
+      },
+      {
+        "symbol": "NVDA",
+        "return_since_entry_pct": -0.0623,
+        "week_return_pct": -0.153,
+        "market_value": 11816.67
       }
     ],
     "trades": []
   },
-  "markdown": "# The portfolio advanced 0.62% for the week ended 2026-10-11, outperforming the benchmark by 0.72%.\n\n*Week of 2026-10-05 to 2026-10-11*\n\n## Performance\n\nPortfolio value rose from 1050615.72 to 1057123.89. The benchmark returned -0.10%, versus the portfolio\u2019s 0.62%.\n\n## Winners\n\n- V gained 7.27% this week; since the position was opened, it is up 12.04%.\n- WMT gained 7.15% this week; since the position was opened, it is up 2.26%.\n- MA gained 6.99% this week; since the position was opened, it is up 21.36%.\n\n## Losers\n\n- JNJ declined -1.25% this week; since the position was opened, it is up 8.84%.\n- META declined -0.90% this week; since the position was opened, it is up 26.60%.\n- TSM declined -0.63% this week; since the position was opened, it is up 9.05%.\n\n## Portfolio Changes\n\nNo trades were made during the week.\n\n## Outlook\n\nThis was a constructive week, with broad gains across several holdings outweighing modest declines in JNJ, META, and TSM. We remain focused on disciplined position monitoring and relative performance versus the benchmark.\n",
+  "markdown": "# A difficult week for the portfolio, with broad declines outweighing gains in META and AVGO.\n\n*Week of 2026-12-08 to 2026-12-14*\n\n## Performance\n\nWeekly portfolio, benchmark, and alpha figures were not provided. The portfolio held 19 positions during the week.\n\n## Winners\n\n- META rose 9.53% this week; its return since the position was opened is 10.42%.\n- AVGO gained 1.95% this week; its return since the position was opened is -3.50%.\n\n## Losers\n\n- NVDA declined 15.30% this week; its return since the position was opened is -6.23%.\n- GLW declined 14.84% this week; its return since the position was opened is 7.64%.\n- AMD declined 14.30% this week; its return since the position was opened is 6.23%.\n\n## Portfolio Changes\n\nNo trades were made during the week.\n\n## Outlook\n\nThe portfolio remains invested across its existing holdings. We will continue to monitor the pronounced weekly weakness in several positions while maintaining discipline around the current portfolio.\n",
   "grounding": {
     "status": "ok",
     "grounded": true,
