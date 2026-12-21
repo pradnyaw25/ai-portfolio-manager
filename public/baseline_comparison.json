@@ -1,38 +1,38 @@
 {
   "start_date": "2026-06-11",
-  "end_date": "2026-12-18",
+  "end_date": "2026-12-21",
   "start_capital": 1000000.0,
   "variants": [
     {
       "name": "Glasshouse Fund",
       "start_value": 1000000.0,
-      "end_value": 1020898.65,
-      "return_pct": 0.020899,
-      "alpha_vs_spy": 0.037225,
+      "end_value": 1025982.54,
+      "return_pct": 0.025983,
+      "alpha_vs_spy": 0.035511,
       "detail": "the live AI fund"
     },
     {
       "name": "Buy & hold SPY",
       "start_value": 1000000.0,
-      "end_value": 983673.58,
-      "return_pct": -0.016326,
+      "end_value": 990471.12,
+      "return_pct": -0.009529,
       "alpha_vs_spy": 0.0,
       "detail": "100% SPY at inception"
     },
     {
       "name": "Buy & hold QQQ",
       "start_value": 1000000.0,
-      "end_value": 939431.34,
-      "return_pct": -0.060569,
-      "alpha_vs_spy": -0.044242,
+      "end_value": 944214.35,
+      "return_pct": -0.055786,
+      "alpha_vs_spy": -0.046257,
       "detail": "100% QQQ at inception"
     },
     {
       "name": "Random from watchlist",
       "start_value": 1000000.0,
-      "end_value": 838559.8,
-      "return_pct": -0.16144,
-      "alpha_vs_spy": -0.145114,
+      "end_value": 849791.57,
+      "return_pct": -0.150208,
+      "alpha_vs_spy": -0.14068,
       "detail": "mean of 500 random 5-name equal-weight portfolios"
     }
   ]
