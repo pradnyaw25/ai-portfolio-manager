@@ -187,15 +187,18 @@ def test_publish_receipts_tweet_computes_record_and_publishes(monkeypatch):
     assert run_status["receipts_publish"]["text"] == published["text"]
 
 
-def test_publish_spotlight_tweet_excludes_forward_symbol_and_publishes(monkeypatch):
+def test_publish_spotlight_tweet_features_a_scored_call_not_the_forward_name(monkeypatch):
     import src.main as main
     from src.social.twitter import TweetPublishResult
+    from tests.test_track_record import CRWV_MISS, SNDK_HIT, _band
 
-    decisions = {"market_calls": [
-        {"symbol": "AAPL", "direction": "OUTPERFORM", "confidence": 0.8, "thesis": "momentum"},
-        {"symbol": "MU", "direction": "OUTPERFORM", "confidence": 0.7, "thesis": "memory cycle"},
-    ]}
-    # No recent posts → nothing on cooldown.
+    today = __import__("datetime").date.today().isoformat()
+    # Two calls resolved today; the forward tweet already led with SNDK.
+    history = _band(0.72, correct=20, total=32) + [
+        {**SNDK_HIT, "result": {**SNDK_HIT["result"], "scored_date": today}},
+        {**CRWV_MISS, "result": {**CRWV_MISS["result"], "scored_date": today}},
+    ]
+    monkeypatch.setattr("src.social.track_record.load_predictions", lambda: history)
     monkeypatch.setattr("src.social.cooldown.load_recent_posts", lambda *a, **k: [])
     published = {}
 
@@ -207,16 +210,45 @@ def test_publish_spotlight_tweet_excludes_forward_symbol_and_publishes(monkeypat
     monkeypatch.setattr(main, "publish_tweet_service", fake_publish)
 
     run_status = {}
-    # The forward tweet already led with AAPL, so the spotlight must pick MU.
-    result = main.publish_spotlight_tweet(decisions, {}, "Bought AAPL today.", "run_1", run_status)
+    result = main.publish_spotlight_tweet(
+        {"market_calls": []}, None, "Boldest call today: SNDK lags the S&P.", "run_1", run_status
+    )
 
     assert result.status == "dry_run"
-    assert "$MU" in published["text"] and "AAPL" not in published["text"]
+    assert published["text"].startswith("Scored: 30d ago the fund said $CRWV would lag the S&P 500 (78% confidence).")
+    assert "SNDK" not in published["text"]
+    assert "(our 70%+ calls have hit 62% so far, 21/34)" in published["text"]
     assert run_status["spotlight_publish"]["text"] == published["text"]
 
 
-def test_publish_spotlight_tweet_noops_without_calls():
+def test_publish_spotlight_tweet_falls_back_to_a_position_when_nothing_resolved(monkeypatch):
     import src.main as main
+    from src.models.portfolio import Position
+    from src.social.twitter import TweetPublishResult
+    from tests.test_track_record import CRWV_MISS
+
+    # Resolved long ago, so it is outside the spotlight's scored window on any date.
+    stale = {**CRWV_MISS, "result": {**CRWV_MISS["result"], "scored_date": "2025-01-06"}}
+    monkeypatch.setattr("src.social.track_record.load_predictions", lambda: [stale])
+    monkeypatch.setattr("src.social.cooldown.load_recent_posts", lambda *a, **k: [])
+    monkeypatch.setattr(
+        main, "publish_tweet_service",
+        lambda text, run_id=None: TweetPublishResult(status="dry_run", posted=False, dry_run=True,
+                                                     text=text, run_id=run_id),
+    )
+
+    class Snapshot:
+        positions = [Position("JNJ", 543, 239.57778686186228, 254.52000427246094)]
+
     run_status = {}
-    assert main.publish_spotlight_tweet({"market_calls": []}, {}, "", "run_1", run_status) is None
-    assert "spotlight_publish" not in run_status
+    result = main.publish_spotlight_tweet({"market_calls": []}, Snapshot(), "", "run_1", run_status)
+
+    assert result.text.startswith("Position check: $JNJ is +6.2% since the fund entered")
+
+
+def test_publish_spotlight_tweet_noops_with_nothing_to_feature(monkeypatch):
+    import src.main as main
+
+    monkeypatch.setattr("src.social.track_record.load_predictions", lambda: [])
+    monkeypatch.setattr("src.social.cooldown.load_recent_posts", lambda *a, **k: [])
+    assert main.publish_spotlight_tweet({}, None, "", "run_1", {}) is None

@@ -62,10 +62,11 @@ RUN_SCHEDULER_DELAY_MIN = int(_delay) if _delay.lstrip("-").isdigit() else None
 # daily tweet picks which name to lead with, so the feed doesn't repeat the same call
 # day after day (variety engine — roadmap W02).
 TWEET_SYMBOL_COOLDOWN_DAYS = int(os.getenv("TWEET_SYMBOL_COOLDOWN_DAYS", "3"))
-# The afternoon run posts a second "call spotlight" tweet on a high-conviction
-# directional call. A call must clear this confidence to be worth spotlighting;
-# below it, the run posts no spotlight rather than hype a weak view.
-SPOTLIGHT_MIN_CONFIDENCE = float(os.getenv("SPOTLIGHT_MIN_CONFIDENCE", "0.60"))
+# The afternoon run posts a second "spotlight" tweet featuring a call that *resolved*
+# within this many days — what the fund said vs what happened (the scorer lands
+# resolutions in batches when runs are missed, so "today only" would often find
+# nothing). Older than this, it falls back to a position's P&L-since-entry note.
+SPOTLIGHT_SCORED_WINDOW_DAYS = int(os.getenv("SPOTLIGHT_SCORED_WINDOW_DAYS", "7"))
 X_API_KEY = os.getenv("X_API_KEY", "")
 X_API_SECRET = os.getenv("X_API_SECRET", "")
 X_ACCESS_TOKEN = os.getenv("X_ACCESS_TOKEN", "")

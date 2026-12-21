@@ -687,7 +687,9 @@ def publish_spotlight_tweet_node(state: DailyGraphState) -> DailyGraphState:
         return {"run": run}
 
     # The spotlight is the afternoon run's second tweet — the mirror of receipts on the
-    # morning run — so the day's extra posts are spread out rather than clustered.
+    # morning run — so the day's extra posts are spread out rather than clustered. It
+    # features a *scored* call (or a position's P&L), never a second forward call, so
+    # the two afternoon tweets are never the same shape (src/agents/spotlight_tweet.py).
     if _is_morning_run(run.started_at, config.RUN_SLOT):
         run.diagnostics["spotlight"] = "skipped (morning run — spotlight posts on the afternoon run)"
         run.run_status["diagnostics"] = dict(run.diagnostics)
@@ -696,7 +698,7 @@ def publish_spotlight_tweet_node(state: DailyGraphState) -> DailyGraphState:
     try:
         run.spotlight_publish_result = steps.publish_spotlight_tweet(
             run.decisions,
-            run.research,
+            run.snapshot or _snapshot_if_available(run),
             run.tweet,
             run.run_id,
             run.run_status,

@@ -158,7 +158,7 @@ def test_publish_spotlight_node_publishes_on_the_afternoon_run(monkeypatch):
     monkeypatch.setattr(
         daily_graph.steps,
         "publish_spotlight_tweet",
-        lambda decisions, research, forward, run_id, run_status: calls.append(run_id),
+        lambda decisions, snapshot, forward, run_id, run_status: calls.append(run_id),
     )
     run = PortfolioRunState(run_id="run_pm", started_at="2026-07-22T18:50:00Z")
     run.decisions = {"market_calls": [{"symbol": "MU", "confidence": 0.7}]}

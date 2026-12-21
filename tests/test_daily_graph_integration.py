@@ -91,6 +91,11 @@ def _drive_graph(monkeypatch, raising: dict | None = None):
         "save_portfolio_and_performance": "save_portfolio",
         "generate_report_and_tweet": "generate_outputs",
     }
+    # The two extra tweets are side effects too. They used to no-op on this harness's
+    # empty decision (no market_calls, nothing scored); the spotlight now reads the real
+    # prediction store, so left unstubbed it would try to publish for real.
+    for fn_name in ("publish_receipts_tweet", "publish_spotlight_tweet"):
+        monkeypatch.setattr(daily_graph.steps, fn_name, lambda *args, **kwargs: None)
     for fn_name, ret in patches.items():
         label = labels.get(fn_name, fn_name)
         if raising and fn_name in raising:

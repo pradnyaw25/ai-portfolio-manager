@@ -12,6 +12,7 @@ scorer, so there is nothing for a model to get wrong (and nothing to ground-chec
 import re
 
 from src.scoring.calibration import was_correct
+from src.social.track_record import record_line as _record_line
 
 PREDICTIONS_URL = "glasshousefund.com/predictions.html"
 
@@ -50,15 +51,6 @@ def _horizon_phrase(prediction: dict) -> str:
 
 def _outcome_mark(prediction: dict) -> str:
     return "✓" if was_correct(prediction) else "✗"
-
-
-def _record_line(record: dict) -> str:
-    total = record.get("total") or 0
-    correct = record.get("correct") or 0
-    if not total:
-        return ""
-    pct = round(correct / total * 100)
-    return f"Track record: {correct}/{total} calls right ({pct}%)."
 
 
 def _one_line(prediction: dict) -> str:
