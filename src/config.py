@@ -4,9 +4,15 @@ from pathlib import Path
 import yaml
 from dotenv import load_dotenv
 
-load_dotenv()
-
 PROJECT_ROOT = Path(__file__).parent.parent
+
+# Load only this checkout's own .env. A bare load_dotenv() searches *upward* from this
+# file, so a git worktree under .claude/worktrees/<name>/ with no .env of its own
+# inherited the main checkout's — POST_TWEET=true and the live X keys included — and a
+# pytest run there made a real request to the X API (docs/incidents.md, 2026-12-21).
+# Variables already set in the shell still win: load_dotenv never overrides them.
+load_dotenv(PROJECT_ROOT / ".env")
+
 DATA_DIR = PROJECT_ROOT / "data"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
