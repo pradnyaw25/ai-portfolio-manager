@@ -15,6 +15,41 @@ Entry template:
 
 ---
 
+## 2026-12-21 · pytest in a worktree made a live request to the X API
+
+- **Symptom.** A Claude Code session working in a git worktree
+  (`.claude/worktrees/<name>/`) ran the unit suite while building the tweet rework
+  (#136). The graph integration test reached the receipts and spotlight publishers
+  unstubbed, and the run made a real `POST https://api.twitter.com/2/tweets`. X
+  answered 403, so nothing was posted; the session noticed only because the response
+  surfaced in the test output.
+- **Root cause.** `src/config.py` called a bare `load_dotenv()`, which searches
+  *upward* from the file for a `.env`. The worktree has none of its own, so the
+  search climbed four directories and loaded the main checkout's — `POST_TWEET=true`
+  and the live X keys included. Same mechanism as the 2026-07-06 entry (dotenv
+  re-supplying a flag the caller believed absent), reached by a new path: a sibling
+  checkout instead of an unset shell variable. Worse, in the main checkout itself
+  every local `pytest` had been running with `POST_TWEET=True` and real credentials
+  in config; only the tests' own per-call stubs stood between the suite and the API.
+- **Fix.** `load_dotenv(PROJECT_ROOT / ".env")` — the checkout's own file or nothing.
+  `tests/conftest.py` pins `POST_TWEET=false` and blanks the X credentials before
+  `src.config` is imported, and wraps `requests.Session.request` to refuse any X
+  host, so an unstubbed publisher fails the test instead of posting.
+  `tests/test_env_isolation.py` rebuilds the worktree layout in a subprocess and
+  asserts the parent's `.env` does not reach the child.
+- **Detection gap.** Nothing distinguished "this process has credentials because it
+  should" from "because dotenv found some". The suite is built to pass on a bare
+  checkout (CI has no `.env`), so CI never saw the condition; only local runs did,
+  and there the stubs happened to hold until #136 added a publisher path they did
+  not cover.
+- **Article angle.** *Configuration discovery is a trust boundary.* "Search upward
+  for config" assumes the only thing above you is your own project; a worktree, a
+  monorepo or a vendored checkout breaks that. Pin the path. And a test harness
+  should make the dangerous side effect *impossible* (a transport that refuses),
+  not merely *unlikely* (a stub in each test that remembers to add one).
+
+---
+
 ## 2026-11-16 → 2026-12-04 · Every tweet failed for thirteen runs and nothing paged
 
 - **Symptom.** From the 2026-11-16 afternoon run to the 2026-12-04 run, every post to X

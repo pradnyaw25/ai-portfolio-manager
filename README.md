@@ -356,8 +356,12 @@ schema with the offline eval harness (`evals/grounding.py`).
 ### Daily X posts
 
 The fund posts to X from the daily run (`POST_TWEET=true`; unset, every publish is a
-dry run that is logged to `data/social_posts.jsonl` but never sent). Three kinds of
-post, each a different shape so no two tweets in a day say the same thing twice:
+dry run that is logged to `data/social_posts.jsonl` but never sent). `.env` is read
+from the checkout's own root only, never from a directory above it, so a git worktree
+without one has no keys and posting off; and `tests/conftest.py` pins `POST_TWEET=false`
+and refuses any request to an X host, so `pytest` cannot post from any checkout.
+Three kinds of post, each a different shape so no two tweets in a day say the same
+thing twice:
 
 - **The daily tweet** (both runs) — written by the tweet-writer agent
   (`src/agents/tweet_generator.py`, `prompts/tweet_writer.txt`). It leads with the

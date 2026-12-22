@@ -38,6 +38,12 @@ The system uses LLM agents to analyze markets, make trade decisions, and manage 
 
 - Use the `.venv` virtual environment: `.venv/bin/python`
 - Config is in `src/config.py`, all values overridable via `.env`
+- `.env` is loaded only from the checkout's own root (`load_dotenv(PROJECT_ROOT / ".env")`).
+  A worktree under `.claude/worktrees/` has no `.env`, so a run there has no keys and
+  `POST_TWEET` off — by design (a bare `load_dotenv()` once walked up to the main checkout's
+  file and `pytest` hit the X API, 2026-12-21). Don't restore the bare call and don't copy
+  `.env` into a worktree to make something pass. `tests/conftest.py` also pins
+  `POST_TWEET=false` and refuses requests to X hosts for the whole suite
 - `data/` and `reports/` ARE committed, not gitignored — the daily run does
   `git add -f public data reports`, so the published site and the data behind it move together.
   14 files under `data/` and 35 under `reports/` are tracked. Don't "fix" this by ignoring them.
