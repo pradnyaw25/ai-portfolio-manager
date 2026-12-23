@@ -6,9 +6,9 @@
     {
       "name": "Glasshouse Fund",
       "start_value": 1000000.0,
-      "end_value": 1029318.71,
-      "return_pct": 0.029319,
-      "alpha_vs_spy": 0.038915,
+      "end_value": 1029556.39,
+      "return_pct": 0.029556,
+      "alpha_vs_spy": 0.039153,
       "detail": "the live AI fund"
     },
     {
