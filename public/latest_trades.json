@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "run_id": "run_20261224T175046Z_e04c072f",
+    "date": "2026-12-24",
+    "symbol": "MA",
+    "action": "SELL",
+    "shares": 8,
+    "price": 683.4550170898438,
+    "total": 5467.64013671875,
+    "reasoning": "take-profit: MA up 40% from cost basis"
+  }
+]
