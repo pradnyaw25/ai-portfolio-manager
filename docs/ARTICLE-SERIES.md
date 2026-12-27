@@ -41,17 +41,17 @@ months.
 
 ---
 
-## 1. "I scored 857 LLM stock predictions. Every story I told along the way died."
+## 1. "I scored 959 LLM stock predictions. Every story I told along the way died."
 
-**Publish first. This is the launch.** *(Retitled again 2026-12-04 at N=857. The August
+**Publish first. This is the launch.** *(Retitled again 2026-12-04 at N=857; every number re-pulled 2026-12-27 at N=959. The August
 draft was "The confidence was a lie" at N=177; the October draft was "I upgraded the model
 and the calibration got worse" at N=483. Both findings died with more data, and the piece
 is now about that: terra's 60–70% bucket went from 39.8% on 103 calls through 09-21 to
-62.0% on the next 150 with no model, prompt or code change; on 613 calls its Brier is
-0.2535 against mini's 0.2550. The surviving claim is that neither model beat the
-constant call over any window longer than a month and every bucket is overconfident.
-Staged as `docs/articles/01-i-scored-857-llm-stock-predictions.md`, rendered to
-`/articles/i-scored-857-llm-stock-predictions.html`; posting copy in
+60.5% on the next 195 with no model, prompt or code change; on 715 calls its Brier is
+0.2536 against mini's 0.2550. The surviving claim is that over the whole record the
+model tied the constant call to within a tenth of a point and every bucket is overconfident.
+Staged as `docs/articles/01-i-scored-959-llm-stock-predictions.md`, rendered to
+`/articles/i-scored-959-llm-stock-predictions.html`; posting copy in
 `docs/articles/01-launch-notes.md`. The October notes below are kept as history.)*
 
 - **Hook.** Every LLM app ships confidence scores. Almost nobody scores them. I made one

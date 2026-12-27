@@ -326,8 +326,8 @@ All four shipped 2026-07-09 (PRs #69, #70, #71). Kept as a record.
   as "an AI portfolio manager": it's a crowded, low-credibility genre whose implicit claim ("I beat
   the market") nobody believes. Lead instead with *"I made an LLM make N stock predictions and then
   actually scored them"* — the Brier score and confidence-calibration curve are the artifact. The
-  README already leads with calibration; piece 1 is written at N=857
-  (`docs/articles/01-i-scored-857-llm-stock-predictions.md`, published at `/articles/` by
+  README already leads with calibration; piece 1 is written at N=959 (refreshed 2026-12-27)
+  (`docs/articles/01-i-scored-959-llm-stock-predictions.md`, published at `/articles/` by
   `src/reporting/article_pages.py` every cycle) and what remains is posting it (HN / X copy in
   `docs/articles/01-launch-notes.md`). Note the thesis moved twice with N — re-pull the tables on
   the day. Secondary hook: the read-only MCP server ("point Claude at a real fund's decision history
