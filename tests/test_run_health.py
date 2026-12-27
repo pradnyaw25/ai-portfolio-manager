@@ -178,6 +178,57 @@ def test_two_runs_in_the_same_slot_do_not_cover_the_other():
     assert "afternoon slot never ran" in message
 
 
+def test_an_explicit_slot_field_outranks_the_start_hour():
+    """November 2026: the scheduler landed every morning run after the 17Z cutoff, so
+    the hour heuristic called them afternoon runs and paged HALF A DAY on days both
+    crons had run. Rows now say which slot they served; that wins."""
+    runs = [
+        _run("2026-11-20T18:35:00Z", run_id="r_am") | {"slot": "morning"},
+        _run("2026-11-20T20:10:00Z", run_id="r_pm") | {"slot": "afternoon"},
+    ]
+
+    healthy, message = check(runs, _date("2026-11-20"))
+
+    assert healthy is True, message
+
+
+def test_a_manual_run_is_neither_slot():
+    """A workflow_dispatch at 19:00Z used to be counted as the afternoon run by its
+    start hour. It says "manual" now and covers no slot - the fund still owes both."""
+    runs = [
+        _run("2026-11-20T14:41:00Z", run_id="r_am") | {"slot": "morning"},
+        _run("2026-11-20T19:00:00Z", run_id="r_manual") | {"slot": "manual"},
+    ]
+
+    healthy, message = check(runs, _date("2026-11-20"))
+
+    assert healthy is False
+    assert "afternoon slot never ran" in message
+    assert "slot_claims" in message  # where to look if the row never landed
+
+
+def test_rows_without_a_slot_field_still_use_the_start_hour():
+    """Pre-field rows, which have no slot."""
+    runs = [_run("2026-09-15T14:41:00Z", run_id="r_am"), _run("2026-09-15T17:51:00Z")]
+    runs[0]["slot"] = None
+
+    healthy, _ = check(runs, _date("2026-09-15"))
+
+    assert healthy is True
+
+
+def test_two_explicit_morning_rows_are_still_half_a_day():
+    runs = [
+        _run("2026-11-20T14:41:00Z", run_id="r1") | {"slot": "morning"},
+        _run("2026-11-20T19:00:00Z", run_id="r2") | {"slot": "morning"},
+    ]
+
+    healthy, message = check(runs, _date("2026-11-20"))
+
+    assert healthy is False
+    assert "afternoon slot never ran" in message
+
+
 def test_a_failed_latest_run_outranks_a_missing_slot():
     """The louder failure wins the message: a failed day is worse than a half day."""
     runs = [_run("2026-09-15T18:51:00Z", status="failed", errors=["boom"])]
@@ -228,3 +279,101 @@ def test_an_unknown_status_is_treated_as_a_failure():
 
     assert healthy is False
     assert "RUN FAILED" in message
+
+
+# --- the November 2026 silence: every tweet failed, every job was green --------
+
+
+def _publish(status="posted", http_status=None, error=None):
+    return {
+        "status": status,
+        "posted": status == "posted",
+        "dry_run": status == "dry_run",
+        "tweet_id": "1" if status == "posted" else None,
+        "error": error,
+        "http_status": http_status,
+    }
+
+
+def _both_slots(**fields):
+    am = _run("2026-11-17T14:41:00Z", run_id="r_am")
+    pm = _run("2026-11-17T17:51:00Z", run_id="r_pm")
+    am.update(fields)
+    pm.update(fields)
+    return [am, pm]
+
+
+def test_a_day_whose_tweets_all_errored_pages():
+    """2026-11-16 → 12-04: 13 runs, every tweet 402 Payment Required, every check OK.
+
+    The fund traded, so the run was a success by the old definition — but the tweets
+    are its only outbound channel, and nobody noticed for three weeks.
+    """
+    runs = _both_slots(
+        tweet_publish=_publish(
+            "error", 402, "402 Client Error: Payment Required for url: https://api.twitter.com/2/tweets"
+        ),
+        spotlight_publish=_publish(
+            "error", 402, "402 Client Error: Payment Required for url: https://api.twitter.com/2/tweets"
+        ),
+    )
+
+    healthy, message = check(runs, _date("2026-11-17"))
+
+    assert healthy is False
+    assert message.startswith("TWEETS FAILED on 2026-11-17: 4 tweet(s)")
+    assert "402 is billing" in message
+    assert "daily tweet (r_am, HTTP 402)" in message
+    assert "spotlight tweet (r_pm, HTTP 402)" in message
+
+
+def test_one_errored_tweet_is_enough_to_page():
+    runs = _both_slots(tweet_publish=_publish("posted"))
+    runs[1]["receipts_publish"] = _publish("error", 403, "403 Client Error: Forbidden")
+
+    healthy, message = check(runs, _date("2026-11-17"))
+
+    assert healthy is False
+    assert "1 tweet(s) errored" in message
+    assert "receipts tweet (r_pm, HTTP 403)" in message
+    assert "401/403 is auth" in message
+
+
+@pytest.mark.parametrize("status", ["posted", "dry_run", "skipped", "blocked_grounding", "missing_credentials"])
+def test_a_tweet_that_was_not_attempted_or_was_withheld_does_not_page(status):
+    """Skipped, dry-run and grounding-blocked tweets are decisions, not failures."""
+    runs = _both_slots(tweet_publish=_publish(status), spotlight_publish=_publish(status))
+
+    healthy, message = check(runs, _date("2026-11-17"))
+
+    assert healthy is True, message
+
+
+def test_rows_without_tweet_fields_are_fine():
+    """Old rows (and failure rows) carry no publish dicts, or None."""
+    runs = _both_slots(tweet_publish=None)
+
+    healthy, _ = check(runs, _date("2026-11-17"))
+
+    assert healthy is True
+
+
+def test_a_missing_slot_outranks_a_tweet_failure():
+    """Order matters: a half day is the bigger problem and names the smaller one's cause."""
+    runs = [_run("2026-11-17T17:51:00Z", run_id="r_pm")]
+    runs[0]["tweet_publish"] = _publish("error", 402, "402 Client Error: Payment Required")
+
+    healthy, message = check(runs, _date("2026-11-17"))
+
+    assert healthy is False
+    assert message.startswith("HALF A DAY")
+
+
+def test_a_tweet_error_without_http_status_still_pages_with_a_generic_hint():
+    runs = _both_slots(tweet_publish=_publish("error", None, "connection reset"))
+
+    healthy, message = check(runs, _date("2026-11-17"))
+
+    assert healthy is False
+    assert "no status" in message
+    assert "Check the run's log" in message

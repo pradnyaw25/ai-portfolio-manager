@@ -1,7 +1,150 @@
 {
-  "updated_at": "2026-12-04T19:03:17.946940Z",
-  "count": 156,
+  "updated_at": "2026-12-24T17:52:46.344137Z",
+  "count": 169,
   "runs": [
+    {
+      "run_id": "run_20261224T175046Z_e04c072f",
+      "status": "success",
+      "completed_at": "2026-12-24T17:52:41.068571Z",
+      "trades_executed": 1,
+      "warnings": 0,
+      "portfolio_value": 1036878.1369094849,
+      "llm_cost_usd": 0.082103,
+      "llm_calls": 9,
+      "llm_latency_ms": 84462.3
+    },
+    {
+      "run_id": "run_20261224T144031Z_f97eac36",
+      "status": "success",
+      "completed_at": "2026-12-24T14:42:23.463805Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1035729.4052505493,
+      "llm_cost_usd": 0.089108,
+      "llm_calls": 9,
+      "llm_latency_ms": 86928.4
+    },
+    {
+      "run_id": "run_20261223T175033Z_d4da8b65",
+      "status": "success",
+      "completed_at": "2026-12-23T17:53:43.967903Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1029556.3855514526,
+      "llm_cost_usd": 0.079613,
+      "llm_calls": 9,
+      "llm_latency_ms": 160400.0
+    },
+    {
+      "run_id": "run_20261223T144048Z_5d998705",
+      "status": "success",
+      "completed_at": "2026-12-23T14:43:01.106155Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1029318.708190918,
+      "llm_cost_usd": 0.084217,
+      "llm_calls": 9,
+      "llm_latency_ms": 90130.6
+    },
+    {
+      "run_id": "run_20261222T175036Z_3119ea6b",
+      "status": "success",
+      "completed_at": "2026-12-22T17:52:58.171678Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1026498.226234436,
+      "llm_cost_usd": 0.088051,
+      "llm_calls": 9,
+      "llm_latency_ms": 108744.9
+    },
+    {
+      "run_id": "run_20261222T144038Z_c02b064b",
+      "status": "success",
+      "completed_at": "2026-12-22T14:42:57.902754Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1028062.8204498291,
+      "llm_cost_usd": 0.086203,
+      "llm_calls": 9,
+      "llm_latency_ms": 100765.3
+    },
+    {
+      "run_id": "run_20261221T175041Z_ac405128",
+      "status": "success",
+      "completed_at": "2026-12-21T17:52:54.240815Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1026518.5490951538,
+      "llm_cost_usd": 0.091635,
+      "llm_calls": 9,
+      "llm_latency_ms": 103439.4
+    },
+    {
+      "run_id": "run_20261221T144051Z_c8f1f2b0",
+      "status": "success",
+      "completed_at": "2026-12-21T14:43:07.100554Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1025982.5436553955,
+      "llm_cost_usd": 0.094359,
+      "llm_calls": 9,
+      "llm_latency_ms": 97752.9
+    },
+    {
+      "run_id": "run_20261218T180911Z_13051852",
+      "status": "success",
+      "completed_at": "2026-12-18T18:11:32.165353Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1020898.6485977173,
+      "llm_cost_usd": 0.085214,
+      "llm_calls": 9,
+      "llm_latency_ms": 102420.6
+    },
+    {
+      "run_id": "run_20261218T161252Z_6ac33af1",
+      "status": "success",
+      "completed_at": "2026-12-18T16:15:18.258406Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1020627.4581375122,
+      "llm_cost_usd": 0.090194,
+      "llm_calls": 9,
+      "llm_latency_ms": 101625.8
+    },
+    {
+      "run_id": "run_20261217T182841Z_3bf77a3b",
+      "status": "success",
+      "completed_at": "2026-12-17T18:30:41.924065Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1007878.6459274292,
+      "llm_cost_usd": 0.089475,
+      "llm_calls": 9,
+      "llm_latency_ms": 93809.2
+    },
+    {
+      "run_id": "run_20261217T163026Z_b8b08d7b",
+      "status": "success",
+      "completed_at": "2026-12-17T16:33:46.734425Z",
+      "trades_executed": 0,
+      "warnings": 0,
+      "portfolio_value": 1004781.0721130371,
+      "llm_cost_usd": 0.087787,
+      "llm_calls": 9,
+      "llm_latency_ms": 165118.3
+    },
+    {
+      "run_id": "run_20261216T195454Z_52a254ea",
+      "status": "success",
+      "completed_at": "2026-12-16T19:57:17.664201Z",
+      "trades_executed": 7,
+      "warnings": 0,
+      "portfolio_value": 994291.2288589478,
+      "llm_cost_usd": 0.11049,
+      "llm_calls": 10,
+      "llm_latency_ms": 110621.8
+    },
     {
       "run_id": "run_20261204T190043Z_d7f6e545",
       "status": "success",

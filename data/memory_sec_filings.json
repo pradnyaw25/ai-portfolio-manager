@@ -1,12 +1,12 @@
 {
-  "ingested_at": "2026-11-28T20:59:09.599495Z",
+  "ingested_at": "2026-12-26T18:09:24.707512Z",
   "ingestion": {
     "status": "ok",
-    "created": 2830,
+    "created": 2829,
     "updated": 0,
     "skipped": 0,
     "errors": [],
-    "total_processed": 2830
+    "total_processed": 2829
   },
   "processed": [
     {
@@ -166,8 +166,8 @@
     {
       "symbol": "NVDA",
       "form": "10-Q",
-      "accession_number": "0001045810-26-000075",
-      "filing_date": "2026-08-26",
+      "accession_number": "0001045810-26-000101",
+      "filing_date": "2026-12-09",
       "sections": [
         "item_2",
         "item_3"
@@ -198,15 +198,15 @@
     {
       "symbol": "AVGO",
       "form": "10-K",
-      "accession_number": "0001730168-25-000121",
-      "filing_date": "2025-12-18",
+      "accession_number": "0001730168-26-000094",
+      "filing_date": "2026-12-16",
       "sections": [
         "item_1",
         "item_1a",
         "item_7",
         "item_7a"
       ],
-      "records": 37
+      "records": 36
     },
     {
       "symbol": "AVGO",
@@ -222,8 +222,8 @@
     {
       "symbol": "AVGO",
       "form": "8-K",
-      "accession_number": "0001730168-26-000076",
-      "filing_date": "2026-09-02",
+      "accession_number": "0001730168-26-000089",
+      "filing_date": "2026-12-09",
       "records": 30
     },
     {
@@ -242,8 +242,8 @@
     {
       "symbol": "MU",
       "form": "10-Q",
-      "accession_number": "0000723125-26-000015",
-      "filing_date": "2026-06-25",
+      "accession_number": "0000723125-26-000044",
+      "filing_date": "2026-12-18",
       "sections": [
         "item_2",
         "item_3"
@@ -253,9 +253,9 @@
     {
       "symbol": "MU",
       "form": "8-K",
-      "accession_number": "0000723125-26-000018",
-      "filing_date": "2026-09-30",
-      "records": 25
+      "accession_number": "0000723125-26-000042",
+      "filing_date": "2026-12-17",
+      "records": 22
     },
     {
       "symbol": "INTC",
@@ -327,8 +327,8 @@
     {
       "symbol": "ORCL",
       "form": "10-Q",
-      "accession_number": "0001193125-26-389274",
-      "filing_date": "2026-09-11",
+      "accession_number": "0001193125-26-497485",
+      "filing_date": "2026-12-15",
       "sections": [
         "item_2",
         "item_3"
@@ -338,8 +338,8 @@
     {
       "symbol": "ORCL",
       "form": "8-K",
-      "accession_number": "0001193125-26-387905",
-      "filing_date": "2026-09-10",
+      "accession_number": "0001193125-26-495937",
+      "filing_date": "2026-12-14",
       "records": 30
     },
     {
@@ -645,13 +645,13 @@
     {
       "symbol": "WMT",
       "form": "10-Q",
-      "accession_number": "0000104169-26-000154",
-      "filing_date": "2026-08-28",
+      "accession_number": "0000104169-26-000174",
+      "filing_date": "2026-11-30",
       "sections": [
         "item_2",
         "item_3"
       ],
-      "records": 46
+      "records": 49
     },
     {
       "symbol": "PG",

@@ -64,6 +64,64 @@ def test_build_run_status_records_memory_warning():
     assert set(status["llm"]) == {"calls", "prompt_tokens", "completion_tokens", "cost_usd", "latency_ms"}
 
 
+def test_run_status_records_the_slot_the_workflow_supplied(monkeypatch):
+    """The run-health watchdog and the already-served check read `slot` back, so it
+    must be the slot the cron fired for, never a guess from the start hour."""
+    from src import config
+
+    monkeypatch.setattr(config, "RUN_SLOT", "morning")
+    monkeypatch.setattr(config, "RUN_SLOT_TIME", "14:40")
+    monkeypatch.setattr(config, "RUN_CRON", "40 4,6,8,10,12 * * 1-5")
+    monkeypatch.setattr(config, "RUN_FIRED_AT", "2026-11-20T13:10:00Z")
+    monkeypatch.setattr(config, "RUN_SCHEDULER_DELAY_MIN", 510)
+    snapshot = PortfolioSnapshot(date=date.today(), cash=25000, positions=[])
+
+    status = build_run_status(
+        run_id="run_123",
+        started_at="2026-11-20T18:35:00Z",  # landed after the cutoff: still morning
+        memory_result=MemoryResult(status="ok"),
+        memory_context=[],
+        trades=[],
+        snapshot=snapshot,
+    )
+    failure = build_failure_run_status(
+        run_id="run_123", started_at="2026-11-20T18:35:00Z", failed_step="x", errors=["boom"]
+    )
+
+    for row in (status, failure):
+        assert row["slot"] == "morning"
+        assert row["schedule"] == {
+            "slot_time": "14:40",
+            "cron": "40 4,6,8,10,12 * * 1-5",
+            "fired_at": "2026-11-20T13:10:00Z",
+            "scheduler_delay_min": 510,
+        }
+
+
+def test_run_status_has_no_slot_outside_the_scheduler(monkeypatch):
+    from src import config
+
+    for name in ("RUN_SLOT", "RUN_SLOT_TIME", "RUN_CRON", "RUN_FIRED_AT", "RUN_SCHEDULER_DELAY_MIN"):
+        monkeypatch.setattr(config, name, None)
+    status = build_failure_run_status(run_id="r", started_at="2026-11-20T18:35:00Z", failed_step=None, errors=[])
+
+    assert status["slot"] is None
+    assert status["schedule"] is None
+
+
+def test_a_manual_dispatch_is_recorded_as_manual(monkeypatch):
+    """So the watchdog never counts it as the afternoon run by its start hour, and the
+    real afternoon fire never stands down because of it."""
+    from src import config
+
+    monkeypatch.setattr(config, "RUN_SLOT", "manual")
+    for name in ("RUN_SLOT_TIME", "RUN_CRON", "RUN_FIRED_AT", "RUN_SCHEDULER_DELAY_MIN"):
+        monkeypatch.setattr(config, name, None)
+    status = build_failure_run_status(run_id="r", started_at="2026-11-20T19:00:00Z", failed_step=None, errors=[])
+
+    assert status["slot"] == "manual"
+
+
 def test_build_failure_run_status_records_failed_step_and_errors():
     snapshot = PortfolioSnapshot(date=date.today(), cash=25000, positions=[])
     status = build_failure_run_status(
@@ -129,15 +187,18 @@ def test_publish_receipts_tweet_computes_record_and_publishes(monkeypatch):
     assert run_status["receipts_publish"]["text"] == published["text"]
 
 
-def test_publish_spotlight_tweet_excludes_forward_symbol_and_publishes(monkeypatch):
+def test_publish_spotlight_tweet_features_a_scored_call_not_the_forward_name(monkeypatch):
     import src.main as main
     from src.social.twitter import TweetPublishResult
+    from tests.test_track_record import CRWV_MISS, SNDK_HIT, _band
 
-    decisions = {"market_calls": [
-        {"symbol": "AAPL", "direction": "OUTPERFORM", "confidence": 0.8, "thesis": "momentum"},
-        {"symbol": "MU", "direction": "OUTPERFORM", "confidence": 0.7, "thesis": "memory cycle"},
-    ]}
-    # No recent posts → nothing on cooldown.
+    today = __import__("datetime").date.today().isoformat()
+    # Two calls resolved today; the forward tweet already led with SNDK.
+    history = _band(0.72, correct=20, total=32) + [
+        {**SNDK_HIT, "result": {**SNDK_HIT["result"], "scored_date": today}},
+        {**CRWV_MISS, "result": {**CRWV_MISS["result"], "scored_date": today}},
+    ]
+    monkeypatch.setattr("src.social.track_record.load_predictions", lambda: history)
     monkeypatch.setattr("src.social.cooldown.load_recent_posts", lambda *a, **k: [])
     published = {}
 
@@ -149,16 +210,45 @@ def test_publish_spotlight_tweet_excludes_forward_symbol_and_publishes(monkeypat
     monkeypatch.setattr(main, "publish_tweet_service", fake_publish)
 
     run_status = {}
-    # The forward tweet already led with AAPL, so the spotlight must pick MU.
-    result = main.publish_spotlight_tweet(decisions, {}, "Bought AAPL today.", "run_1", run_status)
+    result = main.publish_spotlight_tweet(
+        {"market_calls": []}, None, "Boldest call today: SNDK lags the S&P.", "run_1", run_status
+    )
 
     assert result.status == "dry_run"
-    assert "$MU" in published["text"] and "AAPL" not in published["text"]
+    assert published["text"].startswith("Scored: 30d ago the fund said $CRWV would lag the S&P 500 (78% confidence).")
+    assert "SNDK" not in published["text"]
+    assert "(our 70%+ calls have hit 62% so far, 21/34)" in published["text"]
     assert run_status["spotlight_publish"]["text"] == published["text"]
 
 
-def test_publish_spotlight_tweet_noops_without_calls():
+def test_publish_spotlight_tweet_falls_back_to_a_position_when_nothing_resolved(monkeypatch):
     import src.main as main
+    from src.models.portfolio import Position
+    from src.social.twitter import TweetPublishResult
+    from tests.test_track_record import CRWV_MISS
+
+    # Resolved long ago, so it is outside the spotlight's scored window on any date.
+    stale = {**CRWV_MISS, "result": {**CRWV_MISS["result"], "scored_date": "2025-01-06"}}
+    monkeypatch.setattr("src.social.track_record.load_predictions", lambda: [stale])
+    monkeypatch.setattr("src.social.cooldown.load_recent_posts", lambda *a, **k: [])
+    monkeypatch.setattr(
+        main, "publish_tweet_service",
+        lambda text, run_id=None: TweetPublishResult(status="dry_run", posted=False, dry_run=True,
+                                                     text=text, run_id=run_id),
+    )
+
+    class Snapshot:
+        positions = [Position("JNJ", 543, 239.57778686186228, 254.52000427246094)]
+
     run_status = {}
-    assert main.publish_spotlight_tweet({"market_calls": []}, {}, "", "run_1", run_status) is None
-    assert "spotlight_publish" not in run_status
+    result = main.publish_spotlight_tweet({"market_calls": []}, Snapshot(), "", "run_1", run_status)
+
+    assert result.text.startswith("Position check: $JNJ is +6.2% since the fund entered")
+
+
+def test_publish_spotlight_tweet_noops_with_nothing_to_feature(monkeypatch):
+    import src.main as main
+
+    monkeypatch.setattr("src.social.track_record.load_predictions", lambda: [])
+    monkeypatch.setattr("src.social.cooldown.load_recent_posts", lambda *a, **k: [])
+    assert main.publish_spotlight_tweet({}, None, "", "run_1", {}) is None

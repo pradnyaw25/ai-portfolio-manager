@@ -15,6 +15,68 @@ Entry template:
 
 ---
 
+## 2026-12-21 · pytest in a worktree made a live request to the X API
+
+- **Symptom.** A Claude Code session working in a git worktree
+  (`.claude/worktrees/<name>/`) ran the unit suite while building the tweet rework
+  (#136). The graph integration test reached the receipts and spotlight publishers
+  unstubbed, and the run made a real `POST https://api.twitter.com/2/tweets`. X
+  answered 403, so nothing was posted; the session noticed only because the response
+  surfaced in the test output.
+- **Root cause.** `src/config.py` called a bare `load_dotenv()`, which searches
+  *upward* from the file for a `.env`. The worktree has none of its own, so the
+  search climbed four directories and loaded the main checkout's — `POST_TWEET=true`
+  and the live X keys included. Same mechanism as the 2026-07-06 entry (dotenv
+  re-supplying a flag the caller believed absent), reached by a new path: a sibling
+  checkout instead of an unset shell variable. Worse, in the main checkout itself
+  every local `pytest` had been running with `POST_TWEET=True` and real credentials
+  in config; only the tests' own per-call stubs stood between the suite and the API.
+- **Fix.** `load_dotenv(PROJECT_ROOT / ".env")` — the checkout's own file or nothing.
+  `tests/conftest.py` pins `POST_TWEET=false` and blanks the X credentials before
+  `src.config` is imported, and wraps `requests.Session.request` to refuse any X
+  host, so an unstubbed publisher fails the test instead of posting.
+  `tests/test_env_isolation.py` rebuilds the worktree layout in a subprocess and
+  asserts the parent's `.env` does not reach the child.
+- **Detection gap.** Nothing distinguished "this process has credentials because it
+  should" from "because dotenv found some". The suite is built to pass on a bare
+  checkout (CI has no `.env`), so CI never saw the condition; only local runs did,
+  and there the stubs happened to hold until #136 added a publisher path they did
+  not cover.
+- **Article angle.** *Configuration discovery is a trust boundary.* "Search upward
+  for config" assumes the only thing above you is your own project; a worktree, a
+  monorepo or a vendored checkout breaks that. Pin the path. And a test harness
+  should make the dangerous side effect *impossible* (a transport that refuses),
+  not merely *unlikely* (a stub in each test that remembers to add one).
+
+---
+
+## 2026-11-16 → 2026-12-04 · Every tweet failed for thirteen runs and nothing paged
+
+- **Symptom.** From the 2026-11-16 afternoon run to the 2026-12-04 run, every post to X
+  returned `402 Client Error: Payment Required` (one `403 Forbidden` on 11-24): 13 runs,
+  25 tweets — daily, receipts and spotlight alike — none delivered. The account went quiet
+  for three weeks in the middle of the launch window. Posting resumed by itself on
+  2026-12-16 once the account was back.
+- **Root cause.** The X API plan's billing lapsed (402 is X's billing status; the 403 on
+  11-24 is consistent with the app being restricted in between). An account-side event,
+  not a code change — the publisher's request was the same one that had posted 143 times.
+- **Fix.** `scripts/check_run_health.py` now pages when any tweet on a successful run has
+  publish status `error`, naming the tweet, the run, the HTTP status and what that status
+  usually means (402 billing, 401/403 auth, 429 cap). Skipped, dry-run and
+  grounding-blocked tweets are decisions and stay quiet. Verified against the real
+  2026-12-03 rows: `TWEETS FAILED ... 4 tweet(s) errored across 2 run(s)`.
+- **Detection gap.** The run *did* record it — `tweet_publish.status = "error"` on every
+  row and a `Tweet publish status=error: 402 ...` line in `warnings` — and the job stayed
+  green because a tweet failure is non-fatal by design (the trade must not depend on the
+  tweet). The watchdog asked only "did the fund run, in both slots, and succeed?", so it
+  passed all thirteen. Found on 2026-12-20 during a health check, by counting warning
+  strings across `run_history.jsonl`. The same shape as the September slot loss: the
+  signal was in the data, nothing read it.
+- **Article angle.** "Non-fatal" needs an owner. Every time a step is made non-fatal so
+  the critical path survives it, that step's failure has to be routed *somewhere* that a
+  human reads — otherwise non-fatal becomes invisible, and the fund can trade perfectly
+  for three weeks while its only public channel is dead.
+
 ## 2026-08-18 → 2026-12-04 · Two NaNs blanked the live trade log for three and a half months
 
 - **Symptom.** `glasshousefund.com/decisions.html` showed "Loading..." forever. Found by
@@ -80,6 +142,37 @@ Entry template:
   one-unit job: because deploy is welded to the trading cycle, the obvious remediation
   (re-run) is forbidden, so the retry has to live *inside* the job.
 
+## 2026-11-27 · Fix for the November scheduler drift (PR #130)
+
+The incident itself - the delay reaching ~8.5 h, the DST close shift, the morning run
+mistaken for the afternoon one, 11-23 lost, the watchdog paging the same sentence for
+19 days - is written up in the *2026-11-02 → 2026-11-26* entry (PR #128). This records
+only what changed:
+
+- **Redundancy instead of headroom.** Each slot is one cron *expression* that fires every
+  two hours from ~10 h before the slot (`40 4,6,8,10,12 * * 1-5` → 14:40, `50 7,9,11,13,15
+  * * 1-5` → 17:50). Every fire sleeps to the slot (5 h cap); fires more than 5 h early
+  land pre-open and are skipped. For any delay from 0 to 10 h at least two fires reach the
+  slot on time. One expression per slot keeps all its fires in the concurrency group keyed
+  on `github.event.schedule`, so GitHub serializes them - two fires can never both run
+  the cycle.
+- **Idempotency, twice.** After the wait and the checkout refresh,
+  `scripts/slot_already_served.py` ends a backup fire green if `run_history.jsonl` has a
+  row for the slot's market date and slot. Because the row is pushed *last*, the serving
+  run first pushes a claim file (`data/slot_claims/<date>-<slot>.json`,
+  `scripts/claim_slot.py`) *before* its cycle; the served check honours the claim, so a
+  failed final push can no longer lead to a second decision and a duplicate tweet. A
+  failed claim push fails the job before anything irreversible.
+- **Identity is told, not inferred.** The wait step resolves the slot name, the slot
+  instant, the fire time, the delay and whether this was the cron's last fire, as step
+  outputs. `RUN_SLOT` reaches the cycle and is written to the `run_history` row;
+  `_is_morning_run` and the watchdog's `_slot` prefer it, and a `workflow_dispatch` is
+  recorded as `manual` so it never counts as - or consumes - a slot.
+- **A skipped run looks different from a run.** The guard prints a `::notice::` when it
+  skips an early backup fire (pre-open by design) and a `::warning::` with fire time and
+  delay on the cron's *last* fire, when a skip means the slot is lost.
+- `tests/test_daily_schedule.py` simulates every delay from 0 to 600 min in 15-min steps
+  against both DST seasons; the failed-push scenario has its own test.
 
 ## 2026-11-26 · The fund traded on Thanksgiving
 

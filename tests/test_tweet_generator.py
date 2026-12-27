@@ -225,3 +225,102 @@ def test_all_on_cooldown_falls_back_to_conviction_order():
     ctx = _agent()._build_context(_portfolio(), [], decisions, {}, cooldown_symbols={"AAPL", "MU"})
     # Better a repeat than nothing — highest conviction still leads.
     assert _calls_lead(ctx) == "AAPL"
+
+
+# --- Calibration-honest calls (2026-12-20) ------------------------------------------
+# Market calls verbatim from data/decisions.jsonl run_20261218T180911Z_13051852
+# (raw_decision.market_calls); prediction rows from data/predictions.jsonl.
+
+from pathlib import Path  # noqa: E402
+
+from tests.test_track_record import CRWV_MISS, SNDK_HIT_ROWS, XOM_HIT, _band  # noqa: E402
+
+REAL_CALLS = {
+    "market_calls": [
+        {"symbol": "AAPL", "direction": "UNDERPERFORM", "confidence": 0.66,
+         "thesis": "AAPL is down 2.9% over five days and 7.7% over 30 days, with concentration and valuation concerns outweighing the broad rebound."},
+        {"symbol": "AVGO", "direction": "OUTPERFORM", "confidence": 0.72,
+         "thesis": "AVGO has positive momentum over both five days and 30 days, providing one of the clearest relative-strength profiles in the universe."},
+        {"symbol": "CORZ", "direction": "UNDERPERFORM", "confidence": 0.78,
+         "thesis": "CORZ is down 23.9% over 30 days, and the modest five-day gain does not repair its high-volatility downtrend."},
+    ]
+}
+REAL_HISTORY = _band(0.72, correct=20, total=32) + _band(0.65, correct=16, total=30) + [CRWV_MISS, XOM_HIT] + SNDK_HIT_ROWS
+
+
+def test_every_confidence_in_the_context_carries_its_band_record():
+    ctx = _agent()._build_context(_portfolio(), [], REAL_CALLS, {}, predictions=REAL_HISTORY)
+    block = ctx.split("sharpest directional calls")[1]
+    # 70%+ band: 32 fixture rows (20 right) + CRWV wrong + SNDK right = 21/34.
+    assert "CORZ: lag the S&P 500 over ~1 month, 78% conviction (our 70%+ calls have hit 62% so far, 21/34)" in block
+    assert "AVGO: beat the S&P 500 over ~1 month, 72% conviction (our 70%+ calls have hit 62% so far, 21/34)" in block
+    assert "AAPL: lag the S&P 500 over ~1 month, 66% conviction (our 60-69% calls have hit 53% so far, 16/30)" in block
+    # The summary block the prompt's rule points at.
+    assert "a stated confidence must never appear without the matching record" in block
+    assert "- 70%+ calls: 21/34 right (62%)" in block
+    assert "- all calls: 38/65 right (58%)" in block  # 32 + 30 band rows + CRWV (wrong), XOM, SNDK
+
+
+def test_beat_call_leads_over_a_higher_conviction_lag_call():
+    # CORZ (lag, 78%) outranks AVGO (beat, 72%) on conviction alone; the beat call
+    # leads because the feed already says "lag" four times in five.
+    ctx = _agent()._build_context(_portfolio(), [], REAL_CALLS, {}, predictions=REAL_HISTORY)
+    assert _calls_lead(ctx) == "AVGO"
+
+
+def test_cooldown_still_outranks_direction():
+    ctx = _agent()._build_context(
+        _portfolio(), [], REAL_CALLS, {}, cooldown_symbols={"AVGO"}, predictions=REAL_HISTORY
+    )
+    assert _calls_lead(ctx) == "CORZ"  # the only fresh names are lag calls; conviction decides
+
+
+def test_no_history_tells_the_writer_to_quote_no_confidence():
+    ctx = _agent()._build_context(_portfolio(), [], REAL_CALLS, {}, predictions=[])
+    assert "do NOT quote any confidence percentage" in ctx
+    assert "so far" not in ctx
+
+
+def test_context_rounds_thesis_figures_to_one_decimal():
+    calls = {"market_calls": [{"symbol": "AMZN", "direction": "OUTPERFORM", "confidence": 0.68,
+                               # run_20260811T183939Z_e758d8df, verbatim.
+                               "thesis": "AMZN's 13.05% 30-day gain and positive 5-day return show strong relative momentum, though its large existing portfolio weight argues against adding."}]}
+    ctx = _agent()._build_context(_portfolio(), [], calls, {}, predictions=REAL_HISTORY)
+    assert "13.1% 30-day gain" in ctx and "13.05" not in ctx
+
+
+def test_clean_tweet_rounds_the_models_figures_too():
+    cleaned = _agent()._clean_tweet("META is up 8.79% over 30 days, 69% (our 60-69% calls have hit 55% so far, 219/400)")
+    assert cleaned.startswith("META is up 8.8% over 30 days, 69%")
+    assert "219/400" in cleaned
+
+
+def test_generate_passes_the_prediction_history_into_the_context(monkeypatch):
+    import src.agents.tweet_generator as mod
+
+    seen = {}
+
+    def fake_complete(messages, **kwargs):
+        seen["context"] = messages[1]["content"]
+        return "Call of the day: AVGO beats the S&P over the next month, 72% (our 70%+ calls have hit 62% so far, 21/34)."
+
+    monkeypatch.setattr(mod, "complete_text", fake_complete)
+    agent = _agent()
+    agent.system_prompt = "test"
+    monkeypatch.setattr(agent, "_cooldown_symbols", lambda: set())
+    monkeypatch.setattr(agent, "_prediction_history", lambda: REAL_HISTORY)
+
+    tweet = agent.generate(_portfolio(), [], REAL_CALLS, {})
+
+    assert "(our 70%+ calls have hit 62% so far, 21/34)" in seen["context"]
+    assert tweet.startswith("Call of the day: $AVGO beats")
+    assert tweet.endswith("glasshousefund.com/symbols/AVGO.html")
+    assert len(tweet) <= 280
+
+
+def test_prompt_states_the_calibration_and_no_circular_why_rules():
+    prompt = (Path(__file__).resolve().parents[1] / "prompts" / "tweet_writer.txt").read_text()
+    assert "NEVER appears without the fund's scored record" in prompt
+    assert "BEATS the S&P 500" in prompt and prompt.index("BEATS") < prompt.index("LAGS")
+    assert "not the price move" in prompt
+    assert "Round every figure to one decimal" in prompt

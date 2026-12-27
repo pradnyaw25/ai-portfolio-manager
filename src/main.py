@@ -8,6 +8,7 @@ entrypoint for a run (``scripts/daily_run.py``). This module intentionally has n
 orchestration or ``__main__`` of its own.
 """
 
+from src import config
 from src.config import ENABLE_DEBATE, INITIAL_CAPITAL, LLM_STRONG_MODEL
 from src.llm.cost import summarize_run_cost
 from src.storage.run_history_store import RunHistoryStore
@@ -507,6 +508,26 @@ def generate_report_and_tweet(snapshot, trades, research, decisions, approved_tr
     return report_markdown, tweet
 
 
+def schedule_fields() -> dict:
+    """Which slot this run serves and how it was scheduled, for the run_history row.
+
+    ``slot`` is read back by the run-health watchdog and by the already-served check
+    that lets backup fires stand down, so it must be the slot the WORKFLOW derived
+    from the cron, never inferred from the clock here. None on a manual dispatch or a
+    local run; readers then fall back to the start-hour heuristic.
+    """
+    schedule = {
+        "slot_time": config.RUN_SLOT_TIME,
+        "cron": config.RUN_CRON,
+        "fired_at": config.RUN_FIRED_AT,
+        "scheduler_delay_min": config.RUN_SCHEDULER_DELAY_MIN,
+    }
+    return {
+        "slot": config.RUN_SLOT,
+        "schedule": schedule if any(v is not None for v in schedule.values()) else None,
+    }
+
+
 def build_run_status(run_id, started_at, memory_result, memory_context, trades, snapshot):
     warnings = []
     if memory_result.error:
@@ -517,6 +538,7 @@ def build_run_status(run_id, started_at, memory_result, memory_context, trades, 
         "status": "success",
         "started_at": started_at,
         "completed_at": utc_now_iso(),
+        **schedule_fields(),
         "memory_status": memory_result.status,
         "memory_error": memory_result.error,
         "memory_chunks": len(memory_context),
@@ -556,6 +578,7 @@ def build_failure_run_status(
         "status": "failed",
         "started_at": started_at,
         "completed_at": utc_now_iso(),
+        **schedule_fields(),
         "failed_step": failed_step,
         "memory_status": None,
         "memory_error": None,
@@ -605,14 +628,9 @@ def publish_receipts_tweet(scored_predictions, run_id, run_status):
         return None
 
     from src.agents.receipts_tweet import build_receipts_tweet
-    from src.scoring.calibration import was_correct
-    from src.storage.prediction_store import PredictionStore
+    from src.social.track_record import compute_record, load_predictions
 
-    all_scored = [p for p in PredictionStore().load_all() if p.get("status") == "scored"]
-    record = {
-        "total": len(all_scored),
-        "correct": sum(1 for p in all_scored if was_correct(p)),
-    }
+    record = compute_record(load_predictions())
 
     text = build_receipts_tweet(scored_predictions, record)
     if not text:
@@ -628,24 +646,32 @@ def publish_receipts_tweet(scored_predictions, run_id, run_status):
     return result
 
 
-def publish_spotlight_tweet(decisions, research, forward_tweet, run_id, run_status):
-    """Post a second daily tweet spotlighting one high-conviction directional call.
-    Avoids the name the forward tweet already led with, prefers a fresh name via the
-    cooldown, and no-ops when no call clears the confidence floor. Factual (the fund's
-    own recorded call + thesis), so no grounding gate."""
+def publish_spotlight_tweet(decisions, snapshot, forward_tweet, run_id, run_status):
+    """Post the afternoon run's second tweet: the most instructive recently *scored*
+    call (what the fund said vs what happened, with the record for that confidence
+    band), or a position's P&L-since-entry note when nothing has resolved lately.
+    Avoids the name the forward tweet already led with and prefers a fresh name via
+    the cooldown. Factual (scorer output + the fund's own recorded words), so no
+    grounding gate."""
     from datetime import UTC, datetime
 
-    from src.agents.spotlight_tweet import build_spotlight_tweet
+    from src.agents.spotlight_tweet import build_spotlight_tweet, recently_scored
     from src.social.cooldown import load_recent_posts, recent_tweet_symbols, symbols_in_text
+    from src.social.track_record import load_predictions
 
-    calls = (decisions or {}).get("market_calls") or []
-    if not calls:
-        return None
-
-    cooldown = recent_tweet_symbols(load_recent_posts(), now=datetime.now(UTC))
+    now = datetime.now(UTC)
+    history = load_predictions()
+    cooldown = recent_tweet_symbols(load_recent_posts(), now=now)
     exclude = symbols_in_text(forward_tweet or "")  # don't repeat the forward tweet's name
 
-    text = build_spotlight_tweet(calls, research or {}, exclude=exclude, cooldown=cooldown)
+    text = build_spotlight_tweet(
+        recently_scored(history, today=now.date()),
+        history=history,
+        positions=list(getattr(snapshot, "positions", None) or []),
+        calls=(decisions or {}).get("market_calls") or [],
+        exclude=exclude,
+        cooldown=cooldown,
+    )
     if not text:
         return None
 

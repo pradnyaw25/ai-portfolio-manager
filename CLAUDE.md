@@ -10,7 +10,7 @@ The system uses LLM agents to analyze markets, make trade decisions, and manage 
 ## Architecture
 
 - `src/main.py` — Orchestrates the daily cycle
-- `src/workflows/daily_graph.py` — the LangGraph cycle (22 guarded nodes) that actually runs
+- `src/workflows/daily_graph.py` — the LangGraph cycle (23 guarded nodes plus a finalizer) that actually runs
 - `src/research/market_context.py` — Deterministic prices, returns and news for holdings + watchlist
   (there is no `researcher.py`; the old ResearchAgent was replaced by MarketContextBuilder)
 - `src/agents/` — LLM-powered agents:
@@ -38,6 +38,12 @@ The system uses LLM agents to analyze markets, make trade decisions, and manage 
 
 - Use the `.venv` virtual environment: `.venv/bin/python`
 - Config is in `src/config.py`, all values overridable via `.env`
+- `.env` is loaded only from the checkout's own root (`load_dotenv(PROJECT_ROOT / ".env")`).
+  A worktree under `.claude/worktrees/` has no `.env`, so a run there has no keys and
+  `POST_TWEET` off — by design (a bare `load_dotenv()` once walked up to the main checkout's
+  file and `pytest` hit the X API, 2026-12-21). Don't restore the bare call and don't copy
+  `.env` into a worktree to make something pass. `tests/conftest.py` also pins
+  `POST_TWEET=false` and refuses requests to X hosts for the whole suite
 - `data/` and `reports/` ARE committed, not gitignored — the daily run does
   `git add -f public data reports`, so the published site and the data behind it move together.
   14 files under `data/` and 35 under `reports/` are tracked. Don't "fix" this by ignoring them.
@@ -184,6 +190,25 @@ All four shipped 2026-07-09 (PRs #69, #70, #71). Kept as a record.
   `_symbol_touches()` / `render_symbol_page()` / `_symbol_link()` in `decision_pages.py`.
 
 ### Recently Completed
+
+- [x] **Each slot fires every 2h from 10h out; the run knows its slot** *(2026-11-27)* — the
+  single early cron per slot (4.5h headroom) was outrun in November 2026 (median delay
+  ~8.5h, max 710 min): the PM run was skipped after the close most days, the AM run landed
+  after the 17Z receipts cutoff and was treated as the PM run (no receipts tweet all
+  month), and 2026-11-23 was lost outright. Now one multi-hour cron expression per slot
+  (`40 4,6,8,10,12` / `50 7,9,11,13,15`), every fire sleeps to the slot, and the first
+  to arrive runs while the rest find the slot served in `run_history` and exit green
+  (`scripts/slot_already_served.py`). One expression per slot is what keeps the fires in
+  one concurrency group — don't split them into separate crons. Because the `run_history`
+  row is pushed *last*, the serving run first pushes a claim file
+  (`data/slot_claims/<date>-<slot>.json`, `scripts/claim_slot.py`) before its cycle, and
+  the served check honours it — otherwise a failed final push would let the next fire
+  re-decide the day and re-tweet. `RUN_SLOT` is passed into the cycle and written as
+  `slot` on the `run_history` row (`manual` for a workflow_dispatch, which is neither
+  slot); `_is_morning_run` and the watchdog's `_slot` prefer it. The guard's skip is a
+  `::notice::` on an early backup fire and a `::warning::` only on the cron's last fire.
+  Any delay up to 10h is absorbed; `tests/test_daily_schedule.py` simulates every delay
+  in 15-min steps.
 
 - [x] **Daily runs fire early and wait for their slot** *(2026-10-02)* — GitHub's scheduler
   drifted from ~1h late to a median ~105 min / max 476 min in late August; the cron times

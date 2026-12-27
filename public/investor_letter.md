@@ -1,27 +1,25 @@
-# Portfolio gains 0.68% but trails benchmark
+# Portfolio gained 1.01% for the week ended 2026-12-27, modestly trailing the benchmark’s 1.10% return.
 
-*Week of 2026-11-23 to 2026-11-29*
+*Week of 2026-12-21 to 2026-12-27*
 
 ## Performance
 
-For the week ended 2026-11-29, the portfolio increased from 1034733.31 to 1041738.5, a 0.68% return. The benchmark returned 1.70%, producing alpha of -1.02%.
+Portfolio value rose from 1026518.55 to 1036878.14. The 1.01% weekly return produced -0.09% alpha versus the benchmark.
 
 ## Winners
 
-- HD rose 7.26% this week; its return since the position was opened is 13.90%.
-- WMT gained 4.53% this week; its return since the position was opened is 13.86%.
-- MA advanced 3.67% this week; its return since the position was opened is 37.09%.
+- AVGO rose 10.66% this week; it is up 21.35% since the position was opened.
+- MSFT rose 10.50% this week; it is up 12.60% since the position was opened.
+- GOOGL rose 10.12% this week; it is up 7.13% since the position was opened.
 
 ## Losers
 
-- AMD declined 19.92% this week; its return since the position was opened is 0.00%.
-- AVGO fell 11.78% this week; its return since the position was opened is -4.99%.
-- ORCL declined 5.94% this week; its return since the position was opened is 0.00%.
+- None
 
 ## Portfolio Changes
 
-We sold 30 AMD shares on 2026-11-24 and 113 ORCL shares on 2026-11-26. On 2026-11-27, we sold 70 XOM shares; bought 32 UNH shares, 20 CAT shares, 107 ORCL shares, 109 GLW shares, and 27 AMD shares.
+Sold 8 shares of MA on 2026-12-24.
 
 ## Outlook
 
-This was a positive week in absolute terms, but the portfolio lagged the benchmark. We will continue to evaluate the portfolio based on position-level performance and maintain discipline around the recent adjustments.
+The portfolio finished the week higher, with broad positive weekly moves across the reported positions, while trailing the benchmark by -0.09%.

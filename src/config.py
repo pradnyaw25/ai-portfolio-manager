@@ -4,9 +4,15 @@ from pathlib import Path
 import yaml
 from dotenv import load_dotenv
 
-load_dotenv()
-
 PROJECT_ROOT = Path(__file__).parent.parent
+
+# Load only this checkout's own .env. A bare load_dotenv() searches *upward* from this
+# file, so a git worktree under .claude/worktrees/<name>/ with no .env of its own
+# inherited the main checkout's — POST_TWEET=true and the live X keys included — and a
+# pytest run there made a real request to the X API (docs/incidents.md, 2026-12-21).
+# Variables already set in the shell still win: load_dotenv never overrides them.
+load_dotenv(PROJECT_ROOT / ".env")
+
 DATA_DIR = PROJECT_ROOT / "data"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
@@ -34,20 +40,39 @@ SEC_USER_AGENT = os.getenv(
 POST_TWEET = os.getenv("POST_TWEET", "false").lower() in {"1", "true", "yes"}
 # Optional: post the weekly investor letter as an X thread. Off by default.
 POST_INVESTOR_LETTER = os.getenv("POST_INVESTOR_LETTER", "false").lower() in {"1", "true", "yes"}
-# The daily cycle runs twice on weekdays (cron 14:40 and 17:50 UTC; GitHub delays
-# scheduled runs ~1h, so they actually start ~15:40-16:20 and ~18:50-19:30). Receipts tweets
-# (prediction scorecards) post only on the morning run — a run that starts at or
-# after this UTC hour is the afternoon run and skips them, so the fund posts at most
-# one receipts tweet a day. Keep this between the two run hours (see daily-run.yml).
+# The daily cycle runs twice on weekdays, serving the 14:40 ("morning") and 17:50
+# ("afternoon") UTC slots. Receipts tweets (prediction scorecards) post only on the
+# morning run, the spotlight only on the afternoon one, so the fund posts at most one
+# of each a day. Which run this is comes from the workflow: RUN_SLOT is derived from
+# the cron that fired (daily-run.yml) and is authoritative, so a morning run that
+# GitHub's scheduler lands at 19:00 UTC is still the morning run. Only when RUN_SLOT
+# is unset (manual dispatch, local `make run`) is the run's UTC start hour compared
+# against this cutoff; keep it between the two slot times.
 RECEIPTS_MORNING_CUTOFF_HOUR_UTC = int(os.getenv("RECEIPTS_MORNING_CUTOFF_HOUR_UTC", "17"))
+RUN_SLOTS = ("morning", "afternoon")
+# A workflow_dispatch run is recorded as "manual": it is neither slot, so the
+# watchdog never counts it as one and it never stops a scheduled fire from running.
+# Only the two real slots decide receipts vs spotlight; manual falls back to the hour.
+MANUAL_SLOT = "manual"
+_run_slot = os.getenv("RUN_SLOT", "").strip().lower()
+RUN_SLOT = _run_slot if _run_slot in RUN_SLOTS + (MANUAL_SLOT,) else None
+# The rest of the scheduling context, recorded on the run_history row so the
+# scheduler-delay distribution can be read straight from data/ instead of being
+# reconstructed from `gh run list`. All optional; empty outside GitHub Actions.
+RUN_SLOT_TIME = os.getenv("RUN_SLOT_TIME", "").strip() or None
+RUN_CRON = os.getenv("RUN_CRON", "").strip() or None
+RUN_FIRED_AT = os.getenv("RUN_FIRED_AT", "").strip() or None
+_delay = os.getenv("RUN_SCHEDULER_DELAY_MIN", "").strip()
+RUN_SCHEDULER_DELAY_MIN = int(_delay) if _delay.lstrip("-").isdigit() else None
 # A symbol tweeted within this many days is "on cooldown" and deprioritized when the
 # daily tweet picks which name to lead with, so the feed doesn't repeat the same call
 # day after day (variety engine — roadmap W02).
 TWEET_SYMBOL_COOLDOWN_DAYS = int(os.getenv("TWEET_SYMBOL_COOLDOWN_DAYS", "3"))
-# The afternoon run posts a second "call spotlight" tweet on a high-conviction
-# directional call. A call must clear this confidence to be worth spotlighting;
-# below it, the run posts no spotlight rather than hype a weak view.
-SPOTLIGHT_MIN_CONFIDENCE = float(os.getenv("SPOTLIGHT_MIN_CONFIDENCE", "0.60"))
+# The afternoon run posts a second "spotlight" tweet featuring a call that *resolved*
+# within this many days — what the fund said vs what happened (the scorer lands
+# resolutions in batches when runs are missed, so "today only" would often find
+# nothing). Older than this, it falls back to a position's P&L-since-entry note.
+SPOTLIGHT_SCORED_WINDOW_DAYS = int(os.getenv("SPOTLIGHT_SCORED_WINDOW_DAYS", "7"))
 X_API_KEY = os.getenv("X_API_KEY", "")
 X_API_SECRET = os.getenv("X_API_SECRET", "")
 X_ACCESS_TOKEN = os.getenv("X_ACCESS_TOKEN", "")

@@ -38,14 +38,33 @@ MARKET_OPEN = time(9, 30)
 
 RUN_HISTORY = DATA_DIR / "run_history.jsonl"
 
-# The fund owes two runs per trading day: one before and one after this UTC hour.
-# Mirrors src.config.RECEIPTS_MORNING_CUTOFF_HOUR_UTC (17), the same boundary the
-# cycle uses to decide whether it is the morning run (receipts) or the afternoon one
-# (spotlight). Keep in step. From 2026-09-01 the afternoon slot landed after the
-# close on 21 of 23 days and this check passed every one of them, because it only
-# asked whether the fund ran at all.
+# The fund owes two runs per trading day, the "morning" (14:40 UTC) and "afternoon"
+# (17:50 UTC) slots. Rows record which slot they served (`slot`); for rows older than
+# that field, the slot is inferred from the UTC start hour against this cutoff, which
+# mirrors src.config.RECEIPTS_MORNING_CUTOFF_HOUR_UTC (17) - the boundary the cycle
+# itself used to tell the morning run (receipts) from the afternoon one (spotlight).
+# Keep in step. From 2026-09-01 the afternoon slot landed after the close on 21 of 23
+# days and this check passed every one of them, because it only asked whether the
+# fund ran at all.
 MORNING_CUTOFF_HOUR_UTC = 17
 EXPECTED_SLOTS = ("morning", "afternoon")
+# A workflow_dispatch run records this instead. It is neither slot: it must not be
+# counted as the afternoon run because it happened to start after 17 UTC, and it must
+# not stop the real afternoon fire from running (scripts/slot_already_served.py).
+MANUAL_SLOT = "manual"
+
+# The tweets a run publishes, as recorded on its run_history row (each a dict from
+# TweetPublishResult.to_dict(): status, error, http_status, ...). "posted", "dry_run",
+# "skipped" and "blocked_grounding" are all fine outcomes; only status "error" means
+# the fund decided and traded and nothing reached X. From 2026-11-16 to 2026-12-04
+# every tweet failed with 402 Payment Required (the X API plan had lapsed), 13 runs
+# straight, and this check passed every one of them because it only asked whether
+# the fund ran. The run itself warns, but a warning on a green job is read by no one.
+TWEET_FIELDS = (
+    ("tweet_publish", "daily tweet"),
+    ("receipts_publish", "receipts tweet"),
+    ("spotlight_publish", "spotlight tweet"),
+)
 
 # NYSE full-day closures. Only weekdays are listed — a weekend is already handled.
 #
@@ -125,7 +144,19 @@ def _started_on(run: dict) -> date | None:
 
 
 def _slot(run: dict) -> str | None:
-    """Which of the day's two slots a run served, by its UTC start hour."""
+    """Which of the day's two slots a run served.
+
+    Rows written since 2026-11 carry it explicitly as ``slot`` - the workflow derives
+    it from the cron that fired and passes it into the cycle - and that is
+    authoritative: a morning run that the scheduler lands at 19:00 UTC is still the
+    morning run, and a manual dispatch is ``manual``, not whichever slot its start hour
+    suggests. Older rows fall back to the UTC start hour against the receipts cutoff,
+    which is what mis-read every November 2026 morning run as an afternoon one and
+    paged "HALF A DAY" on days both crons had run.
+    """
+    explicit = str(run.get("slot") or "").strip().lower()
+    if explicit in EXPECTED_SLOTS or explicit == MANUAL_SLOT:
+        return explicit
     raw = str(run.get("started_at") or "")
     try:
         stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
@@ -134,6 +165,38 @@ def _slot(run: dict) -> str | None:
     if stamp.tzinfo is not None:
         stamp = stamp.astimezone(timezone.utc)
     return "morning" if stamp.hour < MORNING_CUTOFF_HOUR_UTC else "afternoon"
+
+
+def _tweet_failures(runs: list[dict]) -> list[str]:
+    """One line per tweet that errored across ``runs``, oldest run first."""
+    failures = []
+    for run in sorted(runs, key=lambda r: str(r.get("started_at") or "")):
+        for field, label in TWEET_FIELDS:
+            result = run.get(field)
+            if not isinstance(result, dict) or result.get("status") != "error":
+                continue
+            http = result.get("http_status")
+            where = f"HTTP {http}" if http else (result.get("error_code") or "no status")
+            failures.append(
+                f"{label} ({run.get('run_id')}, {where}): "
+                f"{result.get('error') or 'no error detail recorded'}"
+            )
+    return failures
+
+
+def _tweet_failure_hint(failures: list[str]) -> str:
+    """What the HTTP status usually means, so the email says where to look."""
+    joined = " ".join(failures)
+    if "HTTP 402" in joined:
+        return "402 is billing: the X API plan has lapsed or its credit is spent."
+    if "HTTP 401" in joined or "HTTP 403" in joined:
+        return (
+            "401/403 is auth: the app's keys were revoked, its permissions were reduced, "
+            "or the account is locked."
+        )
+    if "HTTP 429" in joined:
+        return "429 is the monthly post cap or a rate limit."
+    return "Check the run's log for the publisher's error."
 
 
 def check(runs: list[dict], today: date) -> tuple[bool, str]:
@@ -151,6 +214,11 @@ def check(runs: list[dict], today: date) -> tuple[bool, str]:
     September 2026 the afternoon slot was lost on 21 of 23 trading days and nothing
     said so. Since the daily run now absorbs the scheduler delay instead of budgeting
     for it, a missing slot is rare enough to page on.
+
+    A run whose tweets errored is paged too, even though the fund traded: the tweets
+    are the fund's only outbound channel, and in November 2026 they failed for thirteen
+    runs straight while every job stayed green. A tweet that was skipped, dry-run or
+    blocked by the grounding gate is a decision, not a failure, and does not page.
     """
     if not is_trading_day(today):
         return True, f"{today} is not a trading day — nothing expected."
@@ -161,8 +229,12 @@ def check(runs: list[dict], today: date) -> tuple[bool, str]:
         return False, (
             f"NO RUN RECORDED for {today}, a trading day. The cycle never started, or "
             f"was cancelled before its first step (a cancelled run writes no "
-            f"run_history row — this is the 2026-08-06 failure). Check the Actions tab "
-            f"for a cancelled or missing 'Daily Portfolio Run'. "
+            f"run_history row — this is the 2026-08-06 failure), or every fire of both "
+            f"slots landed outside market hours and was skipped (2026-11-23). Check the "
+            f"'Daily Portfolio Run' entries in the Actions tab: a few cancelled BACKUP "
+            f"fires per slot are normal since 2026-11, a skipped run carries a "
+            f"::warning:: with its fire time and delay. A file in data/slot_claims/ for "
+            f"{today} means a run started its cycle but its final push never landed. "
             f"If {today} was a market holiday, add it to MARKET_HOLIDAYS in "
             f"scripts/check_run_health.py."
         )
@@ -184,9 +256,23 @@ def check(runs: list[dict], today: date) -> tuple[bool, str]:
             f"HALF A DAY on {today}: the {missing[0]} slot never ran "
             f"({len(todays)} run(s), all {next(iter(served))}). The fund did trade, but "
             f"the second decision and its tweet are gone. The usual cause is GitHub's "
-            f"scheduler firing the slot after the close so the market-hours guard "
-            f"skipped it (every day in September 2026) - check the 'Daily Portfolio "
-            f"Run' start times in the Actions tab against the slots in daily-run.yml."
+            f"scheduler landing every fire of that slot after the close so the "
+            f"market-hours guard skipped them all (every day in September 2026, most "
+            f"of November) - look for the ::warning:: on the skipped 'Daily Portfolio "
+            f"Run' entries in the Actions tab; it names the slot, fire time and delay. "
+            f"If data/slot_claims/ has a {today}-{missing[0]}.json, that run DID start "
+            f"its cycle and its final push failed: its trades may be unrecorded."
+        )
+
+    tweet_failures = _tweet_failures(todays)
+    if tweet_failures:
+        return False, (
+            f"TWEETS FAILED on {today}: {len(tweet_failures)} tweet(s) errored across "
+            f"{len(todays)} run(s). The fund decided and traded but nothing reached X. "
+            f"{_tweet_failure_hint(tweet_failures)} "
+            + " | ".join(tweet_failures)
+            + ". From 2026-11-16 to 2026-12-04 every tweet failed with 402 and this "
+            "check passed, because it only asked whether the fund ran."
         )
 
     failed_earlier = [r for r in todays if str(r.get("status") or "") != "success"]
