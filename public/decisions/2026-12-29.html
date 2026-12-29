@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <title>AI fund decision · December 29, 2026</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+(function () {
+  try {
+    var stored = localStorage.getItem("ai-portfolio-theme");
+    var theme = (stored === "light" || stored === "dark")
+      ? stored
+      : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) {}
+})();
+</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MCDDGJ3XEC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MCDDGJ3XEC');
+  </script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://glasshousefund.com/decisions/2026-12-29.html" />
+  <meta name="description" content="The fund held, no trades. No transactions are warranted. Hold the existing diversified core, preserve the 24.6% cash reserve, do not average into laggards, and do not chase the sharp gains in AVGO, META, AMD, or other AI-related winners. Sources used include supplied 5-day and 30-day returns, market" />
+  <meta name="author" content="Pradnya Wakchaure" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://glasshousefund.com/decisions/2026-12-29.html" />
+  <meta property="og:title" content="AI fund decision · December 29, 2026" />
+  <meta property="og:description" content="The fund held, no trades. No transactions are warranted. Hold the existing diversified core, preserve the 24.6% cash reserve, do not average into laggards, and do not chase the sharp gains in AVGO, META, AMD, or other AI-related winners. Sources used include supplied 5-day and 30-day returns, market" />
+  <meta property="og:image" content="https://glasshousefund.com/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@GlassHouseFund" />
+  <style>
+:root { color-scheme: light dark;
+  --bg:#e9ecdf; --surface:#f3f5ec; --surface-subtle:#e1e5d4; --border:#cdd4bd;
+  --border-strong:#b4bd9f; --text:#191c11; --muted:#5e6851; --muted-strong:#3f4834;
+  --positive:#4d6a2c; --positive-bg:#dde7ca; --negative:#9c3a30; --negative-bg:#f0dbd6;
+  --accent:#5f6b45; --ink:#12140d; --shadow:0 12px 34px rgba(18,20,13,.10);
+  --row-border:#dde2d0; --panel-subtle:#eef1e6; }
+:root[data-theme="dark"] {
+  --bg:#12140d; --surface:#1b1e14; --surface-subtle:#24281a; --border:#343a28;
+  --border-strong:#4a5138; --text:#e4e8d5; --muted:#99a487; --muted-strong:#c3ccb1;
+  --positive:#a6c07f; --positive-bg:#1b2712; --negative:#e59a90; --negative-bg:#2f1a16;
+  --accent:#aeba90; --ink:#f1f4e7; --shadow:0 16px 42px rgba(0,0,0,.40);
+  --row-border:#2a2f1f; --panel-subtle:#15170f; }
+* { box-sizing:border-box; }
+body { margin:0; min-width:320px; background:var(--bg); color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; }
+a { color:inherit; }
+.shell { width:min(860px, calc(100% - 32px)); margin:0 auto; padding:22px 0 60px; }
+.topbar { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:34px; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--ink); text-decoration:none; }
+.brand-mark { display:block; width:30px; height:30px; color:var(--ink); flex:none; }
+.nav { display:flex; gap:4px; flex-wrap:wrap; }
+.nav a { display:inline-flex; align-items:center; min-height:34px; padding:0 12px; border-radius:6px;
+  color:var(--muted-strong); font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.nav a.active { background:var(--ink); color:var(--bg); }
+.nav a:hover:not(.active) { background:var(--surface-subtle); }
+.eyebrow { color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.1em;
+  text-transform:uppercase; margin-bottom:12px; }
+h1 { margin:0 0 10px; color:var(--ink); font-size:clamp(26px,4.4vw,40px); line-height:1.08; letter-spacing:-.02em; }
+h2 { color:var(--ink); font-size:19px; margin:34px 0 8px; }
+h3 { color:var(--ink); font-size:15px; margin:0 0 6px; }
+p { margin:0 0 12px; }
+.lede { color:var(--muted-strong); font-size:17px; max-width:64ch; margin:0 0 10px; }
+.facts { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 8px; }
+.pill { border:1px solid var(--border-strong); border-radius:999px; background:var(--panel-subtle);
+  padding:3px 11px; font-size:12.5px; font-weight:700; color:var(--muted-strong); }
+.card { border:1px solid var(--border); border-radius:12px; background:var(--surface);
+  box-shadow:var(--shadow); padding:18px 20px; margin-bottom:12px; }
+.trade { border:1px solid var(--border); border-left:4px solid var(--positive); border-radius:8px;
+  background:var(--surface); padding:12px 14px; margin-bottom:10px; }
+.trade.sell { border-left-color:var(--negative); }
+.trade.rejected { border-left-color:var(--muted); opacity:.85; }
+.trade .head { color:var(--ink); font-weight:800; font-size:15px; }
+.conf { border-radius:5px; background:var(--positive-bg); color:var(--positive);
+  padding:1px 7px; font-size:12px; font-weight:800; margin-left:6px; }
+.calls-wrap { overflow-x:auto; margin:6px 0 12px; }
+.calls { width:100%; border-collapse:collapse; font-size:13.5px; }
+.calls th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--muted); font-weight:800; padding:6px 12px 6px 0; border-bottom:1px solid var(--border); white-space:nowrap; }
+.calls td { padding:7px 12px 7px 0; border-bottom:1px solid var(--row-border); vertical-align:top; }
+.calls td.sym { font-weight:800; color:var(--ink); white-space:nowrap; }
+.dir { display:inline-block; border-radius:5px; padding:1px 7px; font-size:12px; font-weight:800; white-space:nowrap; }
+.dir.up { background:var(--positive-bg); color:var(--positive); }
+.dir.down { background:var(--negative-bg); color:var(--negative); }
+.tag { display:inline-block; border:1px solid var(--border-strong); border-radius:999px;
+  padding:0 8px; font-size:11px; font-weight:800; color:var(--muted-strong); white-space:nowrap; }
+.muted { color:var(--muted); }
+.correction { border:1px solid var(--negative); border-left:4px solid var(--negative);
+  border-radius:8px; background:var(--negative-bg); color:var(--text);
+  padding:12px 14px; margin:14px 0 4px; font-size:13.5px; }
+.correction strong { color:var(--negative); }
+details.more { margin:6px 0 18px; }
+details.more > summary { cursor:pointer; font-size:13px; font-weight:800; color:var(--accent);
+  padding:7px 0; list-style:none; }
+details.more > summary::-webkit-details-marker { display:none; }
+details.more > summary::before { content:"▸ "; display:inline-block; transition:transform .15s; }
+details.more[open] > summary::before { content:"▾ "; }
+details.more > summary:hover { text-decoration:underline; }
+details.more h3 { font-size:14px; margin:16px 0 4px; }
+figure.chart { margin:10px 0 4px; }
+figure.chart svg { width:100%; height:auto; display:block; }
+figure.chart figcaption { font-size:12px; margin-top:2px; }
+.chart .axis { stroke:var(--border-strong); stroke-width:1; }
+.chart .ax { font-size:10px; fill:var(--muted); font-weight:700; }
+.chart .tick { stroke-width:3; stroke-linecap:round; opacity:.75; }
+.chart .tick.up { stroke:var(--positive); }
+.chart .tick.down { stroke:var(--negative); }
+.chart .tick:hover { opacity:1; stroke-width:5; }
+ul.sources { list-style:none; margin:6px 0 0; padding:0; font-size:14px; }
+ul.sources li { border-bottom:1px solid var(--row-border); padding:8px 0; margin:0; }
+ul.sources a { color:var(--ink); font-weight:700; }
+ul { margin:6px 0 0; padding-left:20px; }
+li { margin-bottom:4px; }
+.role { font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+.shead { display:flex; flex-wrap:wrap; align-items:center; gap:8px; color:var(--ink); font-weight:800; font-size:14px; }
+.shead a { text-decoration:none; }
+.shead a:hover { text-decoration:underline; }
+.sym-link { color:inherit; text-decoration:none; border-bottom:1px dotted var(--border-strong); }
+.sym-link:hover { border-bottom-color:currentColor; }
+.pager { display:flex; justify-content:space-between; gap:12px; margin-top:40px;
+  border-top:1px solid var(--row-border); padding-top:16px; font-size:14px; font-weight:700; }
+.dlist { list-style:none; margin:0; padding:0; }
+.dlist li { border-bottom:1px solid var(--row-border); padding:12px 0; margin:0; }
+.dlist a { color:var(--ink); font-weight:800; text-decoration:none; font-size:16px; }
+.dlist a:hover { text-decoration:underline; }
+.dlist .sub { color:var(--muted); font-size:13.5px; }
+footer { margin-top:48px; border-top:1px solid var(--row-border); padding-top:16px;
+  color:var(--muted); font-size:13px; }
+@media (max-width:560px) {
+  .topbar { flex-direction:column; align-items:flex-start; gap:12px; }
+  .nav a { padding:0 9px; font-size:13px; }
+}
+
+    /* long-form articles (src/reporting/article_pages.py) */
+    .prose { max-width: 720px; font-size: 17px; line-height: 1.65; }
+    .prose p, .prose ul, .prose blockquote, .prose table { margin: 0 0 18px; }
+    .prose h2 { margin-top: 36px; }
+    .prose table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .prose th, .prose td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .prose th { color: var(--muted); font-weight: 600; }
+    .prose th:empty { border-bottom: none; }
+    .prose blockquote { margin-left: 0; padding: 4px 16px; border-left: 3px solid var(--border-strong, var(--border)); color: var(--muted); }
+    .prose blockquote p { margin: 0; }
+    .prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; padding: 1px 5px; border-radius: 4px; background: var(--surface-subtle, rgba(127,127,127,0.15)); }
+    .prose hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+    .prose li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5 L43 21 L43 43 L5 43 L5 21 Z" stroke-width="2.4"/><path d="M5 21 L43 21" stroke-width="2"/><path d="M24 5 L24 21" stroke-width="1.6"/><path d="M16 21 L16 43 M32 21 L32 43" stroke-width="1.6"/><path d="M5 32 L43 32" stroke-width="1.6"/></g></svg><span>Glasshouse Fund</span></a>
+      <nav class="nav" aria-label="Site navigation">
+        <a href="../dashboard.html">Dashboard</a>
+        <a class="active" href="../decisions.html">Trade log</a>
+        <a href="../letters/">Weekly Investor Letters</a>
+        <a href="../predictions.html">Prediction Accuracy</a>
+        <a href="../articles/">Writing</a>
+        <a href="../engineering.html">Engineering</a>
+        <a href="../about.html">About</a>
+      </nav>
+    </div>
+    <div class="eyebrow">Decision journal</div>
+    <h1>AI fund decision · December 29, 2026</h1>
+    <p class="lede">No transactions are warranted. Hold the existing diversified core, preserve the 24.6% cash reserve, do not average into laggards, and do not chase the sharp gains in AVGO, META, AMD, or other AI-related winners. Sources used include supplied 5-day and 30-day returns, market and symbol news, research brief, and fund memory IDs risk_lesson:run_20260729T184341Z_54100baf:report_risk, risk_lesson:run_20260803T191113Z_b5f11a59:report_risk, risk_lesson:run_20260730T161151Z_1b5d1b4c:report_risk, risk_lesson:run_20260715T164712Z_75cf48d1:report_risk, and report_summary:run_20261221T144051Z_c8f1f2b0.</p>
+    <div class="facts"><span class="pill">Outlook: NEUTRAL</span><span class="pill">Portfolio $1,035,816</span><span class="pill">Cash 24.6%</span><span class="pill">Grounding: ok</span></div>
+    <h2>Trades</h2>
+    <p class="muted">No trades this day. The fund held.</p>
+    <h2>Market calls</h2><p class="muted">A directional call (beat or lag the S&amp;P 500 over the horizon) on every researched name, whether or not the fund traded it. 34 calls (18 outperform, 16 underperform); 0 became trades. These are the fund's calibration record.</p><figure class="chart"><svg viewBox="0 0 680 132" role="img" aria-label="Confidence of each market call, outperform above the line and underperform below"><line x1="30" y1="66" x2="650" y2="66" class="axis"/><text x="30" y="16" class="ax">beat SPY</text><text x="30" y="124" class="ax">lag SPY</text><line x1="208.0" y1="72" x2="208.0" y2="112" class="tick down"><title>AAPL: underperform at 64%</title></line><line x1="256.0" y1="60" x2="256.0" y2="20" class="tick up"><title>AMD: outperform at 68%</title></line><line x1="196.0" y1="60" x2="196.0" y2="20" class="tick up"><title>AMZN: outperform at 63%</title></line><line x1="148.0" y1="72" x2="148.0" y2="112" class="tick down"><title>APLD: underperform at 59%</title></line><line x1="172.0" y1="60" x2="172.0" y2="20" class="tick up"><title>ASML: outperform at 61%</title></line><line x1="268.0" y1="60" x2="268.0" y2="20" class="tick up"><title>AVGO: outperform at 69%</title></line><line x1="136.0" y1="60" x2="136.0" y2="20" class="tick up"><title>BE: outperform at 58%</title></line><line x1="184.0" y1="60" x2="184.0" y2="20" class="tick up"><title>CAT: outperform at 62%</title></line><line x1="112.0" y1="60" x2="112.0" y2="20" class="tick up"><title>CORZ: outperform at 56%</title></line><line x1="160.0" y1="72" x2="160.0" y2="112" class="tick down"><title>CRWV: underperform at 60%</title></line><line x1="100.0" y1="60" x2="100.0" y2="20" class="tick up"><title>GLW: outperform at 55%</title></line><line x1="160.0" y1="60" x2="160.0" y2="20" class="tick up"><title>GOOGL: outperform at 60%</title></line><line x1="220.0" y1="72" x2="220.0" y2="112" class="tick down"><title>HD: underperform at 65%</title></line><line x1="124.0" y1="60" x2="124.0" y2="20" class="tick up"><title>INTC: outperform at 57%</title></line><line x1="136.0" y1="72" x2="136.0" y2="112" class="tick down"><title>IREN: underperform at 58%</title></line><line x1="172.0" y1="72" x2="172.0" y2="112" class="tick down"><title>JNJ: underperform at 61%</title></line><line x1="136.0" y1="72" x2="136.0" y2="112" class="tick down"><title>JPM: underperform at 58%</title></line><line x1="172.0" y1="60" x2="172.0" y2="20" class="tick up"><title>MA: outperform at 61%</title></line><line x1="232.0" y1="60" x2="232.0" y2="20" class="tick up"><title>META: outperform at 66%</title></line><line x1="232.0" y1="72" x2="232.0" y2="112" class="tick down"><title>MSFT: underperform at 66%</title></line><line x1="124.0" y1="72" x2="124.0" y2="112" class="tick down"><title>MU: underperform at 57%</title></line><line x1="196.0" y1="72" x2="196.0" y2="112" class="tick down"><title>NVDA: underperform at 63%</title></line><line x1="172.0" y1="60" x2="172.0" y2="20" class="tick up"><title>ORCL: outperform at 61%</title></line><line x1="100.0" y1="72" x2="100.0" y2="112" class="tick down"><title>PG: underperform at 55%</title></line><line x1="244.0" y1="60" x2="244.0" y2="20" class="tick up"><title>QQQ: outperform at 67%</title></line><line x1="124.0" y1="60" x2="124.0" y2="20" class="tick up"><title>SNDK: outperform at 57%</title></line><line x1="40.0" y1="60" x2="40.0" y2="20" class="tick up"><title>SPY: outperform at 50%</title></line><line x1="124.0" y1="72" x2="124.0" y2="112" class="tick down"><title>TSLA: underperform at 57%</title></line><line x1="148.0" y1="72" x2="148.0" y2="112" class="tick down"><title>TSM: underperform at 59%</title></line><line x1="160.0" y1="60" x2="160.0" y2="20" class="tick up"><title>UNH: outperform at 60%</title></line><line x1="196.0" y1="60" x2="196.0" y2="20" class="tick up"><title>V: outperform at 63%</title></line><line x1="184.0" y1="72" x2="184.0" y2="112" class="tick down"><title>WMT: underperform at 62%</title></line><line x1="88.0" y1="72" x2="88.0" y2="112" class="tick down"><title>XOM: underperform at 54%</title></line><line x1="220.0" y1="72" x2="220.0" y2="112" class="tick down"><title>^VIX: underperform at 65%</title></line><text x="40.0" y="126" class="ax" text-anchor="middle">50%</text><text x="160.0" y="126" class="ax" text-anchor="middle">60%</text><text x="280.0" y="126" class="ax" text-anchor="middle">70%</text><text x="400.0" y="126" class="ax" text-anchor="middle">80%</text><text x="520.0" y="126" class="ax" text-anchor="middle">90%</text><text x="640.0" y="126" class="ax" text-anchor="middle">100%</text></svg><figcaption class="muted">Each tick is one call, placed by stated confidence. Hover for the name.</figcaption></figure><details class="more"><summary>All 34 calls, with reasoning</summary><div class="calls-wrap"><table class="calls"><thead><tr><th>Symbol</th><th>Call</th><th>Conf.</th><th></th><th>Why</th></tr></thead><tbody><tr><td class="sym"><a class="sym-link" href="../symbols/AVGO.html">AVGO</a></td><td><span class="dir up">Outperform SPY</span></td><td>69%</td><td></td><td class="muted">AVGO is the strongest current holding on supplied momentum, up 34.5% over 30 days and 3.9% over five days, though extended conditions raise reversal risk.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/AMD.html">AMD</a></td><td><span class="dir up">Outperform SPY</span></td><td>68%</td><td></td><td class="muted">AMD&#x27;s 17.1% 30-day and 1.8% five-day gains show strong relative momentum, though semiconductor volatility tempers conviction.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/QQQ.html">QQQ</a></td><td><span class="dir up">Outperform SPY</span></td><td>67%</td><td></td><td class="muted">QQQ&#x27;s 6.5% 30-day gain materially exceeds SPY, reflecting sustained large-cap technology leadership despite rate sensitivity.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/META.html">META</a></td><td><span class="dir up">Outperform SPY</span></td><td>66%</td><td></td><td class="muted">META&#x27;s 23.7% 30-day gain materially exceeds SPY, while the slight five-day decline appears consistent with a pause after a large move.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/MSFT.html">MSFT</a></td><td><span class="dir down">Underperform SPY</span></td><td>66%</td><td></td><td class="muted">MSFT&#x27;s 6.5% 30-day decline is meaningful relative underperformance despite a positive five-day bounce and an intact long-term business quality profile.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/HD.html">HD</a></td><td><span class="dir down">Underperform SPY</span></td><td>65%</td><td></td><td class="muted">HD is down 5.6% over 30 days while SPY rose, with only a marginal five-day recovery and no confirmed catalyst.</td></tr><tr><td class="sym">^VIX</td><td><span class="dir down">Underperform SPY</span></td><td>65%</td><td></td><td class="muted">The VIX is down 41.5% over 30 days and 11.1% over five days; the calmer risk regime supports continued relative weakness in volatility versus equities.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/AAPL.html">AAPL</a></td><td><span class="dir down">Underperform SPY</span></td><td>64%</td><td></td><td class="muted">AAPL is down 2.9% over 30 days while SPY gained 3.1%, and its large portfolio weight argues against new capital despite profitable ownership.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/AMZN.html">AMZN</a></td><td><span class="dir up">Outperform SPY</span></td><td>63%</td><td></td><td class="muted">AMZN&#x27;s 8.6% 30-day gain exceeds SPY and supports relative strength, but Anthropic-exposure uncertainty limits conviction.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/NVDA.html">NVDA</a></td><td><span class="dir down">Underperform SPY</span></td><td>63%</td><td></td><td class="muted">NVDA is down 8.6% over 30 days despite a strong five-day rebound, leaving the intermediate trend weaker than SPY.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/V.html">V</a></td><td><span class="dir up">Outperform SPY</span></td><td>63%</td><td></td><td class="muted">Visa&#x27;s 7.3% 30-day and 1.9% five-day returns support continued outperformance versus SPY.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/CAT.html">CAT</a></td><td><span class="dir up">Outperform SPY</span></td><td>62%</td><td></td><td class="muted">CAT&#x27;s 8.4% 30-day gain and 2.1% five-day gain are ahead of SPY, indicating constructive industrial relative strength.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/WMT.html">WMT</a></td><td><span class="dir down">Underperform SPY</span></td><td>62%</td><td></td><td class="muted">WMT is down 5.8% over 30 days despite a positive five-day move, leaving its intermediate relative trend below SPY.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/ASML.html">ASML</a></td><td><span class="dir up">Outperform SPY</span></td><td>61%</td><td></td><td class="muted">ASML&#x27;s positive 5-day and 4.9% 30-day returns exceed SPY&#x27;s monthly gain, supporting a modest relative-strength view.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/JNJ.html">JNJ</a></td><td><span class="dir down">Underperform SPY</span></td><td>61%</td><td></td><td class="muted">JNJ is down 6.3% over 30 days versus SPY&#x27;s gain; the raised long-term outlook supports holding but does not yet reverse relative weakness.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/MA.html">MA</a></td><td><span class="dir up">Outperform SPY</span></td><td>61%</td><td></td><td class="muted">MA&#x27;s 5.3% 30-day and 1.8% five-day gains show favorable payments-sector relative momentum.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/ORCL.html">ORCL</a></td><td><span class="dir up">Outperform SPY</span></td><td>61%</td><td></td><td class="muted">ORCL&#x27;s 7.5% 30-day return exceeds SPY, though its slightly negative five-day return warrants moderate rather than high conviction.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/CRWV.html">CRWV</a></td><td><span class="dir down">Underperform SPY</span></td><td>60%</td><td></td><td class="muted">CRWV&#x27;s momentum is strong, but bankruptcy-related reporting and removal from the Nasdaq-100 create unusually high fundamental and event risk versus SPY.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/GOOGL.html">GOOGL</a></td><td><span class="dir up">Outperform SPY</span></td><td>60%</td><td></td><td class="muted">GOOGL&#x27;s 4.1% 30-day gain exceeds SPY and Waymo expansion supports the strategic thesis, although near-term momentum is nearly flat.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/UNH.html">UNH</a></td><td><span class="dir up">Outperform SPY</span></td><td>60%</td><td></td><td class="muted">UNH&#x27;s 4.6% 30-day and 3.2% five-day gains exceed SPY and indicate improving healthcare relative strength.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/APLD.html">APLD</a></td><td><span class="dir down">Underperform SPY</span></td><td>59%</td><td></td><td class="muted">APLD remains down 2.5% over 30 days despite a strong five-day rebound, leaving weaker intermediate relative momentum than SPY.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/TSM.html">TSM</a></td><td><span class="dir down">Underperform SPY</span></td><td>59%</td><td></td><td class="muted">TSM is slightly negative over 30 days, below average cost, and lacks confirmation of a durable recovery versus SPY.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/BE.html">BE</a></td><td><span class="dir up">Outperform SPY</span></td><td>58%</td><td></td><td class="muted">BE has very strong 30-day and five-day momentum, but its sharp advance and limited fundamental evidence warrant only moderate confidence.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/IREN.html">IREN</a></td><td><span class="dir down">Underperform SPY</span></td><td>58%</td><td></td><td class="muted">IREN&#x27;s recent price momentum is strong, but reporting that it fell 68% and its turnaround framing indicate elevated volatility and execution risk.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/JPM.html">JPM</a></td><td><span class="dir down">Underperform SPY</span></td><td>58%</td><td></td><td class="muted">JPM has negative 30-day momentum, trades modestly below cost, and lacks a supplied catalyst sufficient to support outperformance.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/INTC.html">INTC</a></td><td><span class="dir up">Outperform SPY</span></td><td>57%</td><td></td><td class="muted">INTC&#x27;s 6.6% 30-day and 2.8% five-day returns indicate improving momentum relative to SPY, but confidence remains moderate.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/MU.html">MU</a></td><td><span class="dir down">Underperform SPY</span></td><td>57%</td><td></td><td class="muted">MU&#x27;s 18.5% 30-day gain is strong, but its negative 3.6% five-day return and reporting of a sharp decline from its high indicate elevated cycle and reversal risk.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/SNDK.html">SNDK</a></td><td><span class="dir up">Outperform SPY</span></td><td>57%</td><td></td><td class="muted">SNDK&#x27;s 12.5% 30-day return remains well ahead of SPY, but recent memory-sector weakness and its volatile profile constrain confidence.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/TSLA.html">TSLA</a></td><td><span class="dir down">Underperform SPY</span></td><td>57%</td><td></td><td class="muted">TSLA&#x27;s 30-day performance is nearly flat and its 1.6% five-day decline trails the broader market&#x27;s constructive momentum.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/CORZ.html">CORZ</a></td><td><span class="dir up">Outperform SPY</span></td><td>56%</td><td></td><td class="muted">CORZ has positive five-day and 30-day momentum, but the speculative profile and limited supporting evidence keep confidence low.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/GLW.html">GLW</a></td><td><span class="dir up">Outperform SPY</span></td><td>55%</td><td></td><td class="muted">GLW&#x27;s 5.1% 30-day gain is modestly ahead of SPY, although flat five-day performance supports only a low-conviction call.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/PG.html">PG</a></td><td><span class="dir down">Underperform SPY</span></td><td>55%</td><td></td><td class="muted">PG&#x27;s positive 30-day and five-day momentum is constructive, but it trails SPY over 30 days and offers limited evidence of accelerating relative strength.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/XOM.html">XOM</a></td><td><span class="dir down">Underperform SPY</span></td><td>54%</td><td></td><td class="muted">XOM has positive but modest 30-day momentum that trails SPY, with its five-day gain providing only limited offset.</td></tr><tr><td class="sym"><a class="sym-link" href="../symbols/SPY.html">SPY</a></td><td><span class="dir up">Outperform SPY</span></td><td>50%</td><td></td><td class="muted">SPY is the benchmark reference; a neutral 0.50 call reflects no directional edge asserted versus itself.</td></tr></tbody></table></div></details>
+    <h2>The debate</h2><details class="more"><summary>Bull, bear and risk cases: bull 0.78 · bear 0.86 · risk 0.97</summary><div class="card"><div class="role">bull case <span class="muted">· conviction 0.78</span></div><p>Buy or hold the portfolio’s strongest leaders rather than de-risking into a rising, lower-volatility market. The evidence favors continued exposure to AI, semiconductor, digital advertising, payments, and industrial momentum: AVGO, META, AMD, AMZN, CAT, V, and ORCL have materially outperformed the S&amp;P 500’s 1.0% 30-day return, while the VIX has fallen 41.5% over 30 days. Several holdings also have identifiable catalysts, including Alphabet’s expanding Waymo operations, AMD’s stated expectation to fund repurchases from operating cash flow, JNJ’s raised long-term outlook, and continued AI investment across major technology platforms. The case is strongest for adding to relative-strength leaders, while treating laggards such as AAPL, MSFT, HD, JNJ, and WMT as holds rather than aggressive adds until momentum improves.</p><ul><li>AVGO is the clearest momentum leader among current holdings: up 34.5% over 30 days and 3.9% over five days, substantially exceeding the S&amp;P 500’s 1.0% 30-day gain.</li><li>META has gained 23.7% over 30 days despite a modest 0.4% five-day pullback, indicating powerful intermediate-term relative strength and a normal short-term pause.</li><li>AMD is up 17.1% over 30 days and 1.8% over five days; the constructive SEC-based evidence also references expected cash-funded share repurchases, providing a potential shareholder-return catalyst.</li><li>AMZN, CAT, V, ORCL, and GOOGL are all outperforming the benchmark over 30 days: AMZN +8.6%, CAT +8.4%, V +7.3%, ORCL +7.5%, and GOOGL +4.1%. This breadth argues that the portfolio’s growth, payments, industrial, and cloud-related exposure is working.</li><li>Alphabet has a concrete strategic catalyst in the cited filing: Waymo is expanding to more domestic cities, entering international markets, and scaling operations.</li><li>Risk appetite is supportive: the VIX is down 11.1% over five days and 41.5% over 30 days, while the S&amp;P 500 is positive over the last month.</li><li>JNJ offers a contrarian hold case despite weak 30-day momentum of -6.3%: cited coverage suggests the shares could be materially below fair value, and another headline reports that management raised its long-term outlook.</li><li>AAPL and MSFT remain profitable positions based on the snapshot, but their recent relative momentum is weak: AAPL is down 2.9% over 30 days and MSFT is down 6.5%. The evidence supports holding quality exposure, not making them the primary new-money destinations.</li><li>The principal limitation is that the evidence is momentum- and headline-driven rather than a full valuation or earnings analysis. AMZN also has conflicting news around Anthropic exposure and possible 2027 layoffs, so additions should favor leaders with confirmed relative strength and be staged rather than aggressive.</li></ul></div><div class="card"><div class="role">bear case <span class="muted">· conviction 0.86</span></div><p>The clearest bear case is deteriorating breadth and relative momentum: while the S&amp;P 500 gained 1.0% over the past 30 days, several meaningful holdings declined, and two holdings are already below cost. The weakness spans technology, consumer, healthcare, financials, and retail, suggesting the portfolio is exposed to multiple independent sources of downside rather than a single isolated laggard. Candidate names APLD and NVDA also show negative momentum, with NVDA posting the sharpest decline in the evidence.</p><ul><li>AAPL fell 2.9% over 30 days despite the S&amp;P 500 rising 1.0%, creating clear relative underperformance in a major holding.</li><li>MSFT declined 6.5% over 30 days, the steepest decline among the named portfolio holdings with available momentum data; continued weakness would undermine a major technology exposure.</li><li>HD fell 5.6%, JNJ fell 6.3%, and WMT fell 5.8% over 30 days, showing that the portfolio&#x27;s consumer, healthcare, and retail holdings are also losing momentum.</li><li>JPM is already down 0.7% versus average cost and declined 1.8% over 30 days, combining realized portfolio weakness with negative near-term momentum.</li><li>TSM is down 2.3% versus average cost and has slightly negative 30-day momentum, offering no evidence of a near-term recovery.</li><li>The negative momentum list includes both current holdings and candidates: APLD fell 2.5% and NVDA fell 8.6% over 30 days. NVDA&#x27;s decline is particularly concerning for any attempt to add semiconductor or AI exposure based on recent strength.</li><li>The portfolio&#x27;s weakness is broad relative to the benchmark: at least seven named holdings have negative 30-day momentum while the benchmark is positive, indicating deteriorating relative performance rather than merely a flat market.</li><li>The cautionary fund memory reinforces that company outcomes can be affected by customer demand, margin execution, technology change, regulatory and legal developments, litigation, component performance, financing conditions, and loss of significant customers; these are material downside channels for growth and technology-oriented holdings, even though the memory is not company-specific to the listed positions.</li></ul></div><div class="card"><div class="role">risk case <span class="muted">· conviction 0.97</span></div><p>The primary capital risk is concentration: 57.3% of invested assets are held in AAPL, JNJ, and AMZN, while 39.1% of invested assets are in Information Technology. Cash at 24.6% provides a substantial liquidity buffer and reduces whole-portfolio exposure, but the invested portion remains materially dependent on a small number of names and sectors.</p><ul><li>AAPL is the largest position at 24.2% of invested assets; a single-name adverse move would have an outsized impact on portfolio capital.</li><li>JNJ and AMZN add 18.0% and 15.1%, respectively; together with AAPL, the top three positions represent 57.3% of invested assets.</li><li>The top five positions. AAPL, JNJ, AMZN, MSFT, and PG, represent 71.3% of invested assets, indicating limited diversification by position size.</li><li>Sector exposure is concentrated in Information Technology (39.1%), Health Care (21.1%), and Consumer Discretionary (18.4%), which together account for 78.6% of invested assets.</li><li>Cash is 24.6% of the portfolio, leaving approximately 75.4% invested. This materially limits the amount of capital at risk but also means the portfolio&#x27;s invested capital is concentrated rather than broadly distributed.</li><li>The benchmark&#x27;s recent 30-day return does not reduce the portfolio-specific concentration risk identified in the holdings.</li></ul></div></details>
+    <h2>Cash thesis</h2><p>Cash is moderately high at 24.6%, but remains intentional rather than idle. It offsets concentration in AAPL, JNJ, AMZN, and technology-linked holdings; preserves optionality if broad market strength improves; and prevents chasing AVGO, META, AMD, and other names after sharp 30-day advances. Cash should be redeployed selectively only when relative strength broadens or a well-supported company-specific opportunity emerges.</p><details class="more"><summary>Full commentary</summary><h3>Bear case response</h3><p>Accept: AAPL, MSFT, JNJ, HD, WMT, JPM, and TSM have lagged SPY over 30 days, showing that portfolio breadth is weaker than headline index performance. This supports holding rather than adding to these names. Accept: JPM and TSM are below average cost and lack sufficient momentum evidence to justify averaging down. Accept: NVDA&#x27;s negative 30-day return and weak momentum in selected AI-adjacent names argue against broad semiconductor additions. Accept: AVGO, META, and AMD have strong momentum, but their large recent gains alone do not establish attractive forward returns; adding would increase reversal and technology-concentration risk. Partially reject: weakness is broad enough to warrant caution, but not yet sufficient to justify wholesale liquidation, because AMZN, V, CAT, GOOGL, ORCL, AVGO, META, AMD, and UNH show constructive or improving relative performance and the low VIX supports a stable near-term market regime. The resulting decision is no trade: retain winners and core quality holdings, preserve cash, and reassess persistent laggards if weakness continues.</p><h3>Market summary</h3><p>The market backdrop is constructive but uneven: SPY is up 3.1% over 30 days, QQQ is up 6.5%, and the VIX has fallen 41.5% over that period to 15.7. However, rising Treasury yields and several large portfolio holdings with negative 30-day relative momentum argue against deploying cash aggressively or chasing the strongest AI-related winners.</p><h3>Portfolio assessment</h3><p>The portfolio is profitable overall and retains a meaningful 24.6% liquidity reserve, but position concentration remains the central issue. AAPL, JNJ, and AMZN account for a disproportionate share of invested capital, while technology-linked exposures are correlated to AI spending, valuations, and rate sensitivity. The appropriate action is to hold the core book, avoid adding to the largest positions or extended momentum winners, and require better breadth before materially reducing cash.</p><h3>Risk assessment</h3><p>The principal risk is concentrated equity exposure rather than insufficient market participation. AAPL is approximately 18.2% of total portfolio value, JNJ approximately 13.6%, and AMZN approximately 11.4%; together they remain substantial single-name risk. Technology and AI-related holdings add correlation risk, while rising yields may pressure long-duration growth valuations. Conversely, the cash reserve lowers total-portfolio beta. Avoiding additions to large holdings and extended winners is consistent with prior risk lessons favoring low turnover, concentration control, and incremental rather than reactive changes.</p></details>
+    
+    <div class="pager">
+      <span><a href="2026-12-28.html">← December 28, 2026</a></span>
+      <span></span>
+    </div>
+
+    <footer>
+      Paper trading, simulated capital, not investment advice.
+      · <a href="../decisions.html">Decision journal</a>
+      · <a href="../decisions/">By day</a>
+      · <a href="../symbols/">By symbol</a>
+      · <a href="../letters/">Letters</a>
+    </footer>
+  </div>
+</body>
+</html>
