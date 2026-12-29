@@ -6,9 +6,9 @@
     {
       "name": "Glasshouse Fund",
       "start_value": 1000000.0,
-      "end_value": 1035816.15,
-      "return_pct": 0.035816,
-      "alpha_vs_spy": 0.034759,
+      "end_value": 1033153.13,
+      "return_pct": 0.033153,
+      "alpha_vs_spy": 0.032096,
       "detail": "the live AI fund"
     },
     {
@@ -30,7 +30,7 @@
     {
       "name": "Random from watchlist",
       "start_value": 1000000.0,
-      "end_value": 856336.95,
+      "end_value": 856336.96,
       "return_pct": -0.143663,
       "alpha_vs_spy": -0.14472,
       "detail": "mean of 500 random 5-name equal-weight portfolios"
