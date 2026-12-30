@@ -1,162 +1,162 @@
 {
-  "run_id": "run_20261229T175043Z_671c41b2",
-  "date": "2026-12-29",
-  "total_value": 1033153.133644104,
+  "run_id": "run_20261230T144026Z_5a895927",
+  "date": "2026-12-30",
+  "total_value": 1035365.797454834,
   "cash": 290920.5214996338,
-  "cash_pct": 0.28158509327025744,
-  "invested_value": 742232.6121444702,
+  "cash_pct": 0.2809833222372064,
+  "invested_value": 744445.2759552002,
   "positions": [
     {
       "symbol": "JNJ",
       "shares": 468,
       "avg_cost": 239.57778686186228,
-      "current_price": 258.43499755859375,
-      "market_value": 120947.57885742188,
-      "return_pct": 0.07871017986990722
+      "current_price": 261.0299987792969,
+      "market_value": 122162.03942871094,
+      "return_pct": 0.08954174006876393
     },
     {
       "symbol": "AAPL",
       "shares": 499,
       "avg_cost": 298.6877331913369,
-      "current_price": 342.489990234375,
-      "market_value": 170902.50512695312,
-      "return_pct": 0.14664899885586763
+      "current_price": 342.889892578125,
+      "market_value": 171102.05639648438,
+      "return_pct": 0.1479878631589886
     },
     {
       "symbol": "MSFT",
       "shares": 137,
       "avg_cost": 412.76182054951244,
-      "current_price": 460.1770935058594,
-      "market_value": 63044.261810302734,
-      "return_pct": 0.11487320434148364
+      "current_price": 461.7749938964844,
+      "market_value": 63263.17416381836,
+      "return_pct": 0.11874444511781733
     },
     {
       "symbol": "AMZN",
       "shares": 431,
       "avg_cost": 240.96075193141618,
-      "current_price": 273.114990234375,
-      "market_value": 117712.56079101562,
-      "return_pct": 0.1334418076189884
+      "current_price": 274.4700012207031,
+      "market_value": 118296.57052612305,
+      "return_pct": 0.13906517563833207
     },
     {
       "symbol": "JPM",
       "shares": 10,
       "avg_cost": 313.489990234375,
-      "current_price": 311.260009765625,
-      "market_value": 3112.60009765625,
-      "return_pct": -0.007113402463290124
+      "current_price": 310.94500732421875,
+      "market_value": 3109.4500732421875,
+      "return_pct": -0.008118227022985775
     },
     {
       "symbol": "V",
       "shares": 58,
       "avg_cost": 344.72793473868535,
-      "current_price": 446.2349853515625,
-      "market_value": 25881.629150390625,
-      "return_pct": 0.2944555412656729
+      "current_price": 448.2684020996094,
+      "market_value": 25999.567321777344,
+      "return_pct": 0.3003541544708611
     },
     {
       "symbol": "META",
       "shares": 10,
       "avg_cost": 568.4299926757812,
-      "current_price": 724.760009765625,
-      "market_value": 7247.60009765625,
-      "return_pct": 0.2750207045795534
+      "current_price": 715.7799072265625,
+      "market_value": 7157.799072265625,
+      "return_pct": 0.25922262450853134
     },
     {
       "symbol": "PG",
       "shares": 266,
       "avg_cost": 160.38491964698733,
-      "current_price": 174.77000427246094,
-      "market_value": 46488.82113647461,
-      "return_pct": 0.08969100497188673
+      "current_price": 175.84500122070312,
+      "market_value": 46774.77032470703,
+      "return_pct": 0.09639361111845146
     },
     {
       "symbol": "WMT",
       "shares": 234,
       "avg_cost": 116.92608971881052,
-      "current_price": 124.24500274658203,
-      "market_value": 29073.330642700195,
-      "return_pct": 0.06259435379539667
+      "current_price": 124.3949966430664,
+      "market_value": 29108.42921447754,
+      "return_pct": 0.06387716327654058
     },
     {
       "symbol": "HD",
       "shares": 38,
       "avg_cost": 317.9649963378906,
-      "current_price": 329.3500061035156,
-      "market_value": 12515.300231933594,
-      "return_pct": 0.03580585881071807
+      "current_price": 329.5249938964844,
+      "market_value": 12521.949768066406,
+      "return_pct": 0.03635619546721845
     },
     {
       "symbol": "AVGO",
       "shares": 37,
       "avg_cost": 328.75,
-      "current_price": 401.6199951171875,
-      "market_value": 14859.939819335938,
-      "return_pct": 0.22165777982414447
+      "current_price": 399.45001220703125,
+      "market_value": 14779.650451660156,
+      "return_pct": 0.21505707135218632
     },
     {
       "symbol": "GOOGL",
       "shares": 102,
       "avg_cost": 273.79397942038145,
-      "current_price": 286.5899963378906,
-      "market_value": 29232.179626464844,
-      "return_pct": 0.0467359324138471
+      "current_price": 283.92999267578125,
+      "market_value": 28960.859252929688,
+      "return_pct": 0.037020584882317846
     },
     {
       "symbol": "TSM",
       "shares": 35,
       "avg_cost": 355.6755065917969,
-      "current_price": 344.5299987792969,
-      "market_value": 12058.54995727539,
-      "return_pct": -0.03133616908091319
+      "current_price": 346.1499938964844,
+      "market_value": 12115.249786376953,
+      "return_pct": -0.02678146939773612
     },
     {
       "symbol": "UNH",
       "shares": 69,
       "avg_cost": 345.1414516283118,
-      "current_price": 353.5799865722656,
-      "market_value": 24397.019073486328,
-      "return_pct": 0.024449497167443664
+      "current_price": 354.7099914550781,
+      "market_value": 24474.98941040039,
+      "return_pct": 0.02772353126992933
     },
     {
       "symbol": "CAT",
       "shares": 20,
       "avg_cost": 561.739990234375,
-      "current_price": 586.0435180664062,
-      "market_value": 11720.870361328125,
-      "return_pct": 0.04326472790710713
+      "current_price": 582.030029296875,
+      "market_value": 11640.6005859375,
+      "return_pct": 0.03611998329339946
     },
     {
       "symbol": "AMD",
       "shares": 27,
       "avg_cost": 424.5400085449219,
-      "current_price": 479.92999267578125,
-      "market_value": 12958.109802246094,
-      "return_pct": 0.13047058702595374
+      "current_price": 481.489990234375,
+      "market_value": 13000.229736328125,
+      "return_pct": 0.13414514661325982
     },
     {
       "symbol": "ORCL",
       "shares": 113,
       "avg_cost": 110.64009857177734,
-      "current_price": 116.04000091552734,
-      "market_value": 13112.52010345459,
-      "return_pct": 0.04880601530056333
+      "current_price": 115.31500244140625,
+      "market_value": 13030.595275878906,
+      "return_pct": 0.04225325112663453
     },
     {
       "symbol": "XOM",
       "shares": 85,
       "avg_cost": 146.72999572753906,
-      "current_price": 163.01499938964844,
-      "market_value": 13856.274948120117,
-      "return_pct": 0.11098619325491413
+      "current_price": 161.93499755859375,
+      "market_value": 13764.474792480469,
+      "return_pct": 0.10362572257746568
     },
     {
       "symbol": "TSLA",
       "shares": 34,
       "avg_cost": 366.8800048828125,
-      "current_price": 385.6164855957031,
-      "market_value": 13110.960510253906,
-      "return_pct": 0.05106977884737917
+      "current_price": 387.7300109863281,
+      "market_value": 13182.820373535156,
+      "return_pct": 0.05683058718388172
     }
   ]
 }
